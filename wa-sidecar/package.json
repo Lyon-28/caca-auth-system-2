@@ -1,0 +1,19 @@
+{
+  "name": "caca-wa-sidecar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.9",
+    "express": "4.21.2",
+    "pino": "9.5.0"
+  }
+}

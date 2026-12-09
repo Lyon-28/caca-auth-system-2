@@ -1,0 +1,1750 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<title>Caca Auth · Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<style>
+:root{--bg:#f5f6fb;--card:#ffffff;--tx:#1b1f2a;--mut:#667085;--bd:#e4e7f0;--ac:#5b5bd6;--ac2:#eeefff;--ok:#12a150;--warn:#d98a00;--err:#d92d4a;--code:#0e1322;--sh:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);--r:14px}
+[data-theme=dark]{--bg:#0b0e18;--card:#131829;--tx:#e8ebf7;--mut:#9aa3bd;--bd:#232a41;--ac:#8c8cff;--ac2:#1b2040;--code:#080b14;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--ac)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.hide{display:none!important}
+.mut{color:var(--mut)}
+.warn{color:var(--warn)}
+.ctr{text-align:center}
+.sub{color:var(--mut);font-size:12.5px;word-break:break-all}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;height:58px;padding:0 12px;padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.top h2{margin:0;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border:1px solid var(--bd);border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}
+.ib:hover{border-color:var(--ac);color:var(--ac)}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--ac),#9b6bff);color:#fff;display:grid;place-items:center;flex:none}
+.logo.big{width:56px;height:56px;border-radius:16px;font-size:24px;margin:0 auto 12px}
+.shell{display:block;max-width:1400px;margin:0 auto}
+nav{position:fixed;z-index:40;top:0;bottom:0;left:0;width:260px;max-width:84vw;background:var(--card);border-right:1px solid var(--bd);transform:translateX(-102%);transition:transform .25s ease;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 14px) 12px 24px}
+nav.open{transform:none;box-shadow:var(--sh)}
+nav .nb{display:flex;align-items:center;gap:10px;padding:4px 8px 12px}
+nav h6{margin:14px 10px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:11px;color:var(--tx);text-decoration:none;margin-bottom:2px}
+nav a i{width:18px;text-align:center;color:var(--mut)}
+nav a:hover{background:var(--bg)}
+nav a.on{background:var(--ac2);color:var(--ac);font-weight:600}
+nav a.on i{color:var(--ac)}
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(5,8,20,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+main{padding:16px 14px 80px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px}
+.bar h1{margin:0;font-size:22px;letter-spacing:-.01em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px;box-shadow:var(--sh);margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
+.kpi small{display:block;color:var(--mut);font-size:12px}
+.kpi b{display:block;font-size:22px;line-height:1.3;margin:2px 0}
+.kpi span{color:var(--mut);font-size:12px}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:var(--bg);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.clk{cursor:pointer}
+tr.clk:hover td{background:var(--ac2)}
+.badge{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--bd);color:var(--mut);white-space:nowrap}
+.badge.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.badge.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.badge.err{color:var(--err);border-color:color-mix(in srgb,var(--err) 40%,transparent)}
+.badge.ac{color:var(--ac);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
+.btn{border:0;border-radius:10px;background:var(--ac);color:#fff;padding:8px 14px;font-weight:600;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn.danger{background:var(--err)}
+.btn.sm{padding:4px 10px;font-size:12.5px;border-radius:8px}
+.btn.block{width:100%;padding:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.in{width:100%;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);padding:9px 11px;font:inherit;font-size:13.5px;outline:none}
+.in:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac2)}
+textarea.in{resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.filters{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:12px}
+.fld{display:grid;gap:4px;margin-bottom:10px}
+.fld label{font-size:12px;font-weight:600;color:var(--mut)}
+.fld small{color:var(--mut);font-size:12px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:8px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px;margin:4px 0 12px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.spin{text-align:center;color:var(--mut);padding:30px}
+.err-box{border:1px solid color-mix(in srgb,var(--err) 40%,transparent);background:color-mix(in srgb,var(--err) 8%,transparent);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:1fr;gap:8px 14px;margin-bottom:12px}
+.kv div small{display:block;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.kv div span{word-break:break-word}
+.pre{background:var(--code);color:#e7eaf6;border-radius:12px;padding:12px;overflow:auto;font-size:12.5px;max-height:300px;white-space:pre-wrap;word-break:break-word;margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{border:1px solid var(--bd);border-radius:20px;padding:2px 10px;font-size:12.5px;background:var(--bg)}
+.chart{width:100%;height:auto;display:block}
+.tl{fill:var(--mut);font-size:10px}
+.hb{display:grid;gap:8px}
+.hb div{display:grid;grid-template-columns:110px 1fr 50px;gap:8px;align-items:center;font-size:13px}
+.hb em{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;display:block}
+.hb em i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.prog{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--ac)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.authwrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.auth-card{width:min(440px,100%);padding:24px;position:relative}
+.auth-card h1{text-align:center;margin:0 0 4px;font-size:22px}
+.auth-card .gear{position:absolute;top:12px;right:12px}
+.auth-card p.ctr{margin:0 0 14px}
+.rowb{display:flex;justify-content:space-between;gap:10px;margin:12px 0 0;font-size:13.5px}
+.sep{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12.5px;margin:16px 0 12px}
+.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--bd)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mgrid .btn{padding:9px 8px;font-size:13px}
+.msg{border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:13.5px;background:color-mix(in srgb,var(--err) 10%,transparent);color:var(--err)}
+.msg.okmsg{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-size:30px;font-weight:700;overflow:hidden;flex:none}
+.avatar.sm{width:40px;height:40px;font-size:16px}
+.banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.banner span{flex:1 1 220px}
+.qrbox{background:#fff;padding:10px;border-radius:12px;display:inline-block;line-height:0;margin:6px 0}
+.qrbox svg{width:210px;height:210px}
+.bigcode{font:700 34px/1.2 ui-monospace,monospace;letter-spacing:8px;text-align:center;background:var(--ac2);color:var(--ac);border-radius:12px;padding:14px;margin:10px 0}
+.meter{height:6px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%}
+video.cam{width:100%;border-radius:12px;background:#000}
+dialog{border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);padding:0;width:min(520px,calc(100vw - 24px));box-shadow:var(--sh);max-height:92vh}
+dialog.wide{width:min(760px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(5,8,20,.55);backdrop-filter:blur(3px)}
+.dlg{padding:18px;overflow:auto;max-height:90vh}
+.dlg h3{margin:0 0 8px}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.dh h3{margin:0}
+.drow{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+#toasts{position:fixed;z-index:80;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:8px;justify-items:center;pointer-events:none;padding:0 12px}
+.toast{background:var(--code);color:#e7eaf6;border-radius:12px;padding:9px 16px;font-size:13.5px;box-shadow:var(--sh);animation:up .25s ease;max-width:520px}
+.toast.err{background:var(--err);color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(3,1fr)}.filters{grid-template-columns:repeat(4,1fr)}.kv{grid-template-columns:1fr 1fr}.grid.two{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){
+.ib.menu{display:none}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr)}
+nav{position:sticky;top:58px;height:calc(100vh - 58px);transform:none;width:auto;max-width:none;z-index:1;background:transparent;border:0;border-right:1px solid var(--bd);padding-top:14px}
+.scrim{display:none}
+main{padding:24px 30px 90px}
+.kpis{grid-template-columns:repeat(5,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="auth" class="authwrap hide"><div class="card auth-card" id="authCard"></div></div>
+<div id="app" class="hide">
+<header class="top">
+<button class="ib menu" data-act="nav-open" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+<span class="logo"><i class="fa-solid fa-shield-halved"></i></span>
+<h2 id="pageTitle">Dashboard</h2>
+<button class="ib" data-act="settings" aria-label="Pengaturan"><i class="fa-solid fa-gear"></i></button>
+<button class="ib" data-act="theme" aria-label="Tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+<button class="ib" data-act="logout" aria-label="Keluar"><i class="fa-solid fa-right-from-bracket"></i></button>
+</header>
+<div class="shell">
+<nav id="nav"></nav>
+<div class="scrim" id="scrim" data-act="nav-close"></div>
+<main><div id="banner"></div><div id="content"></div></main>
+</div>
+</div>
+<dialog id="ask">
+<form id="askForm" class="dlg">
+<h3 id="askT"></h3>
+<p id="askM" class="mut"></p>
+<div id="askH"></div>
+<div id="askF"></div>
+<div class="drow"><button type="button" class="btn ghost" id="askCancel">Batal</button><button type="submit" class="btn" id="askOk">Simpan</button></div>
+</form>
+</dialog>
+<dialog id="detail" class="wide">
+<div class="dlg">
+<div class="dh"><h3 id="detT"></h3><button class="ib" data-act="close-detail" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div>
+<div id="detB"></div>
+</div>
+</dialog>
+<input type="file" id="fileIn" class="hide">
+<div id="toasts"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s===null||s===undefined?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mk=store=>({get(k,d){try{const v=store.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{store.setItem(k,v)}catch(e){}},del(k){try{store.removeItem(k)}catch(e){}}});
+const ls=mk(window.localStorage);
+const ss=mk(window.sessionStorage);
+const defaultBase=()=>/^https?:$/.test(location.protocol)?location.origin:"http://localhost:7860";
+const base=()=>(ls.get("caca.base","")||defaultBase()).replace(/\/+$/,"");
+const redirectUri=()=>ls.get("caca.redirect","")||location.origin+location.pathname;
+const spin=`<div class="spin"><i class="fa-solid fa-spinner fa-spin"></i> Memuat...</div>`;
+const empty=t=>`<div class="empty"><i class="fa-regular fa-folder-open" style="font-size:24px"></i><p>${esc(t||"Tidak ada data.")}</p></div>`;
+const dt=v=>v?new Date(v).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"-";
+const num=v=>v===null||v===undefined?"-":Number(v).toLocaleString("id-ID");
+const pct=v=>v===null||v===undefined?"-":(v*100).toFixed(1)+"%";
+const dur=s=>{if(s===null||s===undefined)return"-";s=Math.round(s);const m=Math.floor(s/60);return m?m+" mnt "+(s%60)+" dtk":s+" dtk"};
+const bytes=n=>{if(n===null||n===undefined)return"-";const u=["B","KB","MB","GB"];let i=0,v=Number(n);while(v>=1024&&i<3){v/=1024;i++}return v.toFixed(i?1:0)+" "+u[i]};
+const short=s=>s?String(s).slice(0,8):"-";
+const day=d=>{d=String(d);if(/^\d{8}$/.test(d))return d.slice(4,6)+"/"+d.slice(6);return d.slice(5,10).replace("-","/")};
+const badge=(t,k)=>`<span class="badge ${k||""}">${esc(t)}</span>`;
+const statusBadge=s=>badge(s,{active:"ok",blocked:"err",disabled:"warn",suspended:"warn"}[s]||"");
+const roleBadge=r=>badge(r,{owner:"ac",admin:"ac",moderator:"warn"}[r]||"");
+const kv=(l,v)=>`<div><small>${esc(l)}</small><span>${v===null||v===undefined||v===""?"-":v}</span></div>`;
+const lines=t=>String(t||"").split("\n").map(x=>x.trim()).filter(Boolean);
+const csv=t=>String(t||"").split(",").map(x=>x.trim()).filter(Boolean);
+const pwIssues=p=>{const r=[];if(p.length<8)r.push("minimal 8 karakter");if(!/[a-z]/.test(p))r.push("huruf kecil");if(!/[A-Z]/.test(p))r.push("huruf besar");if(!/[0-9]/.test(p))r.push("angka");if(!/[^A-Za-z0-9]/.test(p))r.push("simbol");return r};
+const b64uToBuf=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");s+="=".repeat((4-s.length%4)%4);const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer};
+const bufToB64u=b=>{const a=new Uint8Array(b);let s="";a.forEach(x=>{s+=String.fromCharCode(x)});return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+
+let T=null;
+try{T=JSON.parse(ls.get("caca.tokens","null"))}catch(e){T=null}
+let ME=null,TENANT=null,retryFn=null,timers=[],refreshing=null,termsBusy=null,uid=0;
+const S={tusers:{page:1,q:"",status:"",role:""},taudit:{page:1,user_id:"",event:""}};
+const METHODS=["password","whatsapp_otp","sms_otp","email_otp","magic_link","google","github","passkey","qr","telegram","telegram_bot","totp","anonymous","sso"];
+const API_SCOPES=["users:read","auth:verify","audit:read","config:read"];
+const later=(fn,ms)=>{timers.push(setTimeout(fn,ms))};
+const clearTimers=()=>{timers.forEach(clearTimeout);timers=[]};
+const saveTokens=d=>{T={access:d.access_token,refresh:d.refresh_token};ls.set("caca.tokens",JSON.stringify(T))};
+const clearTokens=()=>{T=null;ls.del("caca.tokens")};
+const role=()=>ME?ME.user.role:"";
+const isAdmin=()=>["admin","owner"].includes(role());
+const isStaff=()=>["admin","owner","moderator"].includes(role());
+const anon=()=>!!(ME&&ME.user.is_anonymous);
+const authVisible=()=>!$("#auth").classList.contains("hide");
+
+class ApiError extends Error{
+constructor(status,code,message,details,retry){super(message);this.status=status;this.code=code;this.details=details||{};this.retry=retry}
+}
+const errMsg=e=>{
+let m=e.message||"Terjadi kesalahan";
+if(e.code==="verification_required")m="Fitur ini butuh identitas yang terverifikasi lewat jalur normal. Verifikasi email Anda terlebih dahulu.";
+const d=e.details||{};
+if(Array.isArray(d.fields)&&d.fields.length)m+=": "+d.fields.map(x=>x.field+" "+x.message).join("; ");
+if(d.attempts_left!==undefined)m+=" (sisa percobaan: "+d.attempts_left+")";
+if(d.captcha_required)m+=" (butuh captcha: isi token di pengaturan)";
+if(e.retry)m+=" (coba lagi dalam "+e.retry+" detik)";
+return m;
+};
+
+async function raw(method,path,o={}){
+const q=new URLSearchParams();
+Object.entries(o.query||{}).forEach(([k,v])=>{if(v!==""&&v!==null&&v!==undefined)q.set(k,v)});
+const qs=q.toString();
+const headers={};
+const client=ls.get("caca.client","");
+if(client)headers["X-Client-Id"]=client;
+const cap=ls.get("caca.captcha","");
+if(cap)headers["X-Captcha-Token"]=cap;
+if(T&&o.auth!==false)headers.Authorization="Bearer "+T.access;
+let body;
+if(o.file){body=new FormData();body.append("file",o.file)}
+else if(o.body!==undefined){headers["Content-Type"]="application/json";body=JSON.stringify(o.body)}
+let res;
+try{res=await fetch(base()+path+(qs?"?"+qs:""),{method,headers,body})}
+catch(e){throw new ApiError(0,"network","Tidak dapat menghubungi server. Periksa Base URL dan pengaturan CORS.")}
+const text=await res.text();
+if(o.text&&res.ok)return text;
+let json=null;
+try{json=JSON.parse(text)}catch(e){}
+if(!res.ok||(json&&json.success===false)){
+const er=(json&&json.error)||{};
+throw new ApiError(res.status,er.code||"http_"+res.status,er.message||res.statusText||"Permintaan gagal",er.details,res.headers.get("retry-after"));
+}
+return json||{data:{},meta:{}};
+}
+function refreshTokens(){
+if(!T||!T.refresh)return Promise.reject(new Error("no session"));
+if(!refreshing)refreshing=raw("POST","/auth/refresh",{auth:false,body:{refresh_token:T.refresh}}).then(r=>{saveTokens(r.data)}).finally(()=>{refreshing=null});
+return refreshing;
+}
+async function api(method,path,o={}){
+let refreshed=false,termsDone=false;
+for(;;){
+try{return await raw(method,path,o)}
+catch(e){
+if(o.auth===false)throw e;
+if(e.code==="token_expired"&&!refreshed){
+refreshed=true;
+try{await refreshTokens()}catch(x){forceLogout("Sesi berakhir, silakan masuk lagi.");throw e}
+continue;
+}
+if(["invalid_token","token_revoked","missing_token"].includes(e.code)&&T){forceLogout("Sesi berakhir, silakan masuk lagi.");throw e}
+if(e.code==="terms_required"&&!termsDone){termsDone=true;if(await termsFlow())continue}
+throw e;
+}
+}
+}
+const pub=(method,path,body)=>api(method,path,{auth:false,body});
+async function guard(fn){
+try{return await fn()}catch(e){toast(errMsg(e),"err");return undefined}
+}
+function toast(msg,type){
+const el=document.createElement("div");
+el.className="toast"+(type==="err"?" err":"");
+el.textContent=msg;
+$("#toasts").appendChild(el);
+setTimeout(()=>el.remove(),type==="err"?4200:2400);
+}
+async function copyText(text){
+try{await navigator.clipboard.writeText(text);toast("Disalin ke clipboard")}
+catch(e){
+const t=document.createElement("textarea");
+t.value=text;t.style.position="fixed";t.style.opacity="0";
+document.body.appendChild(t);t.select();
+try{document.execCommand("copy");toast("Disalin ke clipboard")}catch(x){toast("Gagal menyalin","err")}
+t.remove();
+}
+}
+function download(name,text,type){
+const url=URL.createObjectURL(new Blob([text],{type}));
+const a=document.createElement("a");
+a.href=url;a.download=name;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function pickFile(accept){
+return new Promise(res=>{
+const i=$("#fileIn");
+i.value="";i.accept=accept||"";
+i.addEventListener("change",()=>res(i.files&&i.files[0]||null),{once:true});
+i.addEventListener("cancel",()=>res(null),{once:true});
+i.click();
+});
+}
+function qrSvg(text){
+if(typeof window.qrcode!=="function")return `<code style="line-height:1.4;word-break:break-all;color:#000;font-size:11px">${esc(text)}</code>`;
+const q=window.qrcode(0,"M");
+q.addData(text);q.make();
+const n=q.getModuleCount();
+let d="";
+for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path d="${d}" fill="#000"/></svg>`;
+}
+
+const askState={res:null,fields:[]};
+function fieldHtml(f){
+const id="f"+(++uid);
+const req=f.required?" required":"";
+let inp;
+if(f.type==="select"){
+inp=`<select class="in" name="${esc(f.name)}" id="${id}">${f.options.map(o=>{const p=Array.isArray(o)?o:[o,o];return `<option value="${esc(p[0])}"${String(p[0])===String(f.value)?" selected":""}>${esc(p[1])}</option>`}).join("")}</select>`;
+}else if(f.type==="textarea"){
+inp=`<textarea class="in" name="${esc(f.name)}" id="${id}" rows="${f.rows||4}" placeholder="${esc(f.placeholder||"")}" spellcheck="false"${req}>${esc(f.value||"")}</textarea>`;
+}else if(f.type==="checkbox"){
+return `<label class="chk"><input type="checkbox" name="${esc(f.name)}"${f.value?" checked":""}> ${esc(f.label)}</label>`;
+}else if(f.type==="checks"){
+return `<div class="fld"><label>${esc(f.label)}</label><div class="checks">${f.options.map(o=>{const p=Array.isArray(o)?o:[o,o];return `<label class="chk"><input type="checkbox" name="${esc(f.name)}" value="${esc(p[0])}"${(f.value||[]).includes(p[0])?" checked":""}> ${esc(p[1])}</label>`}).join("")}</div></div>`;
+}else{
+inp=`<input class="in" name="${esc(f.name)}" id="${id}" type="${f.type||"text"}" value="${esc(f.value===null||f.value===undefined?"":f.value)}" placeholder="${esc(f.placeholder||"")}"${f.min!==undefined?` min="${f.min}"`:""}${f.max!==undefined?` max="${f.max}"`:""}${f.list?` list="${esc(f.list)}"`:""}${f.meter?` data-meter="m_${esc(f.name)}"`:""} autocomplete="${f.type==="password"?"new-password":"off"}"${req}>`;
+}
+return `<div class="fld"><label for="${id}">${esc(f.label)}</label>${inp}${f.meter?`<div id="m_${esc(f.name)}"></div>`:""}${f.hint?`<small>${esc(f.hint)}</small>`:""}</div>`;
+}
+function readForm(fm,fields){
+const out={};
+fields.forEach(f=>{
+if(f.type==="checks")out[f.name]=$$(`input[name="${f.name}"]:checked`,fm).map(x=>x.value);
+else if(f.type==="checkbox")out[f.name]=fm.elements[f.name].checked;
+else{
+const rawv=fm.elements[f.name].value;
+const v=f.type==="password"?rawv:rawv.trim();
+out[f.name]=f.type==="number"?(v===""?null:Number(v)):v;
+}
+});
+return out;
+}
+function ask(o){
+return new Promise(resolve=>{
+if(askState.res)finishAsk(null);
+askState.fields=o.fields||[];
+$("#askT").textContent=o.title||"";
+$("#askM").innerHTML=o.message?esc(o.message):"";
+$("#askM").classList.toggle("hide",!o.message);
+$("#askH").innerHTML=o.html||"";
+$("#askF").innerHTML=askState.fields.map(fieldHtml).join("");
+const ok=$("#askOk");
+ok.textContent=o.ok||"Simpan";
+ok.className="btn"+(o.danger?" danger":"");
+$("#askCancel").classList.toggle("hide",!!o.info);
+askState.res=resolve;
+$("#ask").showModal();
+});
+}
+function finishAsk(v){
+if(askState.res){const r=askState.res;askState.res=null;r(v)}
+if($("#ask").open)$("#ask").close();
+}
+$("#askForm").addEventListener("submit",ev=>{ev.preventDefault();finishAsk(readForm($("#askForm"),askState.fields))});
+$("#askCancel").addEventListener("click",()=>finishAsk(null));
+$("#ask").addEventListener("close",()=>finishAsk(null));
+$("#detail").addEventListener("click",ev=>{if(ev.target.id==="detail")ev.target.close()});
+const confirmBox=(title,message,okText,danger)=>ask({title,message,ok:okText||"Lanjutkan",danger});
+const info=(title,message,html)=>ask({title,message,html,ok:"Mengerti",info:true});
+function secretBox(title,rows,message){
+const html=rows.map(r=>`<div class="fld"><label>${esc(r[0])}</label><div class="row" style="flex-wrap:nowrap"><input class="in mono" readonly value="${esc(r[1])}"><button type="button" class="btn ghost sm" data-act="copy" data-v="${esc(r[1])}"><i class="fa-regular fa-copy"></i></button></div></div>`).join("");
+return ask({title,message:message||"Simpan nilai ini sekarang. Rahasia hanya ditampilkan satu kali.",html,ok:"Sudah saya simpan",info:true});
+}
+function openDetail(title,html){
+$("#detT").textContent=title;
+$("#detB").innerHTML=html;
+if(!$("#detail").open)$("#detail").showModal();
+}
+const closeDetail=()=>{if($("#detail").open)$("#detail").close()};
+function fail(el,e,retry){
+retryFn=retry||null;
+el.innerHTML=`<div class="err-box"><span><i class="fa-solid fa-circle-exclamation"></i> ${esc(errMsg(e))}</span>${retry?`<button class="btn ghost sm" data-act="retry"><i class="fa-solid fa-rotate"></i> Coba lagi</button>`:""}</div>`;
+}
+function pager(view,meta){
+if(!meta)return"";
+const page=meta.page,pages=Math.max(Math.ceil(meta.total/meta.per_page),1);
+return `<div class="pager"><span>${num(meta.total)} data · halaman ${page} dari ${pages}</span><span class="row"><button class="btn ghost sm" data-act="pg" data-v="${view}" data-p="${page-1}"${page<=1?" disabled":""}><i class="fa-solid fa-chevron-left"></i></button><button class="btn ghost sm" data-act="pg" data-v="${view}" data-p="${page+1}"${page>=pages?" disabled":""}><i class="fa-solid fa-chevron-right"></i></button></span></div>`;
+}
+const fsel=(name,opts,val)=>`<select class="in" name="${name}">${opts.map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(val)?" selected":""}>${esc(o[1])}</option>`).join("")}</select>`;
+const finp=(name,ph,val)=>`<input class="in" name="${name}" placeholder="${esc(ph)}" value="${esc(val||"")}" autocomplete="off">`;
+const formVals=f=>{const o=Object.fromEntries(new FormData(f));Object.keys(o).forEach(k=>{if(typeof o[k]==="string"&&!/pass/i.test(k))o[k]=o[k].trim()});return o};
+
+function barChart(items,color){
+if(!items||!items.length)return empty("Belum ada data.");
+const w=320,h=130,p={l:6,r:6,t:14,b:20};
+const max=Math.max(1,...items.map(i=>i.value));
+const bw=(w-p.l-p.r)/items.length;
+const bars=items.map((it,i)=>{
+const bh=(it.value/max)*(h-p.t-p.b);
+const bx=p.l+i*bw+bw*.15;
+return `<rect x="${bx}" y="${h-p.b-bh}" width="${bw*.7}" height="${Math.max(bh,1)}" rx="3" fill="${color||"var(--ac)"}"/><text class="tl" x="${bx+bw*.35}" y="${h-6}" text-anchor="middle">${esc(day(it.date))}</text><text class="tl" x="${bx+bw*.35}" y="${h-p.b-bh-3}" text-anchor="middle">${it.value}</text>`;
+}).join("");
+return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img">${bars}</svg>`;
+}
+function hbars(items){
+if(!items||!items.length)return empty("Belum ada data.");
+const max=Math.max(1,...items.map(i=>i.count));
+return `<div class="hb">${items.map(i=>`<div><span>${esc(i.method)}</span><em><i style="width:${(i.count/max*100).toFixed(1)}%"></i></em><b>${num(i.count)}</b></div>`).join("")}</div>`;
+}
+function meter(i){
+const issues=pwIssues(i.value);
+const box=$("#"+i.dataset.meter);
+if(!box)return;
+const score=5-issues.length;
+box.innerHTML=`<div class="meter"><i style="width:${score*20}%;background:${score>=5?"var(--ok)":score>=3?"var(--warn)":"var(--err)"}"></i></div><div class="sub">${issues.length?"Kurang: "+esc(issues.join(", ")):"Password kuat"}</div>`;
+}
+document.addEventListener("input",ev=>{const m=ev.target.closest("[data-meter]");if(m)meter(m)});
+
+const AUTH=$("#authCard");
+function authShell(title,sub,inner,back){
+AUTH.innerHTML=`<button class="ib gear" data-act="settings" aria-label="Pengaturan"><i class="fa-solid fa-gear"></i></button><div class="logo big"><i class="fa-solid fa-shield-halved"></i></div><h1>${esc(title)}</h1>${sub?`<p class="mut ctr">${esc(sub)}</p>`:`<p class="ctr"></p>`}<div id="aMsg" class="msg hide"></div>${inner}${back?`<button class="btn ghost block" data-act="auth-view" data-v="login" style="margin-top:12px"><i class="fa-solid fa-arrow-left"></i> Kembali</button>`:""}`;
+}
+function aMsg(t,kind){
+const b=$("#aMsg");
+if(!b)return;
+b.textContent=t||"";
+b.className="msg"+(kind==="ok"?" okmsg":"")+(t?"":" hide");
+}
+const report=e=>{if(authVisible())aMsg(errMsg(e));else toast(errMsg(e),"err")};
+async function authAction(fn,form){
+const btns=form?$$("button[type=submit]",form):[];
+btns.forEach(b=>{b.disabled=true});
+try{await fn()}
+catch(e){
+if(e.code==="account_disabled")aMsg("Akun ini dinonaktifkan. Pilih 'Aktifkan kembali akun' untuk memulihkannya.");
+else aMsg(errMsg(e));
+}finally{btns.forEach(b=>{b.disabled=false})}
+}
+const AV={login:avLogin,register:avRegister,forgot:avForgot,otp:avOtp,magic:avMagic,sso:avSso,tgbot:avTgBot,qr:avQr,reactivate:avReactivate,reset:avReset};
+function authView(name,arg){clearTimers();AV[name](arg)}
+function showAuth(msg){
+$("#app").classList.add("hide");
+$("#auth").classList.remove("hide");
+authView("login");
+if(msg)aMsg(msg);
+}
+function tgWidget(sel,handler){
+const u=ls.get("caca.tgbot","").replace(/^@/,"");
+const box=$(sel);
+if(!box||!u)return;
+window.onTelegramAuth=handler;
+const s=document.createElement("script");
+s.async=true;
+s.src="https://telegram.org/js/telegram-widget.js?22";
+s.setAttribute("data-telegram-login",u);
+s.setAttribute("data-size","large");
+s.setAttribute("data-onauth","onTelegramAuth(user)");
+box.appendChild(s);
+}
+function avLogin(){
+const btn=(act,icon,label,extra)=>`<button class="btn ghost" data-act="${act}" ${extra||""}><i class="${icon}"></i> ${label}</button>`;
+authShell("Masuk","Selamat datang kembali",`<form data-form="login" autocomplete="on">
+<div class="fld"><label for="lgE">Email</label><input class="in" id="lgE" name="email" type="email" autocomplete="username" required></div>
+<div class="fld"><label for="lgP">Password</label><input class="in" id="lgP" name="password" type="password" autocomplete="current-password" required></div>
+<button class="btn block" type="submit">Masuk</button></form>
+<div class="rowb"><a href="#" data-act="auth-view" data-v="forgot">Lupa password?</a><a href="#" data-act="auth-view" data-v="register">Buat akun</a></div>
+<div class="sep">atau masuk dengan</div>
+<div class="mgrid">
+${btn("auth-view","fa-solid fa-message","Kode OTP",'data-v="otp"')}
+${btn("auth-view","fa-solid fa-wand-magic-sparkles","Magic link",'data-v="magic"')}
+${btn("oauth","fa-brands fa-google","Google",'data-k="oauth" data-n="google"')}
+${btn("oauth","fa-brands fa-github","GitHub",'data-k="oauth" data-n="github"')}
+${btn("pk-login","fa-solid fa-fingerprint","Passkey")}
+${btn("auth-view","fa-solid fa-qrcode","Kode QR",'data-v="qr"')}
+${btn("auth-view","fa-brands fa-telegram","Telegram Bot",'data-v="tgbot"')}
+${btn("auth-view","fa-solid fa-building","SSO",'data-v="sso"')}
+${btn("anon","fa-solid fa-user-secret","Lanjut sebagai tamu")}
+${btn("auth-view","fa-solid fa-power-off","Aktifkan kembali akun",'data-v="reactivate"')}
+</div><div id="tgw" class="ctr" style="margin-top:12px"></div>`);
+tgWidget("#tgw",u=>authAction(()=>attemptLogin(()=>pub("POST","/auth/telegram/login",u))));
+}
+function avRegister(){
+authShell("Buat akun","Akun langsung aktif, email diverifikasi setelahnya",`<form data-form="register">
+<div class="fld"><label>Nama</label><input class="in" name="name" autocomplete="name"></div>
+<div class="fld"><label>Email</label><input class="in" name="email" type="email" autocomplete="username" required></div>
+<div class="fld"><label>Password</label><input class="in" name="password" type="password" autocomplete="new-password" data-meter="rgM" required><div id="rgM"></div></div>
+<button class="btn block" type="submit">Daftar</button></form>`,true);
+}
+function avForgot(){
+authShell("Lupa password","Kami kirim tautan reset ke email Anda",`<form data-form="forgot"><div class="fld"><label>Email</label><input class="in" name="email" type="email" required></div><button class="btn block" type="submit">Kirim tautan</button></form>`,true);
+}
+function avMagic(){
+authShell("Magic link","Masuk tanpa password lewat tautan email",`<form data-form="magic"><div class="fld"><label>Email</label><input class="in" name="email" type="email" required></div><button class="btn block" type="submit">Kirim tautan</button></form>`,true);
+}
+const OT={channel:"whatsapp",target:""};
+function countdown(sel,sec,label){
+let n=sec;
+const tick=()=>{
+const el=$(sel);
+if(!el)return;
+if(n<=0){el.disabled=false;el.textContent=label;return}
+el.disabled=true;
+el.textContent=label+" ("+n+")";
+n--;
+later(tick,1000);
+};
+tick();
+}
+function avOtp(step){
+if(step==="code"){
+authShell("Masukkan kode",`Kode dikirim ke ${OT.target}`,`<form data-form="otpVerify"><div class="fld"><label>Kode 6 digit</label><input class="in" name="code" inputmode="numeric" maxlength="6" pattern="\\d{6}" autocomplete="one-time-code" required></div><button class="btn block" type="submit">Verifikasi dan masuk</button></form><button class="btn ghost block" id="otpRs" data-act="otp-resend" style="margin-top:10px" disabled>Kirim ulang</button>`,true);
+countdown("#otpRs",60,"Kirim ulang");
+return;
+}
+authShell("Login dengan kode","Kode 6 digit berlaku 5 menit",`<form data-form="otpReq"><div class="fld"><label>Kirim lewat</label><select class="in" name="channel"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="email">Email</option></select></div><div class="fld"><label>Nomor atau email</label><input class="in" name="target" placeholder="0812xxxxxxx atau nama@email.com" required></div><button class="btn block" type="submit">Kirim kode</button></form>`,true);
+}
+async function avSso(){
+authShell("Login SSO","Pilih penyedia identitas organisasi Anda",spin,true);
+try{
+const r=await pub("GET","/auth/sso/providers");
+const list=r.data.providers;
+authShell("Login SSO","Pilih penyedia identitas organisasi Anda",list.length?list.map(p=>`<button class="btn ghost block" style="margin-bottom:8px" data-act="oauth" data-k="sso" data-n="${esc(p.name)}"><i class="fa-solid fa-building"></i> ${esc(p.label)}</button>`).join(""):`<p class="mut ctr">Belum ada penyedia SSO.</p>`,true);
+}catch(e){authShell("Login SSO","",``,true);aMsg(errMsg(e))}
+}
+async function avTgBot(){
+authShell("Login Telegram","",spin,true);
+try{
+const r=await pub("POST","/auth/telegram-bot/start");
+const d=r.data;
+authShell("Login Telegram","Buka bot, tekan Start, lalu masukkan kode yang dikirim bot",`<a class="btn block" href="${esc(d.deep_link)}" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Buka bot Telegram</a><p class="mut ctr" id="tgS" style="margin-top:12px">Menunggu Anda menekan Start...</p><form data-form="tgverify" class="hide" id="tgF"><input type="hidden" name="token" value="${esc(d.token)}"><div class="fld"><label>Kode 6 digit</label><input class="in" name="code" inputmode="numeric" maxlength="6" required></div><button class="btn block" type="submit">Verifikasi dan masuk</button></form>`,true);
+const run=async()=>{
+if(!$("#tgS"))return;
+try{
+const s=(await pub("POST","/auth/telegram-bot/status",{token:d.token})).data.status;
+if(s==="otp_sent"){$("#tgS").textContent="Kode sudah dikirim ke Telegram Anda.";$("#tgF").classList.remove("hide");return}
+if(s==="unbound"){$("#tgS").textContent="Akun Telegram ini belum tertaut. Tautkan dari menu Identitas setelah masuk.";return}
+if(s==="expired"||s==="invalid"||s==="conflict"){$("#tgS").textContent="Sesi tidak dapat dipakai lagi. Ulangi dari awal.";return}
+}catch(e){}
+later(run,2500);
+};
+run();
+}catch(e){aMsg(errMsg(e))}
+}
+async function avQr(){
+authShell("Login dengan QR","",spin,true);
+try{
+const r=await pub("POST","/auth/qr/create");
+const d=r.data;
+authShell("Login dengan QR","Pindai dari menu Keamanan di perangkat yang sudah login",`<div class="ctr"><div class="qrbox">${qrSvg(d.qr_payload)}</div><p class="mut" id="qrS">Menunggu pemindaian...</p><p class="sub">Berlaku <b id="qrT">${d.expires_in}</b> detik</p><button class="btn ghost sm" data-act="copy" data-v="${esc(d.qr_payload)}"><i class="fa-regular fa-copy"></i> Salin kode</button></div>`,true);
+let left=d.expires_in;
+const run=async()=>{
+if(!$("#qrS"))return;
+left-=d.poll_interval;
+const t=$("#qrT");
+if(t)t.textContent=Math.max(left,0);
+try{
+const p=await pub("POST","/auth/qr/poll",{qr_id:d.qr_id,poll_token:d.poll_token});
+const s=p.data.status;
+if(s==="approved"){await onLogin(p.data);return}
+if(s==="scanned")$("#qrS").textContent="Sudah dipindai, menunggu persetujuan...";
+if(s==="rejected"||s==="expired"||left<=0){
+$("#qrS").innerHTML=`${s==="rejected"?"Permintaan ditolak.":"Kode QR kedaluwarsa."} <a href="#" data-act="auth-view" data-v="qr">Buat ulang</a>`;
+return;
+}
+}catch(e){report(e);return}
+later(run,d.poll_interval*1000);
+};
+later(run,d.poll_interval*1000);
+}catch(e){aMsg(errMsg(e))}
+}
+function avReactivate(){
+authShell("Aktifkan kembali akun","Untuk akun yang dinonaktifkan atau dijadwalkan dihapus",`<form data-form="reactivate"><div class="fld"><label>Email</label><input class="in" name="email" type="email" required></div><div class="fld"><label>Password</label><input class="in" name="password" type="password" required></div><button class="btn block" type="submit">Aktifkan dan masuk</button></form>`,true);
+}
+let RESET_TOKEN="";
+async function avReset(token){
+RESET_TOKEN=token||RESET_TOKEN;
+authShell("Reset password","",spin);
+try{
+await pub("POST","/auth/password/reset/validate",{token:RESET_TOKEN});
+authShell("Reset password","Buat password baru",`<form data-form="reset"><div class="fld"><label>Password baru</label><input class="in" name="password" type="password" autocomplete="new-password" data-meter="rsM" required><div id="rsM"></div></div><div class="fld"><label>Ulangi password</label><input class="in" name="confirm" type="password" autocomplete="new-password" required></div><button class="btn block" type="submit">Simpan password</button></form>`,true);
+}catch(e){authShell("Reset password","",``,true);aMsg(errMsg(e))}
+}
+
+const FORMS={
+login:async f=>{const v=formVals(f);await authAction(()=>attemptLogin(()=>pub("POST","/auth/login",{email:v.email,password:v.password})),f)},
+register:async f=>{
+const v=formVals(f);
+const issues=pwIssues(v.password);
+if(issues.length){aMsg("Password kurang kuat: "+issues.join(", "));return}
+await authAction(async()=>{
+const r=await pub("POST","/auth/register",{email:v.email,password:v.password,name:v.name||undefined});
+await onLogin(r.data,{verification:r.data.verification});
+},f);
+},
+forgot:async f=>{
+const v=formVals(f);
+await authAction(async()=>{await pub("POST","/auth/password/forgot",{email:v.email});aMsg("Jika email terdaftar, tautan reset sudah dikirim.","ok")},f);
+},
+magic:async f=>{
+const v=formVals(f);
+await authAction(async()=>{await pub("POST","/auth/magic-link/request",{email:v.email});aMsg("Tautan masuk dikirim. Cek email Anda (berlaku 15 menit).","ok")},f);
+},
+otpReq:async f=>{
+const v=formVals(f);
+await authAction(async()=>{await pub("POST","/auth/otp/request",{channel:v.channel,target:v.target});OT.channel=v.channel;OT.target=v.target;avOtp("code");aMsg("Kode terkirim.","ok")},f);
+},
+otpVerify:async f=>{
+const v=formVals(f);
+await authAction(()=>attemptLogin(()=>pub("POST","/auth/otp/verify",{channel:OT.channel,target:OT.target,code:v.code})),f);
+},
+tgverify:async f=>{
+const v=formVals(f);
+await authAction(()=>attemptLogin(()=>pub("POST","/auth/telegram-bot/verify",{token:v.token,code:v.code})),f);
+},
+reactivate:async f=>{
+const v=formVals(f);
+await authAction(()=>attemptLogin(()=>pub("POST","/users/reactivate",{email:v.email,password:v.password})),f);
+},
+reset:async f=>{
+const v=formVals(f);
+if(v.password!==v.confirm){aMsg("Konfirmasi password tidak sama.");return}
+const issues=pwIssues(v.password);
+if(issues.length){aMsg("Password kurang kuat: "+issues.join(", "));return}
+await authAction(async()=>{
+await pub("POST","/auth/password/reset",{token:RESET_TOKEN,password:v.password});
+authView("login");
+aMsg("Password berhasil diubah. Silakan masuk.","ok");
+},f);
+},
+profile:async f=>{
+const v=formVals(f);
+const r=await guard(()=>api("PATCH","/users/me",{body:{name:v.name||null,bio:v.bio||null,birth_date:v.birth_date||null}}));
+if(r){toast("Profil disimpan");await loadMe();buildNav()}
+},
+prefs:async f=>{
+const fd=new FormData(f);
+const v=formVals(f);
+const p=PREFS;
+const body={locale:v.locale,timezone:v.timezone,notifications:{email:fd.has("n_email"),sms:fd.has("n_sms"),whatsapp:fd.has("n_whatsapp"),marketing:fd.has("n_marketing")},privacy:{profile_visibility:v.profile_visibility,show_email:fd.has("p_email"),show_last_seen:fd.has("p_seen")},auto_location:fd.has("auto_location")};
+const cur=(p.location&&(p.location.query||p.location.label))||"";
+if((v.location_query||"")!==cur)body.location_query=v.location_query||"";
+const r=await guard(()=>api("PUT","/users/me/preferences",{body}));
+if(r){toast("Preferensi disimpan");vPrefs()}
+},
+consent:async f=>{
+const fd=new FormData(f);
+const r=await guard(()=>api("PUT","/users/me/consent",{body:{functional:true,analytics:fd.has("analytics"),marketing:fd.has("marketing")}}));
+if(r)toast("Persetujuan cookie disimpan");
+},
+tconfig:async f=>{
+const v=readForm(f,CONFIG_FIELDS);
+const tri=x=>x==="default"?null:x==="true";
+const body={name:v.name,app_name:v.app_name||null,default_locale:v.default_locale||null,link_base_url:v.link_base_url||null,ui_otp_fallback:tri(v.ui_otp_fallback),terms_enforced:tri(v.terms_enforced),redirect_uris:lines(v.redirect_uris),enabled_methods:v.enabled_methods};
+if(v.provider_order){
+try{body.provider_order=JSON.parse(v.provider_order)}catch(e){toast("Urutan provider bukan JSON yang valid","err");return}
+}else body.provider_order={};
+const r=await guard(()=>api("PATCH","/tenant",{body}));
+if(r){TENANT=r.data.tenant;toast("Konfigurasi disimpan")}
+},
+tterms:async f=>{
+const v=formVals(f);
+const body={version:v.version,title:v.title,content:v.content};
+if(v.url)body.url=v.url;
+const r=await guard(()=>api("POST","/terms",{body}));
+if(r){toast("Versi baru diterbitkan. Semua user diminta menyetujui ulang.");vTTerms()}
+}
+};
+document.addEventListener("submit",ev=>{
+const f=ev.target.closest("form[data-form]");
+if(f){ev.preventDefault();FORMS[f.dataset.form](f);return}
+const fl=ev.target.closest("form[data-filter]");
+if(fl){
+ev.preventDefault();
+const v=fl.dataset.filter;
+Array.from(fl.elements).forEach(el=>{if(el.name)S[v][el.name]=el.value.trim()});
+S[v].page=1;
+LOADERS[v]();
+}
+});
+
+async function attemptLogin(fn){
+try{const r=await fn();await onLogin(r.data)}
+catch(e){
+if(e.code==="mfa_required"){
+const d=await mfaChallenge(e.details);
+if(d)await onLogin(d);
+return;
+}
+throw e;
+}
+}
+async function mfaChallenge(d){
+const token=d.mfa_token;
+const methods=[...(d.methods||[])];
+if(!methods.includes("telegram"))methods.push("telegram");
+const labels={totp:"Aplikasi authenticator",backup_code:"Kode cadangan",email:"Kode lewat email",whatsapp:"Kode lewat WhatsApp",sms:"Kode lewat SMS",telegram:"Kode lewat Telegram"};
+let method=null;
+for(;;){
+if(!method){
+const v=await ask({title:"Verifikasi dua langkah",message:"Pilih cara verifikasi.",fields:[{name:"method",label:"Metode",type:"select",options:methods.map(m=>[m,labels[m]||m]),value:methods[0]}],ok:"Lanjut"});
+if(!v)return null;
+method=v.method;
+if(["email","whatsapp","sms","telegram"].includes(method)){
+try{
+if(method==="telegram")await pub("POST","/auth/mfa/telegram/send",{mfa_token:token});
+else await pub("POST","/auth/mfa/send",{mfa_token:token,method});
+toast("Kode dikirim");
+}catch(e){toast(errMsg(e),"err");if(e.code==="mfa_token_invalid")return null;method=null;continue}
+}
+}
+const v=await ask({title:labels[method]||"Kode",message:"Masukkan kode verifikasi.",fields:[{name:"code",label:"Kode"},{name:"other",label:"Gunakan metode lain",type:"checkbox"}],ok:"Verifikasi"});
+if(!v)return null;
+if(v.other){method=null;continue}
+if(!v.code){toast("Isi kode terlebih dahulu","err");continue}
+try{
+const r=method==="telegram"?await pub("POST","/auth/mfa/telegram/verify",{mfa_token:token,code:v.code}):await pub("POST","/auth/mfa/verify",{mfa_token:token,method,code:v.code});
+return r.data;
+}catch(e){
+toast(errMsg(e),"err");
+if(["mfa_token_invalid","too_many_attempts"].includes(e.code))return null;
+}
+}
+}
+async function loadMe(){
+const r=await api("GET","/users/me");
+ME=r.data;
+}
+async function onLogin(d,extra){
+saveTokens(d);
+try{await loadMe()}catch(e){clearTokens();throw e}
+showApp();
+if(d.is_new_user)toast("Selamat datang! Akun Anda sudah dibuat.");
+await postLogin(extra);
+}
+async function postLogin(extra){
+try{
+if(ME.terms_pending&&await termsFlow()){await loadMe();renderBanner()}
+const v=extra&&extra.verification;
+if(v){
+if(v.delivery==="ui_alert"){await showCode(v.otp);await verifyEmailFlow({sent:true})}
+else if(v.delivery==="email")await verifyEmailFlow({sent:true});
+else if(v.delivery==="failed")toast("Pengiriman email verifikasi gagal. Kirim ulang dari banner di atas.","err");
+}
+const p=ss.get("caca.sso","");
+if(p){ss.del("caca.sso");await processSso(p)}
+}catch(e){toast(errMsg(e),"err")}
+}
+function showCode(code){
+return ask({title:"Kode verifikasi (jalur cadangan)",message:"Semua penyedia pengiriman sedang bermasalah, jadi kode ditampilkan langsung di layar. Masukkan kode ini pada langkah berikutnya. Verifikasi lewat jalur ini belum membuka fitur sensitif.",html:`<div class="bigcode">${esc(code)}</div>`,ok:"Lanjut",info:true});
+}
+async function verifyEmailFlow(o){
+o=o||{};
+if(!o.sent){
+const r=await guard(()=>api("POST","/auth/verify-email/resend"));
+if(!r)return;
+if(r.data.delivery==="ui_alert")await showCode(r.data.otp);
+else toast("Kode dikirim ke email Anda");
+}
+const v=await ask({title:"Verifikasi email",message:"Masukkan kode 6 digit yang dikirim ke email Anda.",fields:[{name:"code",label:"Kode",required:true,placeholder:"123456"}],ok:"Verifikasi"});
+if(!v)return;
+const r2=await guard(()=>api("POST","/auth/verify-email/code",{body:{code:v.code}}));
+if(!r2)return;
+await loadMe();
+renderBanner();
+if(r2.data.full_access)toast("Email terverifikasi");
+else await info("Terverifikasi dengan akses terbatas","Kode diterima lewat jalur cadangan, jadi fitur sensitif tetap tertutup sampai email diverifikasi lewat jalur normal.");
+route();
+}
+async function termsFlow(){
+if(termsBusy)return termsBusy;
+termsBusy=(async()=>{
+let t;
+try{t=(await raw("GET","/terms/current",{auth:false})).data.terms}catch(e){return false}
+if(!t)return false;
+for(;;){
+const v=await ask({title:t.title+" (v"+t.version+")",html:`<pre class="pre">${esc(t.content)}</pre>${t.url?`<p><a href="${esc(t.url)}" target="_blank" rel="noopener">Buka versi lengkap</a></p>`:""}`,fields:[{name:"agree",label:"Saya menyetujui syarat dan ketentuan ini",type:"checkbox"}],ok:"Setujui"});
+if(!v)return false;
+if(v.agree)break;
+toast("Centang persetujuan untuk melanjutkan","err");
+}
+await api("POST","/terms/accept",{body:{terms_id:t.id}});
+return true;
+})().finally(()=>{termsBusy=null});
+return termsBusy;
+}
+async function processSso(token){
+const r=await guard(()=>api("GET","/sso/request/"+encodeURIComponent(token)));
+if(!r)return;
+const d=r.data;
+const go=async a=>{
+const x=await guard(()=>api("POST","/sso/request/"+encodeURIComponent(token)+"/"+a));
+if(x&&/^https?:\/\//i.test(x.data.redirect_to))location.assign(x.data.redirect_to);
+};
+if(d.auto_approve){await go("approve");return}
+const scopeText={openid:"Identitas dasar akun",profile:"Nama, foto, bahasa, dan zona waktu",email:"Alamat email dan status verifikasi"};
+const v=await ask({title:"Izinkan akses?",message:`${d.client_name} (${d.redirect_host}) ingin masuk memakai akun Anda.`,html:`<ul>${d.scopes.map(s=>`<li>${esc(scopeText[s]||s)}</li>`).join("")}</ul>`,fields:[{name:"decision",label:"Keputusan",type:"select",options:[["approve","Izinkan"],["deny","Tolak"]],value:"deny"}],ok:"Lanjutkan"});
+await go(v?v.decision:"deny");
+}
+async function oauthStart(kind,name,link){
+const path=kind==="oauth"?`/auth/oauth/${name}/start`:`/auth/sso/${encodeURIComponent(name)}/start`;
+const r=await api("POST",path,{auth:!!link,body:{redirect_uri:redirectUri(),link:!!link}});
+ss.set("caca.oauth",JSON.stringify({kind,name,link:!!link,state:r.data.state}));
+location.assign(r.data.authorize_url);
+}
+async function oauthCallback(u){
+let pend=null;
+try{pend=JSON.parse(ss.get("caca.oauth","null"))}catch(e){pend=null}
+ss.del("caca.oauth");
+if(u.error){report(new Error("Login dibatalkan oleh penyedia: "+u.error));return}
+if(!pend||pend.state!==u.state){report(new Error("Sesi login sosial tidak valid atau kedaluwarsa."));return}
+const path=pend.kind==="oauth"?`/auth/oauth/${pend.name}/callback`:`/auth/sso/${encodeURIComponent(pend.name)}/callback`;
+const body={code:u.code,state:u.state};
+if(pend.link){
+try{
+await api("POST",path,{body});
+toast("Akun berhasil ditautkan");
+await loadMe();
+location.hash="#identities";
+route();
+}catch(e){
+if(e.code==="identity_in_use")await mergeFlow(e.details.merge_token);
+else toast(errMsg(e),"err");
+}
+return;
+}
+authShell("Memproses login","",spin);
+await authAction(()=>attemptLogin(()=>pub("POST",path,body)));
+if(authVisible()&&!$("#aMsg").textContent)authView("login");
+}
+async function passkeyLogin(){
+if(!window.PublicKeyCredential){aMsg("Peramban ini tidak mendukung passkey.");return}
+const email=(($("#lgE")||{}).value||"").trim();
+await authAction(async()=>{
+let cred;
+const r=await pub("POST","/auth/passkey/login/options",{email:email||undefined});
+const o=r.data.options;
+const opts={...o,challenge:b64uToBuf(o.challenge)};
+if(o.allowCredentials)opts.allowCredentials=o.allowCredentials.map(x=>({...x,id:b64uToBuf(x.id)}));
+try{cred=await navigator.credentials.get({publicKey:opts})}catch(e){throw new Error("Login passkey dibatalkan atau gagal.")}
+const res=cred.response;
+const response={clientDataJSON:bufToB64u(res.clientDataJSON),authenticatorData:bufToB64u(res.authenticatorData),signature:bufToB64u(res.signature)};
+if(res.userHandle)response.userHandle=bufToB64u(res.userHandle);
+const credential={id:cred.id,rawId:bufToB64u(cred.rawId),type:cred.type,response,clientExtensionResults:cred.getClientExtensionResults?cred.getClientExtensionResults():{}};
+await attemptLogin(()=>pub("POST","/auth/passkey/login/verify",{challenge_id:r.data.challenge_id,credential}));
+});
+}
+
+const ROUTES={
+profile:["Profil","fa-user",vProfile],
+security:["Keamanan","fa-shield-halved",vSecurity,"noanon"],
+identities:["Identitas","fa-id-card",vIdentities],
+prefs:["Preferensi","fa-sliders",vPrefs],
+files:["Berkas","fa-folder-open",vFiles,"noanon"],
+account:["Data dan akun","fa-user-gear",vAccount],
+"t-overview":["Ringkasan tenant","fa-building",vTOverview,"staff"],
+"t-users":["Pengguna","fa-users",vTUsers,"staff"],
+"t-audit":["Audit log","fa-clipboard-list",vTAudit,"staff"],
+"t-keys":["API key","fa-key",vTKeys,"admin"],
+"t-hooks":["Webhook","fa-bolt",vTHooks,"admin"],
+"t-templates":["Template pesan","fa-envelope-open-text",vTTemplates,"admin"],
+"t-config":["Konfigurasi","fa-gear",vTConfig,"admin"],
+"t-sso":["SSO","fa-right-to-bracket",vTSso,"admin"],
+"t-terms":["Syarat dan ketentuan","fa-file-contract",vTTerms,"admin"]
+};
+const LOADERS={tusers:()=>loadTUsers(),taudit:()=>loadTAudit()};
+function allowed(k){
+const g=ROUTES[k][3];
+if(!g)return true;
+if(g==="noanon")return !anon();
+if(g==="staff")return isStaff();
+if(g==="admin")return isAdmin();
+return true;
+}
+const avatarHtml=(u,size)=>u.avatar_url?`<img class="avatar ${size||""}" src="${esc(u.avatar_url)}" alt="" referrerpolicy="no-referrer">`:`<div class="avatar ${size||""}">${esc((u.name||u.email||"?").trim().charAt(0).toUpperCase()||"?")}</div>`;
+function buildNav(){
+const u=ME.user;
+const keys=Object.keys(ROUTES).filter(allowed);
+const link=k=>`<a href="#${k}" data-id="${k}"><i class="fa-solid ${ROUTES[k][1]}"></i>${esc(ROUTES[k][0])}</a>`;
+const mine=keys.filter(k=>!k.startsWith("t-")),ten=keys.filter(k=>k.startsWith("t-"));
+$("#nav").innerHTML=`<div class="nb">${avatarHtml(u,"sm")}<div style="min-width:0"><b>${esc(u.name||u.email||"Pengguna")}</b><div class="sub">${esc(u.role)}</div></div></div><h6>Akun saya</h6>${mine.map(link).join("")}${ten.length?`<h6>Tenant</h6>${ten.map(link).join("")}`:""}`;
+}
+function banner(icon,text,action){return `<div class="banner"><i class="fa-solid ${icon} warn"></i><span>${esc(text)}</span>${action}</div>`}
+function renderBanner(){
+const el=$("#banner");
+if(!el||!ME)return;
+const u=ME.user,out=[];
+if(u.is_anonymous)out.push(banner("fa-user-clock","Anda memakai akun sementara. Tautkan email, nomor, atau akun sosial agar data tidak hilang.",`<button class="btn sm" data-act="go" data-v="identities">Tautkan identitas</button>`));
+else if(u.email&&!u.email_verified)out.push(banner("fa-envelope-circle-check","Email Anda belum diverifikasi. Ganti password, API key, dan ekspor data tertutup sampai email terverifikasi.",`<button class="btn sm" data-act="verify-email">Verifikasi sekarang</button>`));
+if(ME.terms_pending)out.push(banner("fa-file-contract","Syarat dan ketentuan terbaru perlu Anda setujui.",`<button class="btn sm" data-act="terms">Tinjau</button>`));
+el.innerHTML=out.join("");
+}
+function showApp(){
+$("#auth").classList.add("hide");
+$("#app").classList.remove("hide");
+buildNav();
+renderBanner();
+route();
+}
+function route(){
+if(!ME)return;
+clearTimers();
+retryFn=null;
+let k=location.hash.slice(1);
+if(!ROUTES[k]||!allowed(k))k="profile";
+$$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.id===k));
+$("#pageTitle").textContent=ROUTES[k][0];
+closeNav();
+window.scrollTo(0,0);
+ROUTES[k][2]();
+}
+function openNav(){$("#nav").classList.add("open");$("#scrim").classList.add("on")}
+function closeNav(){$("#nav").classList.remove("open");$("#scrim").classList.remove("on")}
+function forceLogout(msg){
+clearTokens();
+ME=null;TENANT=null;
+clearTimers();
+finishAsk(null);
+closeDetail();
+showAuth(msg||"");
+}
+
+async function vProfile(){
+const c=$("#content");
+c.innerHTML=spin;
+try{await loadMe()}catch(e){fail(c,e,vProfile);return}
+renderBanner();
+const u=ME.user,p=ME.profile;
+c.innerHTML=`<div class="bar"><h1>Profil</h1></div>
+<div class="card"><div class="row" style="flex-wrap:nowrap;gap:16px">${avatarHtml(u)}<div style="min-width:0"><b style="font-size:17px">${esc(u.name||"(tanpa nama)")}</b><div class="sub">${esc(u.email||"Belum ada email")}</div><div class="row" style="margin-top:8px"><button class="btn sm" data-act="avatar-up"><i class="fa-solid fa-camera"></i> Unggah foto</button>${u.avatar_url?`<button class="btn ghost sm" data-act="avatar-del">Hapus</button>`:""}</div><div class="sub">Maksimal 5 MB, otomatis diperkecil.</div></div></div></div>
+<div class="card"><h3>Data profil</h3><form data-form="profile"><div class="fld"><label>Nama</label><input class="in" name="name" maxlength="100" value="${esc(u.name||"")}"></div><div class="fld"><label>Bio</label><textarea class="in" name="bio" rows="3" maxlength="500">${esc(p.bio||"")}</textarea></div><div class="fld"><label>Tanggal lahir</label><input class="in" name="birth_date" type="date" value="${esc(p.birth_date||"")}"></div><button class="btn" type="submit">Simpan</button></form></div>
+<div class="card"><h3>Informasi akun</h3><div class="kv">${kv("ID",`<code>${esc(u.id)}</code>`)}${kv("Peran",roleBadge(u.role))}${kv("Email",esc(u.email)+(u.email?(u.email_verified?" "+badge("terverifikasi","ok"):" "+badge("belum","warn")):""))}${kv("2FA",u.mfa_enabled?badge("aktif","ok"):badge("mati"))}${kv("Bahasa",esc(u.locale))}${kv("Zona waktu",esc(u.timezone))}${kv("Dibuat",esc(dt(u.created_at)))}${kv("Login terakhir",esc(dt(u.last_login_at)))}</div></div>`;
+}
+
+const pwChange=async()=>{
+const v=await ask({title:"Ganti password",message:"Akun yang masuk lewat OTP atau sosial dan belum punya password boleh mengosongkan password saat ini.",fields:[{name:"current_password",label:"Password saat ini",type:"password"},{name:"new_password",label:"Password baru",type:"password",meter:true,required:true},{name:"confirm",label:"Ulangi password baru",type:"password",required:true}],ok:"Ganti password"});
+if(!v)return;
+if(v.new_password!==v.confirm){toast("Konfirmasi password tidak sama","err");return}
+const issues=pwIssues(v.new_password);
+if(issues.length){toast("Password kurang kuat: "+issues.join(", "),"err");return}
+const body={new_password:v.new_password};
+if(v.current_password)body.current_password=v.current_password;
+const r=await guard(()=>api("PUT","/users/me/password",{body}));
+if(r){toast("Password diubah. "+r.data.sessions_revoked+" sesi lain dicabut.");vSecurity()}
+};
+async function reauthAsk(title){
+if(anon())return {};
+const v=await ask({title,message:"Konfirmasi identitas Anda dengan password atau kode.",html:`<button type="button" class="btn ghost sm" data-act="reauth-send" style="margin-bottom:10px"><i class="fa-solid fa-paper-plane"></i> Kirim kode ke email atau nomor saya</button>`,fields:[{name:"password",label:"Password",type:"password"},{name:"code",label:"Atau kode (authenticator, kode cadangan, atau kode kiriman)"}],ok:"Konfirmasi"});
+if(!v)return null;
+const b={};
+if(v.password)b.password=v.password;
+if(v.code)b.code=v.code;
+if(!b.password&&!b.code){toast("Isi password atau kode","err");return null}
+return b;
+}
+function showBackup(codes){
+const text=codes.join("\n");
+return ask({title:"Kode cadangan",message:"Simpan kode ini di tempat aman. Setiap kode hanya bisa dipakai sekali dan tidak akan ditampilkan lagi.",html:`<pre class="pre">${esc(text)}</pre><div class="acts"><button type="button" class="btn ghost sm" data-act="copy" data-v="${esc(text)}"><i class="fa-regular fa-copy"></i> Salin</button><button type="button" class="btn ghost sm" data-act="dl-text" data-n="kode-cadangan.txt" data-v="${esc(text)}"><i class="fa-solid fa-download"></i> Unduh</button></div>`,ok:"Sudah saya simpan",info:true});
+}
+async function vSecurity(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const res=await Promise.all([api("GET","/mfa"),api("GET","/auth/passkey"),api("GET","/users/me/sessions")]);
+const m=res[0].data,pks=res[1].data.passkeys,ses=res[2].data.sessions;
+const mfaBtns=[];
+if(!m.totp_configured)mfaBtns.push(`<button class="btn sm" data-act="mfa-totp"><i class="fa-solid fa-mobile-screen"></i> Pasang authenticator</button>`);
+if(!m.enabled)mfaBtns.push(`<button class="btn ghost sm" data-act="mfa-otp">2FA lewat kode kontak</button>`);
+if(m.enabled){mfaBtns.push(`<button class="btn ghost sm" data-act="mfa-backup">Buat ulang kode cadangan</button>`);mfaBtns.push(`<button class="btn danger sm" data-act="mfa-off">Matikan 2FA</button>`)}
+c.innerHTML=`<div class="bar"><h1>Keamanan</h1></div>
+<div class="card"><h3>Password</h3><p class="mut">Mengganti password mencabut semua sesi lain dan mengirim notifikasi email.</p><button class="btn" data-act="pw-change"><i class="fa-solid fa-key"></i> Ganti password</button></div>
+<div class="card"><h3>Verifikasi dua langkah (2FA)</h3><div class="kv">${kv("Status",m.enabled?badge("aktif","ok"):badge("mati"))}${kv("Authenticator",m.totp_configured?"Terpasang":"Belum dipasang")}${kv("Kode cadangan tersisa",num(m.backup_codes_remaining))}${kv("Metode tersedia",esc((m.methods||[]).join(", ")||"-"))}</div><div class="acts">${mfaBtns.join("")}</div></div>
+<div class="card"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Passkey</h3><button class="btn sm" data-act="pk-add"><i class="fa-solid fa-plus"></i> Tambah passkey</button></div>${pks.length?`<div class="tw"><table><thead><tr><th>Nama</th><th>Dibuat</th><th>Terakhir dipakai</th><th></th></tr></thead><tbody>${pks.map(p=>`<tr><td>${esc(p.name||"Passkey")}</td><td>${esc(dt(p.created_at))}</td><td>${esc(dt(p.last_used_at))}</td><td><button class="btn danger sm" data-act="pk-del" data-id="${esc(p.id)}">Hapus</button></td></tr>`).join("")}</tbody></table></div>`:empty("Belum ada passkey.")}</div>
+<div class="card"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Sesi aktif</h3><button class="btn danger sm" data-act="logout-all"><i class="fa-solid fa-right-from-bracket"></i> Keluar dari semua perangkat</button></div><div class="tw"><table><thead><tr><th>Perangkat</th><th>IP dan lokasi</th><th>Metode</th><th>Aktif terakhir</th><th></th></tr></thead><tbody>${ses.map(s=>`<tr><td>${esc(s.device_name||"-")}${s.current?" "+badge("sesi ini","ok"):""}</td><td>${esc(s.ip||"-")}<div class="sub">${esc(s.location||"")}</div></td><td>${esc(s.auth_method)}</td><td>${esc(dt(s.last_active_at))}</td><td><button class="btn ghost sm" data-act="sess-del" data-id="${esc(s.id)}" data-cur="${s.current?1:0}">Cabut</button></td></tr>`).join("")}</tbody></table></div></div>
+<div class="card"><h3>Setujui login QR</h3><p class="mut">Pindai kode QR dari halaman masuk di perangkat lain untuk menyetujui login dari sini.</p><div class="acts"><button class="btn" data-act="qr-cam"><i class="fa-solid fa-camera"></i> Pindai dengan kamera</button><button class="btn ghost" data-act="qr-manual"><i class="fa-solid fa-keyboard"></i> Tempel kode</button></div></div>`;
+}
+async function qrProcess(text){
+const id=String(text||"").trim().replace(/^caca-qr:/,"");
+if(id.length<10){toast("Kode QR tidak valid","err");return}
+const s=await guard(()=>api("POST","/auth/qr/scan",{body:{qr_id:id}}));
+if(!s)return;
+const v=await ask({title:"Setujui login baru?",message:`Perangkat: ${s.data.device||"tidak diketahui"}. Lokasi: ${s.data.location||"tidak diketahui"}. Setujui hanya jika Anda yang memintanya.`,fields:[{name:"d",label:"Keputusan",type:"select",options:[["approve","Setujui"],["reject","Tolak"]],value:"reject"}],ok:"Kirim"});
+const d=v?v.d:"reject";
+const r=await guard(()=>api("POST","/auth/qr/"+d,{body:{qr_id:id}}));
+if(r)toast(d==="approve"?"Login disetujui":"Login ditolak");
+}
+async function scanCamera(){
+if(!("BarcodeDetector" in window)||!navigator.mediaDevices){toast("Pemindaian kamera tidak didukung peramban ini. Tempel kode secara manual.","err");return null}
+let stream;
+try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}})}
+catch(e){toast("Izin kamera ditolak","err");return null}
+const det=new BarcodeDetector({formats:["qr_code"]});
+openDetail("Pindai kode QR",`<video class="cam" id="cam" autoplay playsinline muted></video><p class="sub">Arahkan kamera ke kode QR di layar login.</p>`);
+const video=$("#cam");
+video.srcObject=stream;
+return new Promise(res=>{
+let done=false,t;
+const finish=v=>{
+if(done)return;
+done=true;
+clearTimeout(t);
+stream.getTracks().forEach(x=>x.stop());
+closeDetail();
+res(v);
+};
+$("#detail").addEventListener("close",()=>finish(null),{once:true});
+const loop=async()=>{
+if(done)return;
+try{const r=await det.detect(video);if(r.length){finish(r[0].rawValue);return}}catch(e){}
+t=setTimeout(loop,300);
+};
+loop();
+});
+}
+
+async function vIdentities(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const r=await api("GET","/users/me/identities");
+const list=r.data.identities;
+const has=t=>list.some(i=>i.type===t&&i.verified);
+const label={email:"Email",phone:"Telepon",google:"Google",github:"GitHub",telegram:"Telegram",sso:"SSO"};
+const acts=i=>{
+const a=[];
+if(i.type==="email"||i.type==="phone"){
+if(!i.verified){a.push(`<button class="btn sm" data-act="id-verify" data-id="${esc(i.id)}">Verifikasi</button>`,`<button class="btn ghost sm" data-act="id-resend" data-id="${esc(i.id)}">Kirim ulang</button>`)}
+else if(i.verified_via!=="ui_fallback"){
+if(!i.is_primary)a.push(`<button class="btn ghost sm" data-act="id-primary" data-id="${esc(i.id)}">Jadikan utama</button>`);
+a.push(`<button class="btn ghost sm" data-act="id-change" data-id="${esc(i.id)}" data-t="${esc(i.type)}">Ganti</button>`);
+}
+}
+a.push(`<button class="btn danger sm" data-act="id-del" data-id="${esc(i.id)}">Hapus</button>`);
+return a.join(" ");
+};
+c.innerHTML=`<div class="bar"><h1>Identitas</h1><button class="btn" data-act="id-add"><i class="fa-solid fa-plus"></i> Tambah email atau nomor</button></div>
+<p class="mut">Satu akun bisa punya beberapa email dan nomor. Minimal satu identitas terverifikasi harus tersisa. Penambahan dan penghapusan memicu notifikasi ke identitas lain.</p>
+<div class="tw"><table><thead><tr><th>Jenis</th><th>Nilai</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${list.map(i=>`<tr><td>${esc(label[i.type]||i.type)}${i.is_primary?" "+badge("utama","ac"):""}</td><td class="sub">${esc(i.value)}</td><td>${i.verified?badge("terverifikasi","ok"):badge("belum","warn")}${i.verified_via==="ui_fallback"?" "+badge("jalur cadangan","warn"):""}</td><td>${acts(i)}</td></tr>`).join("")||`<tr><td colspan="4">${empty("Belum ada identitas.")}</td></tr>`}</tbody></table></div>
+<div class="card"><h3>Tautkan akun lain</h3><p class="mut">Login dengan metode berbeda ke akun yang sama. Jika identitas sudah dipakai akun lain, Anda bisa menggabungkannya.</p><div class="acts">${has("google")?"":`<button class="btn ghost" data-act="link-oauth" data-k="oauth" data-n="google"><i class="fa-brands fa-google"></i> Google</button>`}${has("github")?"":`<button class="btn ghost" data-act="link-oauth" data-k="oauth" data-n="github"><i class="fa-brands fa-github"></i> GitHub</button>`}${has("telegram")?"":`<button class="btn ghost" data-act="tg-link"><i class="fa-brands fa-telegram"></i> Telegram</button>`}<button class="btn ghost" data-act="link-sso"><i class="fa-solid fa-building"></i> SSO</button></div><div id="tgl"></div></div>`;
+tgWidget("#tgl",async u=>{
+try{await api("POST","/auth/telegram/link",{body:u});toast("Telegram ditautkan");vIdentities()}
+catch(e){if(e.code==="identity_in_use")mergeFlow(e.details.merge_token);else toast(errMsg(e),"err")}
+});
+}catch(e){fail(c,e,vIdentities)}
+}
+async function verifyIdentity(id){
+const v=await ask({title:"Verifikasi identitas",message:"Masukkan kode 6 digit yang dikirim.",fields:[{name:"code",label:"Kode",required:true}],ok:"Verifikasi"});
+if(!v)return false;
+try{
+await api("POST",`/users/me/identities/${id}/verify`,{body:{code:v.code}});
+toast("Identitas terverifikasi");
+await loadMe();
+renderBanner();
+buildNav();
+return true;
+}catch(e){
+if(e.code==="identity_in_use"){await mergeFlow(e.details.merge_token);return true}
+toast(errMsg(e),"err");
+return false;
+}
+}
+async function mergeFlow(token){
+const v=await ask({title:"Identitas dipakai akun lain",message:"Anda bisa menggabungkan akun itu ke akun ini. Buktikan kepemilikannya dengan password atau kode 2FA akun tersebut. Akun lama akan dinonaktifkan dan passkey-nya tidak ikut pindah.",fields:[{name:"other_password",label:"Password akun lain",type:"password"},{name:"other_code",label:"Kode 2FA akun lain (jika ada)"}],ok:"Gabungkan"});
+if(!v)return;
+const b={merge_token:token};
+if(v.other_password)b.other_password=v.other_password;
+if(v.other_code)b.other_code=v.other_code;
+const r=await guard(()=>api("POST","/users/me/identities/merge",{body:b}));
+if(r){toast("Akun digabungkan");await loadMe();renderBanner();if(location.hash==="#identities")vIdentities()}
+}
+
+let PREFS={};
+async function vPrefs(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const r=await api("GET","/users/me/preferences");
+const p=r.data.preferences;
+PREFS=p;
+const n=p.notifications||{},pr=p.privacy||{};
+const locales=[["id","Indonesia"],["en","English"]];
+if(!locales.some(x=>x[0]===p.locale))locales.push([p.locale,p.locale]);
+let zones=[];
+try{zones=Intl.supportedValuesOf("timeZone")}catch(e){zones=["Asia/Jakarta","Asia/Makassar","Asia/Jayapura","UTC"]}
+const cb=(name,label,on)=>`<label class="chk"><input type="checkbox" name="${name}"${on?" checked":""}> ${label}</label>`;
+const cons=p.consent||{};
+c.innerHTML=`<div class="bar"><h1>Preferensi</h1></div>
+<div class="card"><form data-form="prefs"><div class="grid two"><div class="fld"><label>Bahasa antarmuka</label>${fsel("locale",locales,p.locale)}</div><div class="fld"><label>Zona waktu</label><input class="in" name="timezone" list="tzs" value="${esc(p.timezone)}" autocomplete="off"><datalist id="tzs">${zones.map(z=>`<option value="${esc(z)}">`).join("")}</datalist></div></div>
+<h4 class="mut">Notifikasi</h4>${cb("n_email","Email",n.email)}${cb("n_sms","SMS",n.sms)}${cb("n_whatsapp","WhatsApp",n.whatsapp)}${cb("n_marketing","Promosi dan newsletter",n.marketing)}
+<h4 class="mut">Privasi profil</h4><div class="fld"><label>Visibilitas profil</label>${fsel("profile_visibility",[["private","Pribadi"],["contacts","Kontak"],["public","Publik"]],pr.profile_visibility)}</div>${cb("p_email","Tampilkan email",pr.show_email)}${cb("p_seen","Tampilkan terakhir aktif",pr.show_last_seen)}
+<h4 class="mut">Lokasi</h4><div class="fld"><label>Kota atau alamat</label><input class="in" name="location_query" value="${esc((p.location&&(p.location.query||p.location.label))||"")}" placeholder="Bandung"><small>Diubah menjadi koordinat lewat geocoding. Kosongkan untuk menghapus.</small></div>${p.location?`<p class="sub">Tersimpan: ${esc(p.location.label||"")} (${esc(p.location.source||"")})</p>`:""}${cb("auto_location","Deteksi lokasi otomatis dari IP",p.auto_location)}
+<div class="acts"><button class="btn" type="submit">Simpan</button><button class="btn ghost" type="button" data-act="detect-loc"><i class="fa-solid fa-location-crosshairs"></i> Deteksi dari IP sekarang</button></div></form></div>
+<div class="card"><h3>Persetujuan cookie</h3><form data-form="consent">${cb("functional","Fungsional (wajib)",true).replace("<input","<input disabled")}${cb("analytics","Analitik",cons.analytics)}${cb("marketing","Pemasaran",cons.marketing)}<p class="sub">${cons.updated_at?"Diperbarui "+esc(dt(cons.updated_at)):"Belum pernah disimpan."}</p><button class="btn" type="submit">Simpan persetujuan</button></form></div>`;
+}catch(e){fail(c,e,vPrefs)}
+}
+
+async function vFiles(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const r=await api("GET","/users/me/files");
+const list=r.data.files;
+c.innerHTML=`<div class="bar"><h1>Berkas</h1><button class="btn" data-act="file-up"><i class="fa-solid fa-upload"></i> Unggah berkas</button></div><p class="mut">PDF, PNG, JPEG, atau WEBP. Maksimal 5 MB per berkas dan 20 berkas.</p>${list.length?`<div class="tw"><table><thead><tr><th>Nama</th><th>Jenis</th><th>Ukuran</th><th>Diunggah</th><th></th></tr></thead><tbody>${list.map(f=>`<tr><td><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a></td><td>${esc(f.content_type)}</td><td>${esc(bytes(f.size))}</td><td>${esc(dt(f.created_at))}</td><td><button class="btn danger sm" data-act="file-del" data-id="${esc(f.id)}">Hapus</button></td></tr>`).join("")}</tbody></table></div>`:empty("Belum ada berkas.")}`;
+}catch(e){fail(c,e,vFiles)}
+}
+
+async function vAccount(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const r=await api("GET","/terms/status");
+const t=r.data;
+c.innerHTML=`<div class="bar"><h1>Data dan akun</h1></div>
+<div class="card"><h3>Ekspor data (GDPR)</h3><p class="mut">Unduh semua data akun Anda. Maksimal 3 ekspor per jam dan butuh identitas terverifikasi.</p><div class="acts"><button class="btn" data-act="export" data-f="json"><i class="fa-solid fa-file-code"></i> JSON</button><button class="btn ghost" data-act="export" data-f="csv"><i class="fa-solid fa-file-csv"></i> CSV</button></div></div>
+<div class="card"><h3>Syarat dan ketentuan</h3>${t.required?`<div class="kv">${kv("Versi aktif",esc(t.current?t.current.version:"-"))}${kv("Status",t.accepted?badge("disetujui","ok"):badge("belum disetujui","warn"))}${kv("Disetujui pada",esc(dt(t.accepted_at)))}</div><button class="btn ${t.accepted?"ghost":""}" data-act="terms">${t.accepted?"Baca lagi":"Tinjau dan setujui"}</button>`:`<p class="mut">Belum ada syarat dan ketentuan aktif.</p>`}</div>
+<div class="card"><h3>Nonaktifkan akun</h3><p class="mut">Semua sesi dicabut. Anda bisa mengaktifkan kembali kapan saja dengan masuk lewat email dan password dari halaman masuk.</p><button class="btn ghost" data-act="deactivate">Nonaktifkan akun</button></div>
+<div class="card"><h3>Hapus akun permanen</h3><p class="mut">Akun dijadwalkan dihapus setelah masa tenggang 30 hari. Selama itu Anda masih bisa mengaktifkannya kembali. Ekspor data Anda terlebih dahulu.</p><button class="btn danger" data-act="delete-acc">Hapus akun</button></div>`;
+}catch(e){fail(c,e,vAccount)}
+}
+
+async function vTOverview(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const calls=[api("GET","/tenant/metrics")];
+if(isAdmin())calls.push(api("GET","/tenant"),api("GET","/tenant/usage"));
+const res=await Promise.all(calls);
+const m=res[0].data.metrics;
+let head="";
+if(isAdmin()){
+TENANT=res[1].data.tenant;
+const t=TENANT,us=res[2].data;
+const limit=Number(us.limits.otp_monthly||0);
+const used=Number(us.otp_used||0);
+head=`<div class="card"><h3>${esc(t.name)}</h3><div class="kv">${kv("Client ID",`<code>${esc(t.client_id)}</code> <button class="btn ghost sm" data-act="copy" data-v="${esc(t.client_id)}"><i class="fa-regular fa-copy"></i></button>`)}${kv("Slug",esc(t.slug))}${kv("Plan",badge(t.plan,"ac"))}${kv("Status",statusBadge(t.status))}${kv("Issuer OIDC",`<code>${esc(base()+"/sso/"+t.slug)}</code>`)}${kv("Dokumentasi",`<a href="docs.html">Buka dokumentasi API</a>`)}</div><h4 class="mut">Metode login aktif</h4><div class="chips">${(t.enabled_methods||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")||"-"}</div><p class="sub">Mode SaaS: kirim header <code>X-Client-Id: ${esc(t.client_id)}</code> pada setiap request publik.</p></div>
+<div class="card"><h3>Kuota bulan ${esc(us.period)}</h3><div class="row" style="justify-content:space-between"><span>OTP terkirim</span><b>${num(used)} / ${limit?num(limit):"tak terbatas"}</b></div><div class="prog"><i style="width:${limit?Math.min(used/limit*100,100):0}%;${limit&&used/limit>=.9?"background:var(--err)":""}"></i></div><div class="kv">${kv("WhatsApp",num(us.otp_by_channel.whatsapp))}${kv("SMS",num(us.otp_by_channel.sms))}${kv("Email",num(us.otp_by_channel.email))}${kv("Rate API",esc(us.limits.api_rate))}${kv("Maks pasangan API key",num(us.limits.max_api_keys))}${kv("Maks webhook",num(us.limits.max_webhooks))}</div><h4 class="mut">Request 7 hari</h4>${barChart(us.requests_7d)}</div>`;
+}
+const kp=[["DAU",num(m.dau),"harian"],["MAU",num(m.mau),"30 hari"],["Registrasi",num(m.registrations_30d),"konversi "+pct(m.registration_conversion_rate)],["Login sukses 24 jam",num(m.login_success_24h),"rasio "+pct(m.login_success_rate_24h)],["Durasi sesi",dur(m.average_session_seconds),"rata-rata"]];
+c.innerHTML=`<div class="bar"><h1>Ringkasan tenant</h1></div>${head}<div class="kpis">${kp.map(k=>`<div class="kpi"><small>${esc(k[0])}</small><b>${esc(k[1])}</b><span>${esc(k[2])}</span></div>`).join("")}</div><div class="grid two"><div class="card"><h3>Metode login terpopuler</h3>${hbars(m.auth_methods)}</div><div class="card"><h3>Penggunaan API 7 hari</h3>${barChart(m.api_usage_7d)}</div><div class="card"><h3>Fallback alert UI 7 hari</h3><p class="sub">Indikator provider pengiriman bermasalah.</p>${barChart(m.ui_fallback_7d,"var(--warn)")}</div><div class="card"><h3>Login gagal</h3><div class="kv">${kv("24 jam",num(m.login_failed_24h))}${kv("7 hari",num(m.login_failed_7d))}</div></div></div>`;
+}catch(e){fail(c,e,vTOverview)}
+}
+
+let TU=[];
+async function vTUsers(){
+const s=S.tusers;
+$("#content").innerHTML=`<div class="bar"><h1>Pengguna tenant</h1></div><form class="filters" data-filter="tusers">${finp("q","Cari nama, id, email, nomor",s.q)}${fsel("status",[["","Semua status"],["active","active"],["blocked","blocked"],["disabled","disabled"]],s.status)}${fsel("role",[["","Semua peran"],["admin","admin"],["moderator","moderator"],["user","user"],["anonymous","anonymous"]],s.role)}<button class="btn" type="submit"><i class="fa-solid fa-filter"></i> Terapkan</button></form><div id="tuList">${spin}</div>`;
+loadTUsers();
+}
+async function loadTUsers(){
+const el=$("#tuList");
+if(!el)return;
+el.innerHTML=spin;
+const s=S.tusers;
+try{
+const r=await api("GET","/tenant/users",{query:{q:s.q,status:s.status,role:s.role,page:s.page,per_page:25}});
+TU=r.data.users;
+el.innerHTML=(TU.length?`<div class="tw"><table><thead><tr><th>Pengguna</th><th>Peran</th><th>Status</th><th>2FA</th><th>Login terakhir</th></tr></thead><tbody>${TU.map((u,i)=>`<tr class="clk" data-act="tu-open" data-i="${i}"><td><b>${esc(u.name||"(tanpa nama)")}</b><div class="sub">${esc(u.email||u.phone||short(u.id))}</div></td><td>${roleBadge(u.role)}</td><td>${statusBadge(u.status)}${u.locked_until&&new Date(u.locked_until)>new Date()?" "+badge("terkunci","warn"):""}</td><td>${u.mfa_enabled?badge("aktif","ok"):badge("mati")}</td><td>${esc(dt(u.last_login_at))}</td></tr>`).join("")}</tbody></table></div>`:empty("Tidak ada pengguna."))+pager("tusers",r.meta);
+}catch(e){fail(el,e,loadTUsers)}
+}
+async function openTUser(i){
+const u=TU[i];
+if(!u)return;
+openDetail("Detail pengguna",spin);
+let ses=[];
+try{ses=(await api("GET",`/tenant/users/${encodeURIComponent(u.id)}/sessions`)).data.sessions}catch(e){}
+const a=[];
+if(u.status==="blocked")a.push(["unblock","Buka blokir"]);
+else if(u.status==="active")a.push(["block","Blokir","danger"]);
+a.push(["unlock","Buka kunci"]);
+if(isAdmin()){
+if(u.status==="disabled")a.push(["activate","Aktifkan"]);
+if(u.mfa_enabled)a.push(["reset_mfa","Reset 2FA"]);
+a.push(["logout_all","Logout semua"],["set_role","Ubah peran"]);
+}
+$("#detB").innerHTML=`<div class="kv">${kv("Nama",esc(u.name))}${kv("ID",`<code>${esc(u.id)}</code>`)}${kv("Email",esc(u.email)+(u.email&&!u.email_verified?" (belum terverifikasi)":""))}${kv("Telepon",esc(u.phone))}${kv("Peran",roleBadge(u.role))}${kv("Status",statusBadge(u.status))}${kv("Dibuat",esc(dt(u.created_at)))}${kv("Login terakhir",esc(dt(u.last_login_at)))}</div><h3>Sesi aktif (${ses.length})</h3>${ses.length?`<div class="tw"><table><thead><tr><th>Perangkat</th><th>IP</th><th>Metode</th><th>Aktif terakhir</th></tr></thead><tbody>${ses.map(s=>`<tr><td>${esc(s.device_name||"-")}</td><td>${esc(s.ip||"-")}</td><td>${esc(s.auth_method)}</td><td>${esc(dt(s.last_active_at))}</td></tr>`).join("")}</tbody></table></div>`:empty("Tidak ada sesi aktif.")}<h3>Aksi</h3><div class="acts">${a.map(x=>`<button class="btn ${x[2]==="danger"?"danger":"ghost"} sm" data-act="tu-act" data-id="${esc(u.id)}" data-a="${x[0]}">${x[1]}</button>`).join("")}</div>`;
+}
+async function tuAct(id,a){
+let body;
+if(a==="set_role"){
+const v=await ask({title:"Ubah peran",fields:[{name:"role",label:"Peran baru",type:"select",options:["user","moderator","admin"],value:"user"}],ok:"Terapkan"});
+if(!v)return;
+body={role:v.role};
+}else{
+const t={block:["Blokir pengguna","Semua sesi pengguna dicabut.","Blokir",true],unblock:["Buka blokir","Pengguna bisa login lagi.","Buka blokir"],unlock:["Buka kunci akun","Pengguna diberi notifikasi email.","Buka kunci"],reset_mfa:["Reset 2FA","TOTP dan kode cadangan dihapus.","Reset",true],activate:["Aktifkan akun","Status akun menjadi active.","Aktifkan"],logout_all:["Logout semua perangkat","Semua sesi dicabut.","Cabut sesi"]}[a];
+if(!await confirmBox(t[0],t[1],t[2],!!t[3]))return;
+}
+const r=await guard(()=>api("POST",`/tenant/users/${encodeURIComponent(id)}/${a}`,{body}));
+if(r){toast("Berhasil");closeDetail();loadTUsers()}
+}
+
+let TA=[];
+async function vTAudit(){
+const s=S.taudit;
+$("#content").innerHTML=`<div class="bar"><h1>Audit log</h1></div><form class="filters" data-filter="taudit">${finp("user_id","User ID",s.user_id)}${finp("event","Event, mis. login_failed",s.event)}<button class="btn" type="submit"><i class="fa-solid fa-filter"></i> Terapkan</button></form><div id="taList">${spin}</div>`;
+loadTAudit();
+}
+async function loadTAudit(){
+const el=$("#taList");
+if(!el)return;
+el.innerHTML=spin;
+const s=S.taudit;
+try{
+const r=await api("GET","/tenant/audit",{query:{user_id:s.user_id,event:s.event,page:s.page,per_page:50}});
+TA=r.data.events;
+el.innerHTML=(TA.length?`<div class="tw"><table><thead><tr><th>Waktu</th><th>Event</th><th>User</th><th>IP</th></tr></thead><tbody>${TA.map((x,i)=>`<tr class="clk" data-act="ta-open" data-i="${i}"><td>${esc(dt(x.created_at))}</td><td><b>${esc(x.event)}</b></td><td class="sub">${esc(short(x.user_id))}</td><td>${esc(x.ip||"-")}</td></tr>`).join("")}</tbody></table></div>`:empty("Tidak ada event."))+pager("taudit",r.meta);
+}catch(e){fail(el,e,loadTAudit)}
+}
+
+async function vTKeys(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const r=await api("GET","/tenant/api-keys");
+const groups=r.data.api_keys;
+c.innerHTML=`<div class="bar"><h1>API key</h1><button class="btn" data-act="key-new"><i class="fa-solid fa-plus"></i> Buat pasangan key</button></div><p class="mut">Pasangan <code>caca-sk_</code> (secret, server-side) dan <code>caca-pk_</code> (public, client-side). Key hanya tampil sekali dan disimpan sebagai hash. Rotasi menjaga key lama aktif sementara agar tanpa downtime, regenerate langsung mencabut key lama.</p>${groups.length?groups.map(g=>`<div class="card"><div class="bar" style="margin-bottom:6px"><div><b>${esc(g.name)}</b><div class="sub">Dibuat ${esc(dt(g.created_at))}</div></div><div class="acts" style="margin:0"><button class="btn ghost sm" data-act="key-rotate" data-id="${esc(g.group_id)}">Rotasi</button><button class="btn ghost sm" data-act="key-regen" data-id="${esc(g.group_id)}">Regenerate</button><button class="btn danger sm" data-act="key-revoke" data-id="${esc(g.group_id)}">Cabut</button></div></div><div class="tw"><table><thead><tr><th>Jenis</th><th>Prefix</th><th>Scope</th><th>Status</th><th>Kedaluwarsa</th><th>Terakhir dipakai</th></tr></thead><tbody>${g.keys.map(k=>`<tr><td>${badge(k.kind,"ac")}</td><td class="mono">${esc(k.prefix)}</td><td class="sub">${esc((k.scopes||[]).join(", "))}${k.rate_limit?"<br>rate "+esc(k.rate_limit):""}</td><td>${badge(k.status,k.status==="active"?"ok":"err")}</td><td>${esc(k.expires_at?dt(k.expires_at):"tidak ada")}</td><td>${esc(dt(k.last_used_at))}</td></tr>`).join("")}</tbody></table></div></div>`).join(""):empty("Belum ada API key.")}`;
+}catch(e){
+if(e.code==="verification_required"){
+c.innerHTML=`<div class="bar"><h1>API key</h1></div><div class="err-box"><span><i class="fa-solid fa-envelope-circle-check"></i> Verifikasi email Anda terlebih dahulu untuk mengakses API key.</span><button class="btn sm" data-act="verify-email">Verifikasi sekarang</button></div>`;
+}else fail(c,e,vTKeys);
+}
+}
+const pairRows=d=>[["Group ID",d.group_id],["Secret key (sk)",d.secret.key],["Public key (pk)",d.public.key]];
+
+async function vTHooks(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const r=await api("GET","/tenant/webhooks");
+const list=r.data.webhooks;
+WH_EVENTS=r.data.events;
+c.innerHTML=`<div class="bar"><h1>Webhook</h1><button class="btn" data-act="wh-new"><i class="fa-solid fa-plus"></i> Tambah webhook</button></div><p class="mut">URL wajib HTTPS publik. Payload ditandatangani HMAC dan tidak berisi email atau nomor mentah. Gagal kirim diulang dengan exponential backoff, maksimal 5 kali.</p>${list.length?`<div class="tw"><table><thead><tr><th>URL</th><th>Event</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${list.map(w=>`<tr><td class="sub">${esc(w.url)}</td><td class="sub">${esc((w.events||[]).join(", "))}</td><td>${w.active?badge("aktif","ok"):badge("mati")}</td><td><div class="acts" style="margin:0"><button class="btn ghost sm" data-act="wh-edit" data-id="${esc(w.id)}" data-u="${esc(w.url)}" data-e="${esc((w.events||[]).join(","))}" data-a="${w.active?1:0}">Ubah</button><button class="btn ghost sm" data-act="wh-test" data-id="${esc(w.id)}">Uji</button><button class="btn ghost sm" data-act="wh-del-list" data-id="${esc(w.id)}">Riwayat</button><button class="btn ghost sm" data-act="wh-rot" data-id="${esc(w.id)}">Putar secret</button><button class="btn danger sm" data-act="wh-del" data-id="${esc(w.id)}">Hapus</button></div></td></tr>`).join("")}</tbody></table></div>`:empty("Belum ada webhook.")}<div class="card"><h3>Verifikasi tanda tangan</h3><p class="mut">Header <code>X-Signature</code> berisi <code>sha256=</code> diikuti HMAC-SHA256 dari <code>X-Timestamp + "." + rawBody</code> memakai secret webhook. Tolak jika timestamp lebih tua dari 5 menit.</p></div>`;
+}catch(e){fail(c,e,vTHooks)}
+}
+let WH_EVENTS=[];
+
+async function vTTemplates(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const r=await api("GET","/tenant/templates");
+c.innerHTML=`<div class="bar"><h1>Template pesan</h1></div><p class="mut">Template default per bahasa (id dan en) dengan override per tenant. Variabel memakai sintaks <code>$nama</code>, misalnya <code>$app_name</code>, <code>$name</code>, <code>$code</code>, <code>$link</code>, <code>$minutes</code>.</p><div class="tw"><table><thead><tr><th>Template</th><th>Kustomisasi</th></tr></thead><tbody>${r.data.templates.map(t=>`<tr class="clk" data-act="tpl-open" data-n="${esc(t.name)}"><td><b>${esc(t.name)}</b></td><td>${t.customized.length?t.customized.map(x=>badge(x,"ac")).join(" "):badge("default")}</td></tr>`).join("")}</tbody></table></div>`;
+}catch(e){fail(c,e,vTTemplates)}
+}
+async function openTemplate(name){
+openDetail("Template "+name,spin);
+try{
+const r=await api("GET","/tenant/templates/"+encodeURIComponent(name));
+const d=r.data;
+const custom=d.custom||{};
+$("#detB").innerHTML=["id","en"].map(l=>{
+const def=d.defaults[l]||{};
+const cu=custom[l]||{};
+return `<h3>${l==="id"?"Bahasa Indonesia":"English"} ${Object.keys(cu).length?badge("dikustomisasi","ac"):badge("default")}</h3><h4 class="mut">Default</h4><pre class="pre">${esc(JSON.stringify(def,null,2))}</pre>${Object.keys(cu).length?`<h4 class="mut">Override tenant</h4><pre class="pre">${esc(JSON.stringify(cu,null,2))}</pre>`:""}<div class="acts"><button class="btn sm" data-act="tpl-edit" data-n="${esc(name)}" data-l="${l}">Ubah</button>${Object.keys(cu).length?`<button class="btn ghost sm" data-act="tpl-reset" data-n="${esc(name)}" data-l="${l}">Reset ke default</button>`:""}</div>`;
+}).join("");
+TPL={name,defaults:d.defaults,custom};
+}catch(e){fail($("#detB"),e,()=>openTemplate(name))}
+}
+let TPL={};
+
+const CONFIG_FIELDS=[];
+async function vTConfig(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const r=await api("GET","/tenant");
+const t=r.data.tenant;
+TENANT=t;
+const o=t.options||{};
+const tri=x=>x===undefined||x===null?"default":String(x);
+CONFIG_FIELDS.length=0;
+CONFIG_FIELDS.push(
+{name:"name",label:"Nama tenant",value:t.name,required:true},
+{name:"app_name",label:"Nama aplikasi di pesan",value:o.app_name||""},
+{name:"default_locale",label:"Bahasa default pesan",type:"select",options:[["","(bawaan)"],"id","en"],value:o.default_locale||""},
+{name:"link_base_url",label:"Base URL tautan email (HTTPS)",value:o.link_base_url||"",hint:"Halaman yang menangani tautan verifikasi, reset, dan magic link."},
+{name:"ui_otp_fallback",label:"Fallback alert UI (khusus verifikasi registrasi)",type:"select",options:[["default","Ikuti default"],["true","Aktif"],["false","Nonaktif"]],value:tri(t.ui_otp_fallback)},
+{name:"terms_enforced",label:"Wajib setujui T&C",type:"select",options:[["default","Ikuti default (wajib)"],["true","Wajib"],["false","Tidak wajib"]],value:tri(o.terms_enforced)},
+{name:"redirect_uris",label:"Redirect URI (satu per baris, HTTPS)",type:"textarea",rows:3,value:(t.redirect_uris||[]).join("\n")},
+{name:"enabled_methods",label:"Metode login aktif",type:"checks",options:METHODS,value:t.enabled_methods||[]},
+{name:"provider_order",label:"Urutan provider (JSON)",type:"textarea",rows:3,placeholder:'{"email":["postmark","resend"]}',value:o.provider_order&&Object.keys(o.provider_order).length?JSON.stringify(o.provider_order):"",hint:"Jenis: email, sms, whatsapp, storage, geoip, geocoding, device. Plan, status, pool WhatsApp, dan kuota hanya diubah owner platform."}
+);
+c.innerHTML=`<div class="bar"><h1>Konfigurasi tenant</h1></div><div class="card"><form data-form="tconfig">${CONFIG_FIELDS.map(fieldHtml).join("")}<button class="btn" type="submit">Simpan konfigurasi</button></form></div>`;
+}catch(e){fail(c,e,vTConfig)}
+}
+
+async function vTSso(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const res=await Promise.all([api("GET","/sso/providers"),api("GET","/sso/clients"),api("GET","/tenant")]);
+const provs=res[0].data.providers,clients=res[1].data.clients,t=res[2].data.tenant;
+const issuer=base()+"/sso/"+t.slug;
+c.innerHTML=`<div class="bar"><h1>SSO</h1></div>
+<div class="card"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Penyedia OIDC eksternal</h3><button class="btn sm" data-act="sp-new"><i class="fa-solid fa-plus"></i> Daftarkan</button></div><p class="mut">Pengguna login ke Caca lewat penyedia seperti Microsoft Entra ID atau Google Workspace.</p>${provs.length?`<div class="tw"><table><thead><tr><th>Nama</th><th>Issuer</th><th>Client ID</th><th>Percayai email</th><th></th></tr></thead><tbody>${provs.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="sub">${esc(p.label)}</div></td><td class="sub">${esc(p.issuer)}</td><td class="sub">${esc(p.client_id)}</td><td>${p.trust_email?badge("ya","warn"):badge("tidak")}</td><td><button class="btn danger sm" data-act="sp-del" data-n="${esc(p.name)}">Hapus</button></td></tr>`).join("")}</tbody></table></div>`:empty("Belum ada penyedia.")}</div>
+<div class="card"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Aplikasi client (Caca sebagai IdP)</h3><button class="btn sm" data-act="sc-new"><i class="fa-solid fa-plus"></i> Daftarkan client</button></div><p class="mut">Aplikasi lain login lewat Caca memakai OIDC (authorization code dengan PKCE, RS256).</p><div class="kv">${kv("Issuer",`<code>${esc(issuer)}</code> <button class="btn ghost sm" data-act="copy" data-v="${esc(issuer)}"><i class="fa-regular fa-copy"></i></button>`)}${kv("Discovery",`<a href="${esc(issuer)}/.well-known/openid-configuration" target="_blank" rel="noopener">openid-configuration</a>`)}</div>${clients.length?`<div class="tw"><table><thead><tr><th>Aplikasi</th><th>Client ID</th><th>Redirect URI</th><th>Jenis</th><th></th></tr></thead><tbody>${clients.map(k=>`<tr><td><b>${esc(k.name)}</b><div class="sub">${esc((k.scopes||[]).join(" "))}</div></td><td class="mono sub">${esc(k.client_id)}</td><td class="sub">${esc((k.redirect_uris||[]).join(", "))}</td><td>${k.public?badge("publik"):badge("rahasia","ac")}${k.trusted?" "+badge("tepercaya","warn"):""}</td><td><div class="acts" style="margin:0">${k.public?"":`<button class="btn ghost sm" data-act="sc-rot" data-id="${esc(k.client_id)}">Putar secret</button>`}<button class="btn danger sm" data-act="sc-del" data-id="${esc(k.client_id)}">Hapus</button></div></td></tr>`).join("")}</tbody></table></div>`:empty("Belum ada client.")}</div>`;
+}catch(e){fail(c,e,vTSso)}
+}
+
+async function vTTerms(){
+const c=$("#content");
+c.innerHTML=spin;
+try{
+const r=await pub("GET","/terms/current");
+const t=r.data.terms;
+c.innerHTML=`<div class="bar"><h1>Syarat dan ketentuan</h1></div><div class="card"><h3>Versi aktif</h3>${t?`<div class="kv">${kv("Versi",esc(t.version))}${kv("Judul",esc(t.title))}${kv("Diterbitkan",esc(dt(t.created_at)))}</div><pre class="pre">${esc(t.content)}</pre>`:`<p class="mut">Belum ada versi aktif.</p>`}</div><div class="card"><h3>Terbitkan versi baru</h3><p class="mut">Versi baru langsung menjadi aktif dan semua user diminta menyetujui ulang sebelum melanjutkan.</p><form data-form="tterms"><div class="grid two"><div class="fld"><label>Versi</label><input class="in" name="version" maxlength="32" required placeholder="2026.3"></div><div class="fld"><label>Judul</label><input class="in" name="title" maxlength="200" required value="Syarat dan Ketentuan"></div></div><div class="fld"><label>Isi</label><textarea class="in" name="content" rows="8" required></textarea></div><div class="fld"><label>URL versi lengkap (opsional)</label><input class="in" name="url" type="url"></div><button class="btn" type="submit">Terbitkan</button></form></div>`;
+}catch(e){fail(c,e,vTTerms)}
+}
+
+const ACTS={
+"nav-open":()=>openNav(),
+"nav-close":()=>closeNav(),
+"close-detail":()=>closeDetail(),
+retry:()=>{if(retryFn)retryFn()},
+copy:el=>copyText(el.dataset.v),
+"dl-text":el=>download(el.dataset.n,el.dataset.v,"text/plain"),
+go:el=>{location.hash="#"+el.dataset.v},
+"auth-view":el=>authView(el.dataset.v),
+theme:()=>{
+const root=document.documentElement;
+const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+root.setAttribute("data-theme",next);
+ls.set("caca.theme",next);
+},
+settings:async()=>{
+const v=await ask({title:"Pengaturan",fields:[{name:"base",label:"Base URL API",value:ls.get("caca.base",""),placeholder:defaultBase(),hint:"Kosongkan untuk memakai origin halaman ini."},{name:"client",label:"Client ID (wajib untuk mode SaaS)",value:ls.get("caca.client",""),placeholder:"caca_xxxxxxxx"},{name:"redirect",label:"Redirect URI login sosial dan SSO",value:ls.get("caca.redirect",""),placeholder:redirectUri(),hint:"Harus terdaftar di tenant. Kosongkan untuk URL halaman ini."},{name:"tgbot",label:"Username bot Telegram (opsional)",value:ls.get("caca.tgbot",""),placeholder:"NamaBot",hint:"Untuk menampilkan widget Telegram Login."},{name:"captcha",label:"Token captcha (opsional)",value:ls.get("caca.captcha",""),hint:"Dikirim sebagai X-Captcha-Token bila server memakai captcha."}]});
+if(!v)return;
+if(v.base&&!/^https?:\/\/[^\s/]+/i.test(v.base)){toast("Base URL tidak valid","err");return}
+["base","client","redirect","tgbot","captcha"].forEach(k=>{if(v[k])ls.set("caca."+k,v[k]);else ls.del("caca."+k)});
+toast("Pengaturan disimpan");
+if(ME)route();else authView("login");
+},
+logout:async()=>{
+if(!await confirmBox("Keluar","Sesi di perangkat ini akan diakhiri.","Keluar"))return;
+try{await api("POST","/auth/logout")}catch(e){}
+forceLogout("");
+},
+pg:el=>{S[el.dataset.v].page=Number(el.dataset.p);LOADERS[el.dataset.v]()},
+oauth:el=>{
+const k=el.dataset.k,n=el.dataset.n;
+authAction(()=>oauthStart(k,n,false));
+},
+"pk-login":()=>passkeyLogin(),
+anon:()=>authAction(async()=>{const r=await pub("POST","/auth/anonymous");await onLogin(r.data)}),
+"otp-resend":async()=>{
+const r=await guard(()=>pub("POST","/auth/otp/request",{channel:OT.channel,target:OT.target}));
+if(r){toast("Kode dikirim ulang");countdown("#otpRs",60,"Kirim ulang")}
+},
+"verify-email":()=>verifyEmailFlow(),
+terms:async()=>{
+const ok=await guard(()=>termsFlow());
+if(ok){await loadMe();renderBanner();toast("Syarat disetujui");if(location.hash==="#account")vAccount()}
+},
+"avatar-up":async()=>{
+const f=await pickFile("image/*");
+if(!f)return;
+if(f.size>5*1024*1024){toast("Ukuran maksimal 5 MB","err");return}
+const r=await guard(()=>api("POST","/users/me/avatar",{file:f}));
+if(r){toast("Foto diperbarui");await loadMe();buildNav();vProfile()}
+},
+"avatar-del":async()=>{
+if(!await confirmBox("Hapus foto","Foto profil akan dihapus.","Hapus",true))return;
+const r=await guard(()=>api("DELETE","/users/me/avatar"));
+if(r){await loadMe();buildNav();vProfile()}
+},
+"pw-change":()=>pwChange(),
+"reauth-send":async()=>{
+const r=await guard(()=>api("POST","/mfa/reauth/send"));
+if(r)toast("Kode dikirim");
+},
+"mfa-totp":async()=>{
+const r=await guard(()=>api("POST","/mfa/totp/setup"));
+if(!r)return;
+const d=r.data;
+const v=await ask({title:"Pasang authenticator",message:"Pindai QR dengan Google Authenticator, Authy, atau 1Password, lalu masukkan kode 6 digit.",html:`<div class="ctr"><div class="qrbox">${qrSvg(d.otpauth_uri)}</div><div class="sub" style="margin:6px 0">Kunci manual: <code>${esc(d.secret)}</code> <button type="button" class="btn ghost sm" data-act="copy" data-v="${esc(d.secret)}"><i class="fa-regular fa-copy"></i></button></div></div>`,fields:[{name:"code",label:"Kode",required:true,placeholder:"123456"}],ok:"Aktifkan"});
+if(!v)return;
+const e=await guard(()=>api("POST","/mfa/totp/enable",{body:{code:v.code}}));
+if(!e)return;
+if(e.data.backup_codes)await showBackup(e.data.backup_codes);
+await loadMe();
+vSecurity();
+},
+"mfa-otp":async()=>{
+if(!await confirmBox("Aktifkan 2FA lewat kode kontak","Saat login Anda akan diminta kode yang dikirim ke email atau nomor terverifikasi.","Aktifkan"))return;
+const r=await guard(()=>api("POST","/mfa/otp/enable"));
+if(!r)return;
+await showBackup(r.data.backup_codes);
+await loadMe();
+vSecurity();
+},
+"mfa-off":async()=>{
+const b=await reauthAsk("Matikan 2FA");
+if(!b)return;
+const r=await guard(()=>api("POST","/mfa/disable",{body:b}));
+if(r){toast("2FA dimatikan");await loadMe();vSecurity()}
+},
+"mfa-backup":async()=>{
+const b=await reauthAsk("Buat ulang kode cadangan");
+if(!b)return;
+const r=await guard(()=>api("POST","/mfa/backup-codes/regenerate",{body:b}));
+if(r){await showBackup(r.data.backup_codes);vSecurity()}
+},
+"pk-add":async()=>{
+if(!window.PublicKeyCredential){toast("Peramban ini tidak mendukung passkey","err");return}
+const v=await ask({title:"Tambah passkey",fields:[{name:"name",label:"Nama perangkat",placeholder:"MacBook"}],ok:"Lanjut"});
+if(!v)return;
+try{
+const r=await api("POST","/auth/passkey/register/options");
+const o=r.data.options;
+const opts={...o,challenge:b64uToBuf(o.challenge),user:{...o.user,id:b64uToBuf(o.user.id)}};
+if(o.excludeCredentials)opts.excludeCredentials=o.excludeCredentials.map(x=>({...x,id:b64uToBuf(x.id)}));
+let cred;
+try{cred=await navigator.credentials.create({publicKey:opts})}catch(e){toast("Pendaftaran passkey dibatalkan atau gagal","err");return}
+const res=cred.response;
+const credential={id:cred.id,rawId:bufToB64u(cred.rawId),type:cred.type,response:{clientDataJSON:bufToB64u(res.clientDataJSON),attestationObject:bufToB64u(res.attestationObject),transports:res.getTransports?res.getTransports():[]},clientExtensionResults:cred.getClientExtensionResults?cred.getClientExtensionResults():{}};
+await api("POST","/auth/passkey/register/verify",{body:{challenge_id:r.data.challenge_id,credential,name:v.name||undefined}});
+toast("Passkey ditambahkan");
+vSecurity();
+}catch(e){toast(errMsg(e),"err")}
+},
+"pk-del":async el=>{
+if(!await confirmBox("Hapus passkey","Passkey ini tidak bisa dipakai lagi untuk login.","Hapus",true))return;
+const r=await guard(()=>api("DELETE","/auth/passkey/"+encodeURIComponent(el.dataset.id)));
+if(r){toast("Passkey dihapus");vSecurity()}
+},
+"sess-del":async el=>{
+if(!await confirmBox("Cabut sesi","Perangkat ini akan keluar.","Cabut",true))return;
+const r=await guard(()=>api("DELETE","/users/me/sessions/"+encodeURIComponent(el.dataset.id)));
+if(!r)return;
+if(el.dataset.cur==="1")forceLogout("Sesi ini telah dicabut.");
+else{toast("Sesi dicabut");vSecurity()}
+},
+"logout-all":async()=>{
+if(!await confirmBox("Keluar dari semua perangkat","Semua sesi, termasuk yang ini, akan dicabut.","Keluar semua",true))return;
+const r=await guard(()=>api("POST","/auth/logout-all"));
+if(r)forceLogout("Anda telah keluar dari semua perangkat.");
+},
+"qr-cam":async()=>{const v=await scanCamera();if(v)qrProcess(v)},
+"qr-manual":async()=>{
+const v=await ask({title:"Tempel kode QR",fields:[{name:"code",label:"Kode (caca-qr:...)",required:true}],ok:"Lanjut"});
+if(v)qrProcess(v.code);
+},
+"id-add":async()=>{
+const v=await ask({title:"Tambah identitas",fields:[{name:"type",label:"Jenis",type:"select",options:[["email","Email"],["phone","Nomor telepon"]],value:"email"},{name:"value",label:"Email atau nomor",required:true,placeholder:"nama@email.com atau 0812xxxxxxx"},{name:"channel",label:"Kirim kode lewat (khusus nomor)",type:"select",options:[["whatsapp","WhatsApp"],["sms","SMS"]],value:"whatsapp"}],ok:"Kirim kode"});
+if(!v)return;
+const r=await guard(()=>api("POST","/users/me/identities",{body:v}));
+if(!r)return;
+toast("Kode dikirim");
+await verifyIdentity(r.data.identity.id);
+vIdentities();
+},
+"id-verify":async el=>{await verifyIdentity(el.dataset.id);vIdentities()},
+"id-resend":async el=>{
+const v=await ask({title:"Kirim ulang kode",fields:[{name:"channel",label:"Kirim lewat (khusus nomor)",type:"select",options:[["whatsapp","WhatsApp"],["sms","SMS"]],value:"whatsapp"}],ok:"Kirim"});
+if(!v)return;
+const r=await guard(()=>api("POST",`/users/me/identities/${el.dataset.id}/resend`,{body:v}));
+if(r)toast("Kode dikirim ulang");
+},
+"id-primary":async el=>{
+const r=await guard(()=>api("POST",`/users/me/identities/${el.dataset.id}/primary`));
+if(r){toast("Identitas utama diubah");vIdentities()}
+},
+"id-del":async el=>{
+if(!await confirmBox("Hapus identitas","Identitas ini dilepas dari akun. Anda tidak bisa menghapus identitas terverifikasi terakhir.","Hapus",true))return;
+const r=await guard(()=>api("DELETE","/users/me/identities/"+el.dataset.id));
+if(r){toast("Identitas dihapus");await loadMe();renderBanner();vIdentities()}
+},
+"id-change":async el=>{
+const id=el.dataset.id,type=el.dataset.t;
+const v=await ask({title:type==="email"?"Ganti email":"Ganti nomor",message:type==="email"?"Kode dikirim ke email baru dan email lama.":"Kode dikirim ke nomor baru. Nomor lama ditahan 7 hari sebelum bisa diklaim akun lain.",fields:[{name:"new_value",label:"Nilai baru",required:true},{name:"channel",label:"Kirim kode lewat (khusus nomor)",type:"select",options:[["whatsapp","WhatsApp"],["sms","SMS"]],value:"whatsapp"}],ok:"Kirim kode"});
+if(!v)return;
+const r=await guard(()=>api("POST",`/users/me/identities/${id}/change`,{body:v}));
+if(!r)return;
+const fields=[{name:"new_code",label:"Kode dari nilai baru",required:true}];
+if(r.data.old_code_required)fields.push({name:"old_code",label:"Kode dari email lama",required:true});
+const cf=await ask({title:"Konfirmasi penggantian",message:"Masukkan kode yang dikirim.",fields,ok:"Konfirmasi"});
+if(!cf)return;
+const body={new_code:cf.new_code};
+if(cf.old_code)body.old_code=cf.old_code;
+const x=await guard(()=>api("POST",`/users/me/identities/${id}/change/confirm`,{body}));
+if(x){toast("Berhasil diganti");await loadMe();renderBanner();vIdentities()}
+},
+"link-oauth":async el=>{try{await oauthStart(el.dataset.k,el.dataset.n,true)}catch(e){toast(errMsg(e),"err")}},
+"link-sso":async()=>{
+const r=await guard(()=>api("GET","/auth/sso/providers",{auth:false}));
+if(!r)return;
+const list=r.data.providers;
+if(!list.length){toast("Belum ada penyedia SSO","err");return}
+const v=await ask({title:"Tautkan SSO",fields:[{name:"name",label:"Penyedia",type:"select",options:list.map(p=>[p.name,p.label])}],ok:"Lanjut"});
+if(!v)return;
+try{await oauthStart("sso",v.name,true)}catch(e){toast(errMsg(e),"err")}
+},
+"tg-link":async()=>{
+const r=await guard(()=>api("POST","/auth/telegram-bot/link/start"));
+if(!r)return;
+const d=r.data;
+openDetail("Tautkan Telegram",`<p>Buka bot lalu tekan <b>Start</b>.</p><a class="btn" href="${esc(d.deep_link)}" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Buka bot Telegram</a><p class="mut" id="tlS" style="margin-top:12px">Menunggu...</p>`);
+const run=async()=>{
+if(!$("#detail").open)return;
+try{
+const s=(await pub("POST","/auth/telegram-bot/status",{token:d.token})).data.status;
+if(s==="linked"){toast("Telegram ditautkan");closeDetail();vIdentities();return}
+if(s==="conflict"){$("#tlS").textContent="Akun Telegram ini sudah terhubung ke akun lain.";return}
+if(s==="invalid"||s==="expired"){$("#tlS").textContent="Sesi tidak valid atau kedaluwarsa. Ulangi.";return}
+}catch(e){}
+later(run,2500);
+};
+run();
+},
+"detect-loc":async()=>{
+const r=await guard(()=>api("POST","/users/me/preferences/detect-location"));
+if(r){toast("Lokasi: "+r.data.location.label);vPrefs()}
+},
+"file-up":async()=>{
+const f=await pickFile(".pdf,image/png,image/jpeg,image/webp");
+if(!f)return;
+if(f.size>5*1024*1024){toast("Ukuran maksimal 5 MB","err");return}
+const r=await guard(()=>api("POST","/users/me/files",{file:f}));
+if(r){toast("Berkas diunggah");vFiles()}
+},
+"file-del":async el=>{
+if(!await confirmBox("Hapus berkas","Berkas dihapus dari penyimpanan.","Hapus",true))return;
+const r=await guard(()=>api("DELETE","/users/me/files/"+encodeURIComponent(el.dataset.id)));
+if(r){toast("Berkas dihapus");vFiles()}
+},
+export:async el=>{
+const f=el.dataset.f;
+const text=await guard(()=>api("GET","/users/me/export",{query:{format:f},text:true}));
+if(text===undefined)return;
+download("account-export-"+new Date().toISOString().slice(0,10)+"."+f,text,f==="json"?"application/json":"text/csv");
+toast("Ekspor diunduh");
+},
+deactivate:async()=>{
+const b=await reauthAsk("Nonaktifkan akun");
+if(!b)return;
+const r=await guard(()=>api("POST","/users/me/deactivate",{body:b}));
+if(r)forceLogout("Akun dinonaktifkan. Aktifkan kembali lewat menu 'Aktifkan kembali akun'.");
+},
+"delete-acc":async()=>{
+const fields=[{name:"confirm",label:'Ketik DELETE untuk konfirmasi',required:true}];
+if(!anon())fields.push({name:"password",label:"Password",type:"password"},{name:"code",label:"Atau kode (authenticator, kode cadangan, atau kode kiriman)"});
+const v=await ask({title:"Hapus akun permanen",message:"Akun dijadwalkan dihapus setelah masa tenggang 30 hari.",html:anon()?"":`<button type="button" class="btn ghost sm" data-act="reauth-send" style="margin-bottom:10px"><i class="fa-solid fa-paper-plane"></i> Kirim kode ke email atau nomor saya</button>`,fields,ok:"Hapus akun",danger:true});
+if(!v)return;
+const body={confirm:v.confirm};
+if(v.password)body.password=v.password;
+if(v.code)body.code=v.code;
+const r=await guard(()=>api("DELETE","/users/me",{body}));
+if(r)forceLogout(`Akun dijadwalkan dihapus pada ${dt(r.data.deletion_at)}. Masuk lagi sebelum itu untuk membatalkan.`);
+},
+"tu-open":el=>openTUser(Number(el.dataset.i)),
+"tu-act":el=>tuAct(el.dataset.id,el.dataset.a),
+"ta-open":el=>{
+const x=TA[Number(el.dataset.i)];
+if(x)openDetail("Event "+x.event,`<div class="kv">${kv("Waktu",esc(dt(x.created_at)))}${kv("User",esc(x.user_id))}${kv("IP",esc(x.ip))}${kv("Request ID",esc(x.request_id))}</div><h4 class="mut">Detail</h4><pre class="pre">${esc(JSON.stringify(x.details,null,2))}</pre>`);
+},
+"key-new":async()=>{
+const v=await ask({title:"Buat pasangan API key",fields:[{name:"name",label:"Nama",required:true,placeholder:"Backend"},{name:"scopes",label:"Scope key secret",type:"checks",options:API_SCOPES,value:["users:read","auth:verify"]},{name:"expires_in_days",label:"Masa berlaku (hari)",type:"number",min:1,max:730,hint:"Kosongkan agar tidak kedaluwarsa"},{name:"rate_limit",label:"Rate limit khusus (jumlah/detik)",placeholder:"300/60"}],ok:"Buat"});
+if(!v)return;
+const body={name:v.name,scopes:v.scopes};
+if(v.expires_in_days!==null)body.expires_in_days=v.expires_in_days;
+if(v.rate_limit)body.rate_limit=v.rate_limit;
+const r=await guard(()=>api("POST","/tenant/api-keys",{body}));
+if(r){await secretBox("API key dibuat",pairRows(r.data));vTKeys()}
+},
+"key-rotate":async el=>{
+const v=await ask({title:"Rotasi key",message:"Pasangan baru dibuat. Key lama tetap aktif selama masa tenggang agar tanpa downtime.",fields:[{name:"grace_hours",label:"Masa tenggang (jam)",type:"number",min:1,max:168,value:24}],ok:"Rotasi"});
+if(!v)return;
+const body=v.grace_hours!==null?{grace_hours:v.grace_hours}:{};
+const r=await guard(()=>api("POST",`/tenant/api-keys/${encodeURIComponent(el.dataset.id)}/rotate`,{body}));
+if(r){await secretBox("Key baru",pairRows(r.data),"Key lama berlaku sampai "+dt(r.data.previous_expires_at)+". Simpan key baru sekarang.");vTKeys()}
+},
+"key-regen":async el=>{
+if(!await confirmBox("Regenerate key","Key lama langsung tidak berlaku dan diganti pasangan baru.","Regenerate",true))return;
+const r=await guard(()=>api("POST",`/tenant/api-keys/${encodeURIComponent(el.dataset.id)}/regenerate`));
+if(r){await secretBox("Key baru",pairRows(r.data));vTKeys()}
+},
+"key-revoke":async el=>{
+if(!await confirmBox("Cabut key","Pasangan key ini tidak bisa dipakai lagi.","Cabut",true))return;
+const r=await guard(()=>api("DELETE","/tenant/api-keys/"+encodeURIComponent(el.dataset.id)));
+if(r){toast("Key dicabut");vTKeys()}
+},
+"wh-new":async()=>{
+const v=await ask({title:"Tambah webhook",fields:[{name:"url",label:"URL (HTTPS)",required:true,placeholder:"https://app.example.com/hooks/caca"},{name:"events",label:"Event",type:"checks",options:[["*","Semua event"]].concat(WH_EVENTS),value:["*"]}],ok:"Buat"});
+if(!v)return;
+const events=v.events.includes("*")?["*"]:v.events;
+if(!events.length){toast("Pilih minimal satu event","err");return}
+const r=await guard(()=>api("POST","/tenant/webhooks",{body:{url:v.url,events}}));
+if(r){await secretBox("Webhook dibuat",[["Secret (whsec_)",r.data.secret]]);vTHooks()}
+},
+"wh-edit":async el=>{
+const cur=csv(el.dataset.e);
+const v=await ask({title:"Ubah webhook",fields:[{name:"url",label:"URL (HTTPS)",value:el.dataset.u,required:true},{name:"events",label:"Event",type:"checks",options:[["*","Semua event"]].concat(WH_EVENTS),value:cur},{name:"active",label:"Aktif",type:"checkbox",value:el.dataset.a==="1"}],ok:"Simpan"});
+if(!v)return;
+const events=v.events.includes("*")?["*"]:v.events;
+if(!events.length){toast("Pilih minimal satu event","err");return}
+const r=await guard(()=>api("PATCH","/tenant/webhooks/"+el.dataset.id,{body:{url:v.url,events,active:v.active}}));
+if(r){toast("Webhook diperbarui");vTHooks()}
+},
+"wh-test":async el=>{
+const r=await guard(()=>api("POST",`/tenant/webhooks/${el.dataset.id}/test`));
+if(r)toast("Event uji diantrekan. Cek riwayat pengiriman.");
+},
+"wh-rot":async el=>{
+if(!await confirmBox("Putar secret","Secret lama langsung tidak berlaku.","Putar",true))return;
+const r=await guard(()=>api("POST",`/tenant/webhooks/${el.dataset.id}/rotate-secret`));
+if(r)await secretBox("Secret baru",[["Secret (whsec_)",r.data.secret]]);
+},
+"wh-del":async el=>{
+if(!await confirmBox("Hapus webhook","Webhook dan riwayat pengirimannya dihapus.","Hapus",true))return;
+const r=await guard(()=>api("DELETE","/tenant/webhooks/"+el.dataset.id));
+if(r){toast("Webhook dihapus");vTHooks()}
+},
+"wh-del-list":async el=>{
+openDetail("Riwayat pengiriman",spin);
+try{
+const r=await api("GET",`/tenant/webhooks/${el.dataset.id}/deliveries`);
+const list=r.data.deliveries;
+$("#detB").innerHTML=list.length?`<div class="tw"><table><thead><tr><th>Waktu</th><th>Event</th><th>Status</th><th>Percobaan</th><th>Hasil</th></tr></thead><tbody>${list.map(d=>`<tr><td>${esc(dt(d.created_at))}</td><td>${esc(d.event)}</td><td>${badge(d.status,d.status==="success"?"ok":d.status==="failed"?"err":"warn")}</td><td>${num(d.attempts)}</td><td class="sub">${esc(d.last_status||"")} ${esc(d.last_error||"")}${d.status==="pending"?"<br>berikutnya "+esc(dt(d.next_attempt_at)):""}</td></tr>`).join("")}</tbody></table></div>`:empty("Belum ada pengiriman.");
+}catch(e){fail($("#detB"),e)}
+},
+"tpl-open":el=>openTemplate(el.dataset.n),
+"tpl-edit":async el=>{
+const name=el.dataset.n,l=el.dataset.l;
+const def=(TPL.defaults&&TPL.defaults[l])||{};
+const cu=(TPL.custom&&TPL.custom[l])||{};
+const val=k=>cu[k]!==undefined?cu[k]:(def[k]||"");
+const v=await ask({title:`Ubah ${name} (${l})`,message:"Variabel: $app_name, $name, $code, $link, $minutes. Field kosong memakai default.",fields:[{name:"subject",label:"Subjek (email)",value:val("subject")},{name:"text",label:"Isi teks",type:"textarea",rows:6,value:val("text")},{name:"short",label:"Versi singkat (SMS dan WhatsApp)",type:"textarea",rows:2,value:val("short")},{name:"html",label:"HTML kustom (opsional)",type:"textarea",rows:5,value:cu.html||""}],ok:"Simpan"});
+if(!v)return;
+const body={locale:l};
+["subject","text","short","html"].forEach(k=>{if(v[k])body[k]=v[k]});
+const r=await guard(()=>api("PUT","/tenant/templates/"+encodeURIComponent(name),{body}));
+if(r){toast("Template disimpan");openTemplate(name);vTTemplates()}
+},
+"tpl-reset":async el=>{
+if(!await confirmBox("Reset template","Override bahasa ini dihapus dan kembali ke default.","Reset",true))return;
+const r=await guard(()=>api("DELETE","/tenant/templates/"+encodeURIComponent(el.dataset.n),{query:{locale:el.dataset.l}}));
+if(r){toast("Template direset");openTemplate(el.dataset.n);vTTemplates()}
+},
+"sp-new":async()=>{
+const v=await ask({title:"Daftarkan penyedia OIDC",message:"Discovery dijalankan saat didaftarkan. Semua URL wajib HTTPS publik.",fields:[{name:"name",label:"Nama (huruf kecil, angka, tanda hubung)",required:true,placeholder:"entra"},{name:"label",label:"Label tombol",required:true,placeholder:"Microsoft Entra ID"},{name:"issuer",label:"Issuer",required:true,placeholder:"https://login.microsoftonline.com/<tenant>/v2.0"},{name:"client_id",label:"Client ID",required:true},{name:"client_secret",label:"Client secret",type:"password",required:true},{name:"scopes",label:"Scope",value:"openid email profile"},{name:"trust_email",label:"Percayai email dari penyedia ini (tautkan otomatis ke akun yang punya email sama)",type:"checkbox"}],ok:"Daftarkan"});
+if(!v)return;
+const r=await guard(()=>api("POST","/sso/providers",{body:v}));
+if(r){toast("Penyedia didaftarkan");vTSso()}
+},
+"sp-del":async el=>{
+if(!await confirmBox("Hapus penyedia","Pengguna tidak bisa lagi login lewat penyedia ini.","Hapus",true))return;
+const r=await guard(()=>api("DELETE","/sso/providers/"+encodeURIComponent(el.dataset.n)));
+if(r){toast("Penyedia dihapus");vTSso()}
+},
+"sc-new":async()=>{
+const v=await ask({title:"Daftarkan client OIDC",fields:[{name:"name",label:"Nama aplikasi",required:true},{name:"redirect_uris",label:"Redirect URI (satu per baris, HTTPS atau localhost)",type:"textarea",rows:3,required:true},{name:"scopes",label:"Scope",type:"checks",options:["openid","profile","email"],value:["openid","profile","email"]},{name:"public",label:"Client publik (tanpa secret, wajib PKCE)",type:"checkbox"},{name:"trusted",label:"Tepercaya (lewati layar persetujuan)",type:"checkbox"}],ok:"Daftarkan"});
+if(!v)return;
+const r=await guard(()=>api("POST","/sso/clients",{body:{name:v.name,redirect_uris:lines(v.redirect_uris),scopes:v.scopes,public:v.public,trusted:v.trusted}}));
+if(!r)return;
+const rows=[["Client ID",r.data.client.client_id]];
+if(r.data.client_secret)rows.push(["Client secret",r.data.client_secret]);
+await secretBox("Client dibuat",rows);
+vTSso();
+},
+"sc-rot":async el=>{
+if(!await confirmBox("Putar secret","Secret lama langsung tidak berlaku.","Putar",true))return;
+const r=await guard(()=>api("POST",`/sso/clients/${encodeURIComponent(el.dataset.id)}/rotate-secret`));
+if(r)await secretBox("Secret baru",[["Client ID",r.data.client_id],["Client secret",r.data.client_secret]]);
+},
+"sc-del":async el=>{
+if(!await confirmBox("Hapus client","Aplikasi ini tidak bisa lagi login lewat Caca.","Hapus",true))return;
+const r=await guard(()=>api("DELETE","/sso/clients/"+encodeURIComponent(el.dataset.id)));
+if(r){toast("Client dihapus");vTSso()}
+}
+};
+document.addEventListener("click",ev=>{
+const el=ev.target.closest("[data-act]");
+if(!el)return;
+if(el.tagName==="A"&&el.getAttribute("href")==="#")ev.preventDefault();
+const fn=ACTS[el.dataset.act];
+if(fn)fn(el);
+});
+window.addEventListener("hashchange",route);
+
+function readUrl(){
+const p=new URLSearchParams(location.search);
+const out={action:p.get("action"),token:p.get("token"),code:p.get("code"),state:p.get("state"),error:p.get("error")};
+const cid=p.get("client_id");
+if(cid)ls.set("caca.client",cid);
+if(out.action||out.code||out.state||out.error||cid)history.replaceState(null,"",location.pathname+location.hash);
+return out;
+}
+async function handleUrl(u){
+if(u.error&&!u.action){await oauthCallback(u);return}
+if(u.code&&u.state){await oauthCallback(u);return}
+if(!u.action||!u.token)return;
+if(u.action==="verify"){
+try{
+await pub("POST","/auth/verify-email/confirm",{token:u.token});
+if(ME){await loadMe();renderBanner();toast("Email terverifikasi")}
+else aMsg("Email berhasil diverifikasi. Silakan masuk.","ok");
+}catch(e){report(e)}
+return;
+}
+if(u.action==="magic"){
+authShell("Memproses tautan masuk","",spin);
+await authAction(()=>attemptLogin(()=>pub("POST","/auth/magic-link/verify",{token:u.token})));
+return;
+}
+if(u.action==="reset"){
+if(ME){$("#app").classList.add("hide");$("#auth").classList.remove("hide")}
+authView("reset",u.token);
+return;
+}
+if(u.action==="sso"){
+if(ME)await processSso(u.token);
+else{ss.set("caca.sso",u.token);aMsg("Masuk terlebih dahulu untuk melanjutkan otorisasi aplikasi.","ok")}
+}
+}
+async function boot(){
+document.documentElement.setAttribute("data-theme",ls.get("caca.theme",window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+const u=readUrl();
+let netError=false;
+if(T){
+try{await loadMe()}
+catch(e){ME=null;if(e.status===0)netError=true;else clearTokens()}
+}
+if(ME){showApp();await handleUrl(u)}
+else{showAuth(netError?"Tidak dapat menghubungi server. Periksa pengaturan Base URL.":"");await handleUrl(u)}
+}
+boot();
+</script>
+</body>
+</html>

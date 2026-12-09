@@ -1,0 +1,16 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+caca.db
+*.db
+uploads
+tests
+wa-sidecar
+node_modules
+postman_collection.json

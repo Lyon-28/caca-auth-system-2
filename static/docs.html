@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Caca Auth API · Dokumentasi</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#f5f6fb;--card:#ffffff;--tx:#1b1f2a;--mut:#667085;--bd:#e4e7f0;--ac:#5b5bd6;--ac2:#eeefff;--code:#0e1322;--codetx:#e7eaf6;--ok:#12a150;--warn:#d98a00;--err:#d92d4a;--sh:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);--r:14px}
+[data-theme=dark]{--bg:#0b0e18;--card:#131829;--tx:#e8ebf7;--mut:#9aa3bd;--bd:#232a41;--ac:#8c8cff;--ac2:#1b2040;--code:#080b14;--codetx:#e7eaf6;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--ac);text-decoration:none}
+a:hover{text-decoration:underline}
+code,pre,textarea,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;height:58px;padding:0 12px;padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.ib{width:40px;height:40px;border:1px solid var(--bd);border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}
+.ib:hover{border-color:var(--ac);color:var(--ac)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--tx);white-space:nowrap}
+.brand:hover{text-decoration:none}
+.logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--ac),#9b6bff);color:#fff;display:grid;place-items:center;font-size:15px}
+.brand small{display:none;font-weight:500;color:var(--mut)}
+.search{position:relative;flex:1;min-width:0}
+.search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:13px}
+.search input{width:100%;height:40px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:0 12px 0 34px;font:inherit;outline:none}
+.search input:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac2)}
+.shell{display:block;max-width:1320px;margin:0 auto}
+nav{position:fixed;z-index:40;top:0;bottom:0;left:0;width:290px;max-width:84vw;background:var(--card);border-right:1px solid var(--bd);transform:translateX(-102%);transition:transform .25s ease;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 14px) 12px 28px}
+nav.open{transform:none;box-shadow:var(--sh)}
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(5,8,20,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+nav h6{margin:18px 10px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+nav a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;color:var(--tx);font-size:14px}
+nav a i{width:18px;text-align:center;color:var(--mut);font-size:13px}
+nav a em{margin-left:auto;font-style:normal;font-size:11px;color:var(--mut);background:var(--bg);border-radius:20px;padding:0 7px}
+nav a:hover{background:var(--bg);text-decoration:none}
+nav a.on{background:var(--ac2);color:var(--ac);font-weight:600}
+nav a.on i{color:var(--ac)}
+main{padding:18px 14px 80px;min-width:0}
+section{margin-bottom:30px}
+h1{font-size:28px;line-height:1.2;margin:6px 0 10px;letter-spacing:-.02em}
+h2{font-size:21px;margin:0 0 12px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+h2 i{color:var(--ac);font-size:17px}
+h3{font-size:16px;margin:20px 0 8px}
+h4{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+p{margin:0 0 10px}
+.lead{color:var(--mut);font-size:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.feat{display:flex;gap:12px}
+.feat i{width:38px;height:38px;border-radius:12px;background:var(--ac2);color:var(--ac);display:grid;place-items:center;flex:none}
+.feat b{display:block}
+.feat span{color:var(--mut);font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:2px 10px;font-size:12.5px;color:var(--mut)}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);margin:8px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td code,p code,li code,.d code{background:var(--ac2);color:var(--ac);padding:1px 6px;border-radius:6px;font-size:12.5px;word-break:break-word}
+.code{position:relative;margin:6px 0 12px}
+.code pre{margin:0;background:var(--code);color:var(--codetx);border-radius:12px;padding:14px;overflow-x:auto;font-size:12.8px;line-height:1.6;white-space:pre}
+.code .copy{position:absolute;top:7px;right:7px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#cfd5ee;border-radius:8px;padding:3px 9px;font-size:12px}
+.code .copy:hover{background:rgba(255,255,255,.18)}
+.k{color:#8fb4ff}.s{color:#9be2b0}.n{color:#ffcf8a}
+.steps{counter-reset:s;display:grid;gap:0;margin:8px 0}
+.steps div{position:relative;padding:8px 0 8px 40px;min-height:40px}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.steps div:after{content:"";position:absolute;left:12px;top:36px;bottom:-6px;width:2px;background:var(--bd)}
+.steps div:last-child:after{display:none}
+.callout{border-left:4px solid var(--ac);background:var(--ac2);border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0;font-size:14px}
+.callout.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.grp-head{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.grp-desc{color:var(--mut);margin:0 0 12px;font-size:14px}
+.ep{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.ep.open{box-shadow:var(--sh);border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))}
+.ep-head{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:11px 14px;border:0;background:none;text-align:left}
+.m{font:700 11px/1 ui-monospace,Menlo,monospace;padding:6px 8px;border-radius:7px;color:#fff;min-width:56px;text-align:center}
+.GET{background:#12a150}.POST{background:#3b82f6}.PUT{background:#d98a00}.PATCH{background:#8b5cf6}.DELETE{background:#d92d4a}
+.pth{font-size:13px;word-break:break-all;flex:1 1 220px}
+.pp{color:var(--warn)}
+.tt{color:var(--mut);font-size:13px;flex:1 1 100%}
+.chev{margin-left:auto;color:var(--mut);transition:transform .2s;font-size:12px}
+.ep.open .chev{transform:rotate(180deg)}
+.ep-body{display:none;padding:2px 14px 16px;border-top:1px solid var(--bd)}
+.ep.open .ep-body{display:block}
+.d{margin:12px 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.auth,.st{font-size:12px;border-radius:20px;padding:2px 10px;border:1px solid var(--bd);color:var(--mut);display:inline-flex;gap:6px;align-items:center}
+.auth.pub{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.auth.adm,.auth.tadm{color:var(--err);border-color:color-mix(in srgb,var(--err) 40%,transparent)}
+.auth.key,.auth.keypk,.auth.bot{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.errs{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13.5px}
+.errs b{display:inline-block;min-width:38px;font-family:ui-monospace,Menlo,monospace;color:var(--err)}
+.tabs{display:flex;gap:4px;margin-top:10px}
+.tab{border:1px solid var(--bd);background:var(--card);border-radius:9px 9px 0 0;padding:5px 12px;font-size:13px;color:var(--mut)}
+.tab.on{background:var(--code);color:var(--codetx);border-color:var(--code)}
+.pane{display:none}.pane.on{display:block}
+.pane .code{margin-top:0}
+.pane .code pre{border-top-left-radius:0}
+.btn{border:0;border-radius:10px;background:var(--ac);color:#fff;padding:9px 16px;font-weight:600}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.try{display:none;margin-top:10px;border:1px dashed var(--bd);border-radius:12px;padding:12px}
+.try.on{display:block}
+.fld{display:grid;gap:4px;margin-bottom:10px}
+.fld label{font-size:12px;color:var(--mut);font-weight:600}
+input.in,textarea.in,select.in{width:100%;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);padding:9px 11px;font-size:13.5px;outline:none}
+input.in:focus,textarea.in:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac2)}
+textarea.in{min-height:120px;resize:vertical}
+.res{margin-top:10px}
+.pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:700;color:#fff}
+.hide{display:none!important}
+.searching .concept{display:none}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+dialog{border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);padding:0;width:min(480px,calc(100vw - 28px));box-shadow:var(--sh)}
+dialog::backdrop{background:rgba(5,8,20,.55);backdrop-filter:blur(3px)}
+.dlg{padding:20px}
+.dlg h3{margin:0 0 10px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#toasts{position:fixed;z-index:60;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:8px;justify-items:center;pointer-events:none}
+.toast{background:var(--code);color:var(--codetx);border-radius:12px;padding:9px 16px;font-size:13.5px;box-shadow:var(--sh);animation:up .25s ease}
+.toast.err{background:var(--err);color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px 0}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.brand small{display:inline}.tt{flex:1 1 auto;text-align:right}}
+@media(min-width:960px){
+.ib.menu{display:none}
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr)}
+nav{position:sticky;top:58px;height:calc(100vh - 58px);transform:none;width:auto;max-width:none;z-index:1;padding-top:14px;background:transparent;border:0;border-right:1px solid var(--bd)}
+.scrim{display:none}
+main{padding:28px 32px 90px}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<button class="ib menu" id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+<a class="brand" href="#overview"><span class="logo"><i class="fa-solid fa-shield-halved"></i></span>Caca Auth<small>API Docs</small></a>
+<div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="search" type="search" placeholder="Cari endpoint, path, atau fitur" autocomplete="off"></div>
+<button class="ib" id="cfgBtn" aria-label="Pengaturan"><i class="fa-solid fa-sliders"></i></button>
+<button class="ib" id="themeBtn" aria-label="Tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+</header>
+<div class="shell">
+<nav id="nav"></nav>
+<div class="scrim" id="scrim"></div>
+<main id="main"></main>
+</div>
+<dialog id="cfg">
+<div class="dlg">
+<h3><i class="fa-solid fa-sliders"></i> Pengaturan dokumentasi</h3>
+<p style="color:var(--mut);font-size:13.5px">Dipakai untuk contoh kode dan panel Coba. Tersimpan hanya di browser ini.</p>
+<div class="fld"><label for="cBase">Base URL</label><input class="in" id="cBase" placeholder="https://auth.example.com"></div>
+<div class="fld"><label for="cClient">Client ID (wajib untuk mode SaaS)</label><input class="in" id="cClient" placeholder="caca_xxxxxxxxxxxxxxxxxxxxxxxx"></div>
+<div class="fld"><label for="cToken">Token (access token, token admin, atau API key)</label><input class="in" id="cToken" type="password" placeholder="Ditempel di header Authorization"></div>
+<div class="row"><button class="btn ghost" id="cReset">Reset</button><button class="btn ghost" id="cCancel">Batal</button><button class="btn" id="cSave">Simpan</button></div>
+</div>
+</dialog>
+<dialog id="alertBox">
+<div class="dlg">
+<h3 id="alertTitle"></h3>
+<p id="alertMsg" style="color:var(--mut)"></p>
+<div class="row"><button class="btn" id="alertOk">Mengerti</button></div>
+</div>
+</dialog>
+<div id="toasts"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const defaultBase=()=>/^https?:$/.test(location.protocol)?location.origin:"http://localhost:7860";
+const getCfg=()=>({base:(store.get("caca.base","")||defaultBase()).replace(/\/+$/,""),client:store.get("caca.client",""),token:store.get("caca.token","")});
+const copies=[];
+
+function toast(msg,type){
+const el=document.createElement("div");
+el.className="toast"+(type==="err"?" err":"");
+el.textContent=msg;
+$("#toasts").appendChild(el);
+setTimeout(()=>el.remove(),2400);
+}
+function showAlert(title,msg){
+$("#alertTitle").textContent=title;
+$("#alertMsg").textContent=msg;
+$("#alertBox").showModal();
+}
+async function copyText(text){
+try{await navigator.clipboard.writeText(text);toast("Disalin ke clipboard")}
+catch(e){
+const t=document.createElement("textarea");
+t.value=text;t.style.position="fixed";t.style.opacity="0";
+document.body.appendChild(t);t.select();
+try{document.execCommand("copy");toast("Disalin ke clipboard")}catch(x){toast("Gagal menyalin","err")}
+t.remove();
+}
+}
+function hl(text){
+return text.replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,(m,s,c)=>{
+if(s)return c?`<span class="k">${esc(s)}</span>${c}`:`<span class="s">${esc(s)}</span>`;
+return `<span class="n">${esc(m)}</span>`;
+});
+}
+function code(text,json){
+const i=copies.push(text)-1;
+return `<div class="code"><button class="copy" data-copy="${i}"><i class="fa-regular fa-copy"></i> Salin</button><pre>${json?hl(text):esc(text)}</pre></div>`;
+}
+const pj=v=>JSON.stringify(v,null,2);
+const py=v=>v===null?"None":v===true?"True":v===false?"False":Array.isArray(v)?"["+v.map(py).join(", ")+"]":typeof v==="object"?"{"+Object.entries(v).map(([k,x])=>JSON.stringify(k)+": "+py(x)).join(", ")+"}":JSON.stringify(v);
+function table(head,rows){
+return `<div class="tw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const c=s=>`<code>${esc(s)}</code>`;
+
+const TOK={access_token:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",refresh_token:"rt_9fK2xQ...",token_type:"Bearer",expires_in:900,refresh_expires_at:"2027-01-08T10:00:00Z",session_id:"b1c2d3e4-5f60-4a7b-8c9d-0e1f2a3b4c5d"};
+const USER={id:"3f9c1a7e-2b4d-4e6f-9a10-5c7d8e9f0a1b",name:"Sinta",role:"user",is_anonymous:false,email:"sinta@example.com",email_verified:true,locale:"id",timezone:"Asia/Jakarta",avatar_url:null,mfa_enabled:false,created_at:"2026-12-09T08:00:00Z",last_login_at:"2026-12-09T08:00:00Z"};
+const LOGIN={user:USER,...TOK};
+const SESS={id:"b1c2d3e4-5f60-4a7b-8c9d-0e1f2a3b4c5d",device_name:"Chrome on Android",ip:"114.122.10.5",location:"Bandung, Indonesia",user_agent:"Mozilla/5.0 ...",auth_method:"password",created_at:"2026-12-09T08:00:00Z",last_active_at:"2026-12-09T08:05:00Z",expires_at:"2027-03-09T08:00:00Z",current:true};
+const IDENT={id:"a7b8c9d0-1e2f-4a3b-8c4d-5e6f7a8b9c0d",type:"email",value:"sinta@example.com",verified:true,verified_at:"2026-12-09T08:02:00Z",verified_via:"provider",is_primary:true,created_at:"2026-12-09T08:00:00Z"};
+const UROW={id:USER.id,tenant_id:"c0a1...",name:"Sinta",role:"user",status:"active",is_anonymous:false,mfa_enabled:false,email:"sinta@example.com",email_verified:true,phone:"6281234567890",created_at:"2026-12-09T08:00:00Z",last_login_at:"2026-12-09T08:00:00Z",locked_until:null,deletion_scheduled_at:null};
+const KEYPAIR={group_id:"7d1e...",secret:{id:"...",kind:"sk",name:"Backend",prefix:"caca-sk_Ab12Cd34",scopes:["users:read","auth:verify"],status:"active",expires_at:null,key:"caca-sk_Ab12Cd34...(hanya tampil sekali)"},public:{id:"...",kind:"pk",name:"Backend",prefix:"caca-pk_Ef56Gh78",scopes:["config:read"],status:"active",expires_at:null,key:"caca-pk_Ef56Gh78...(hanya tampil sekali)"}};
+const TENANT={id:"c0a1...",name:"Toko Maju",slug:"toko-maju",client_id:"caca_8f2a91c3d4e5f60718293a4b",plan:"pro",status:"active",redirect_uris:["https://app.example.com/callback"],enabled_methods:["password","email_otp","google"],ui_otp_fallback:false,options:{app_name:"Toko Maju"},limits:{otp_monthly:5000,api_rate:"300/60",max_api_keys:10,max_webhooks:10},created_at:"2026-12-01T00:00:00Z"};
+const PAGE={page:1,per_page:25,total:1};
+const MFA_ERR={mfa_token:"mfa_Zk8...",methods:["totp","backup_code","email"],expires_in:300};
+const ASSET=["Tidak ada penanda khusus: tanda tangan ditentukan oleh server."];
+
+const A={
+pub:["Publik","Tanpa login. Mode SaaS wajib header X-Client-Id."],
+user:["Bearer user","Header Authorization: Bearer access_token."],
+ver:["Bearer + identitas terverifikasi","Butuh access token dan minimal satu identitas terverifikasi (bukan ui_fallback)."],
+tmod:["Bearer admin/moderator","Role admin atau moderator tenant (owner platform juga lolos)."],
+tadm:["Bearer admin tenant","Role admin tenant (owner platform juga lolos)."],
+adm:["Token admin platform","Dari POST /admin/login."],
+key:["API key sk","Header Authorization: Bearer caca-sk_... atau X-API-Key."],
+keypk:["API key sk atau pk","Header Authorization: Bearer caca-sk_/caca-pk_... atau X-API-Key."],
+bot:["Secret webhook Telegram","Header X-Telegram-Bot-Api-Secret-Token."]
+};
+
+const E=(m,p,t,d,o)=>({m,p,t,d,...(o||{})});
+const GROUPS=[
+{id:"g-auth",icon:"fa-key",title:"Autentikasi inti",desc:"Registrasi, login password, refresh token rotasi, logout.",items:[
+E("POST","/auth/register","Registrasi akun","Membuat akun dengan email dan password. Akun langsung aktif dan sesi diterbitkan, lalu email verifikasi dikirim otomatis. Jika semua provider gagal dan fallback alert UI aktif, kode verifikasi dikembalikan di response.",{b:{email:"sinta@example.com",password:"Rahasia#2026",name:"Sinta"},r:{...LOGIN,verification:{delivery:"email",expires_in:300}},st:201,err:["400 validation_error Password minimal 8 karakter dengan huruf besar, kecil, angka, dan simbol","403 method_disabled Metode password dimatikan untuk tenant","409 identity_taken Email sudah terverifikasi oleh akun lain","429 rate_limited 10 registrasi per jam per IP"],n:"Jika verification.delivery bernilai ui_alert, response ikut memuat meta.fallback = ui_alert dan field otp. Identitas hasil jalur ini bertanda verified_via = ui_fallback dan tidak membuka endpoint sensitif."}),
+E("POST","/auth/login","Login email dan password","Login dengan email dan password. Akun dengan 2FA aktif mendapat error mfa_required berisi mfa_token untuk dilanjutkan ke /auth/mfa/verify.",{b:{email:"sinta@example.com",password:"Rahasia#2026"},r:LOGIN,err:["401 invalid_credentials Email atau password salah. details.attempts_left muncul mulai percobaan ke-3","423 account_locked Terkunci 30 menit setelah 5 kali gagal. Lihat header Retry-After","401 mfa_required details berisi mfa_token, methods, expires_in","403 account_blocked Akun diblokir admin","403 account_disabled Akun dinonaktifkan","429 rate_limited"],n:"Kunci terbuka otomatis setelah 30 menit, lewat reset password, lewat login OTP yang berhasil, atau oleh admin."}),
+E("POST","/auth/refresh","Tukar refresh token","Menukar refresh token dengan pasangan token baru. Refresh token lama langsung tidak berlaku. Memakai ulang token lama mencabut seluruh sesi.",{b:{refresh_token:"rt_9fK2xQ..."},r:TOK,err:["401 invalid_refresh_token Token tidak dikenal","401 session_revoked Sesi sudah dicabut","401 token_reuse Token lama dipakai ulang, sesi dicabut","401 refresh_expired Token kedaluwarsa","403 account_blocked Akun tidak aktif"]}),
+E("POST","/auth/logout","Logout sesi ini","Mencabut sesi saat ini dan memasukkan access token ke blacklist.",{a:"user",r:{logged_out:true}}),
+E("POST","/auth/logout-all","Logout semua perangkat","Mencabut semua sesi aktif user. Semua access token lama tidak berlaku.",{a:"user",r:{logged_out:true,sessions_revoked:3}})
+]},
+{id:"g-otp",icon:"fa-message",title:"OTP, magic link, verifikasi, reset",desc:"Login tanpa password, verifikasi email, dan reset password.",items:[
+E("POST","/auth/otp/request","Minta kode OTP","Mengirim kode 6 digit (berlaku 5 menit, sekali pakai). Channel whatsapp memakai router: Meta Cloud API, Baileys, neonize, gateway lokal, SMS, lalu email. Nomor dinormalisasi ke format 62.",{b:{channel:"whatsapp",target:"081234567890"},r:{sent:true,channel:"whatsapp",expires_in:300,resend_in:60},err:["400 invalid_phone Nomor tidak valid","400 invalid_email Email tidak valid","403 method_disabled Metode login dimatikan","423 otp_locked 10 verifikasi gagal dalam 24 jam","429 otp_cooldown Kirim ulang baru boleh setelah 60 detik","429 rate_limited 5 permintaan per nomor dan 20 per IP dalam 24 jam","429 quota_exceeded Kuota bulanan plan habis","503 delivery_failed Semua jalur pengiriman gagal"],n:"channel: whatsapp, sms, atau email. Response selalu sama apa pun jalurnya agar tidak membocorkan informasi. Akun dibuat otomatis saat verifikasi pertama berhasil."}),
+E("POST","/auth/otp/verify","Verifikasi OTP dan login","Memverifikasi kode. Akun baru dibuat otomatis jika identitas belum dikenal (HTTP 201 dan is_new_user true).",{b:{channel:"whatsapp",target:"081234567890",code:"123456"},r:{...LOGIN,is_new_user:false},err:["400 otp_invalid Kode salah atau kedaluwarsa (maksimal 5 salah per kode)","423 otp_locked","401 mfa_required Akun ber-2FA","403 account_blocked"]}),
+E("POST","/auth/magic-link/request","Minta magic link","Mengirim tautan masuk sekali pakai ke email. Berlaku 15 menit.",{b:{email:"sinta@example.com"},r:{sent:true,expires_in:900},err:["429 otp_cooldown","429 rate_limited","503 delivery_failed"]}),
+E("POST","/auth/magic-link/verify","Tukar magic link","Menukar token dari tautan dengan sesi login. Token hanya bisa dipakai sekali.",{b:{token:"ml_Qw3..."},r:{...LOGIN,is_new_user:false},err:["400 token_invalid Token salah, kedaluwarsa, atau sudah dipakai","401 mfa_required"]}),
+E("POST","/auth/verify-email/resend","Kirim ulang verifikasi email","Mengirim ulang kode dan tautan verifikasi untuk email primer yang belum terverifikasi. Jika semua provider gagal, kode dikembalikan lewat fallback alert UI.",{a:"user",r:{delivery:"email",expires_in:300,resend_in:60},err:["409 nothing_to_verify Tidak ada verifikasi tertunda","429 otp_cooldown","503 delivery_failed Bisa disertai details.captcha_required"],n:"Respons fallback: data.delivery = ui_alert, data.otp berisi kode, meta.fallback = ui_alert. Kirim header X-Captcha-Token jika CAPTCHA_SECRET aktif."}),
+E("POST","/auth/verify-email/code","Verifikasi email dengan kode","Memasukkan kode 6 digit. full_access bernilai false jika kode diterima lewat jalur ui_fallback, sehingga endpoint sensitif tetap tertutup.",{a:"user",b:{code:"123456"},r:{email_verified:true,full_access:true},err:["400 otp_invalid","409 identity_taken Email sudah diverifikasi akun lain","409 nothing_to_verify"]}),
+E("POST","/auth/verify-email/confirm","Verifikasi email dengan tautan","Mengonfirmasi token dari tautan email. Berlaku 24 jam.",{b:{token:"ev_Ab12..."},r:{email_verified:true},err:["400 token_invalid"]}),
+E("POST","/auth/password/forgot","Minta reset password","Mengirim tautan reset (berlaku 1 jam, sekali pakai). Response selalu sukses agar tidak membocorkan keberadaan akun.",{b:{email:"sinta@example.com"},r:{sent:true},err:["429 rate_limited 5 permintaan per jam per email"]}),
+E("POST","/auth/password/reset/validate","Validasi token reset","Memeriksa token tanpa menggunakannya.",{b:{token:"pr_Xy98..."},r:{valid:true},err:["400 token_invalid"]}),
+E("POST","/auth/password/reset","Reset password","Mengganti password, membuka kunci akun, mencabut semua sesi, dan mengirim notifikasi email.",{b:{token:"pr_Xy98...",password:"PasswordBaru#2026"},r:{password_reset:true},err:["400 token_invalid","400 validation_error Password kurang kuat"]})
+]},
+{id:"g-mfa",icon:"fa-user-lock",title:"Two-factor authentication",desc:"TOTP, OTP kontak, backup codes, dan tantangan 2FA saat login.",items:[
+E("GET","/mfa","Status 2FA","Menampilkan status 2FA akun.",{a:"user",r:{enabled:true,totp_configured:true,backup_codes_remaining:9,methods:["totp","backup_code","email"]}}),
+E("POST","/mfa/totp/setup","Mulai setup TOTP","Menghasilkan secret dan URI otpauth untuk QR code aplikasi authenticator. Berlaku 10 menit.",{a:"ver",r:{secret:"JBSWY3DPEHPK3PXP",otpauth_uri:"otpauth://totp/Caca:sinta@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Caca",expires_in:600},err:["409 totp_already_enabled"]}),
+E("POST","/mfa/totp/enable","Aktifkan TOTP","Memverifikasi kode pertama dan mengaktifkan 2FA. Backup codes hanya tampil sekali.",{a:"ver",b:{code:"123456"},r:{enabled:true,backup_codes:["abcde-fghjk","mnpqr-stuvw"]},err:["400 totp_invalid","409 totp_not_started"]}),
+E("POST","/mfa/otp/enable","Aktifkan 2FA lewat OTP kontak","Mengaktifkan 2FA yang memakai kode ke email, WhatsApp, atau SMS terverifikasi.",{a:"ver",r:{enabled:true,backup_codes:["abcde-fghjk"]},err:["409 mfa_already_enabled","409 no_verified_contact"]}),
+E("POST","/mfa/disable","Matikan 2FA","Butuh verifikasi ulang: kirim password atau kode (TOTP, backup code, atau kode dari /mfa/reauth/send).",{a:"user",b:{password:"Rahasia#2026"},r:{enabled:false},err:["403 reauth_required","403 reauth_failed","409 mfa_not_enabled"]}),
+E("POST","/mfa/backup-codes/regenerate","Buat ulang backup codes","Mengganti seluruh backup codes. Kode lama tidak berlaku.",{a:"user",b:{code:"123456"},r:{backup_codes:["abcde-fghjk"]},err:["403 reauth_failed","409 mfa_not_enabled"]}),
+E("POST","/mfa/reauth/send","Kirim kode verifikasi ulang","Mengirim kode ke email atau nomor terverifikasi, dipakai sebagai bukti verifikasi ulang.",{a:"user",r:{sent:true,expires_in:300},err:["409 no_verified_contact","503 delivery_failed"]}),
+E("POST","/auth/mfa/send","Kirim kode 2FA saat login","Mengirim kode 2FA lewat email, whatsapp, atau sms setelah menerima mfa_required.",{b:{mfa_token:"mfa_Zk8...",method:"email"},r:{sent:true,channel:"email",expires_in:300},err:["401 mfa_token_invalid","400 mfa_method_unavailable","503 delivery_failed"]}),
+E("POST","/auth/mfa/verify","Selesaikan login 2FA","Method: totp, backup_code, email, whatsapp, atau sms. Maksimal 5 percobaan per mfa_token.",{b:{mfa_token:"mfa_Zk8...",method:"totp",code:"123456"},r:LOGIN,err:["401 mfa_invalid Kode salah","401 mfa_token_invalid Tantangan kedaluwarsa","429 too_many_attempts"]}),
+E("POST","/auth/mfa/telegram/send","Kirim kode 2FA via Telegram","Mengirim kode ke chat Telegram yang tertaut dengan akun.",{b:{mfa_token:"mfa_Zk8..."},r:{sent:true,channel:"telegram",expires_in:300},err:["400 mfa_method_unavailable","503 delivery_failed"]}),
+E("POST","/auth/mfa/telegram/verify","Verifikasi 2FA Telegram","Memverifikasi kode yang dikirim ke Telegram.",{b:{mfa_token:"mfa_Zk8...",code:"123456"},r:LOGIN,err:["400 otp_invalid","401 mfa_token_invalid"]})
+]},
+{id:"g-social",icon:"fa-brands fa-google",title:"Login sosial dan SSO (sebagai penerima)",desc:"Google, GitHub, dan penyedia OIDC lain (Microsoft Entra ID, Google Workspace). Tanpa cookie: client mengarahkan user ke authorize_url lalu mengirim code dan state ke callback.",items:[
+E("POST","/auth/oauth/{provider}/start","Mulai login Google atau GitHub","provider: google atau github. redirect_uri harus terdaftar di tenant. Kirim link true dengan Bearer untuk menautkan ke akun yang sedang login. PKCE dan nonce dipakai otomatis.",{a:"pub",b:{redirect_uri:"https://app.example.com/callback",link:false},r:{authorize_url:"https://accounts.google.com/o/oauth2/v2/auth?...",state:"st_Ab12...",expires_in:600},err:["400 redirect_uri_not_allowed","403 method_disabled","503 provider_not_configured"]}),
+E("POST","/auth/oauth/{provider}/callback","Selesaikan login sosial","Menukar code. Email terverifikasi dari Google atau GitHub otomatis ditautkan ke akun yang punya email terverifikasi sama dan dianggap terverifikasi.",{b:{code:"4/0AX4X...",state:"st_Ab12..."},r:{...LOGIN,is_new_user:true},err:["400 state_invalid","400 oauth_exchange_failed","401 id_token_invalid","409 identity_in_use Identitas dipakai akun lain. details.merge_token untuk /users/me/identities/merge","401 mfa_required"],n:"Mode link menghasilkan {linked: true, identity} alih-alih sesi login."}),
+E("GET","/auth/sso/providers","Daftar penyedia SSO tenant","Penyedia OIDC yang didaftarkan admin tenant, untuk menampilkan tombol login.",{r:{providers:[{name:"entra",label:"Microsoft Entra ID"}]},err:["403 method_disabled"]}),
+E("POST","/auth/sso/{name}/start","Mulai login SSO","name adalah nama penyedia terdaftar. Discovery, JWKS, dan endpoint wajib HTTPS publik.",{b:{redirect_uri:"https://app.example.com/callback",link:false},r:{authorize_url:"https://login.microsoftonline.com/...",state:"st_Ab12...",expires_in:600},err:["404 sso_provider_not_found","400 redirect_uri_not_allowed"]}),
+E("POST","/auth/sso/{name}/callback","Selesaikan login SSO","Verifikasi ID token: issuer, audience, expiry, signature, dan nonce. Identitas disimpan bertipe sso dengan nilai nama:sub.",{b:{code:"0.AX...",state:"st_Ab12..."},r:{...LOGIN,is_new_user:true},err:["400 state_invalid","401 id_token_invalid","409 identity_in_use"]})
+]},
+{id:"g-passkey",icon:"fa-fingerprint",title:"Passkey (WebAuthn)",desc:"Login tanpa kode. Satu user boleh punya sampai 10 passkey. Login passkey melewati gerbang 2FA.",items:[
+E("GET","/auth/passkey","Daftar passkey","Passkey milik user.",{a:"user",r:{passkeys:[{id:"...",name:"MacBook",transports:["internal"],created_at:"2026-12-09T08:00:00Z",last_used_at:null}]}}),
+E("POST","/auth/passkey/register/options","Opsi pendaftaran","Menghasilkan opsi untuk navigator.credentials.create. Kirim field options ke library seperti @simplewebauthn/browser (startRegistration).",{a:"user",r:{challenge_id:"pc_Ab12...",options:{rp:{id:"auth.example.com",name:"Caca"},challenge:"...",user:{id:"...",name:"sinta@example.com",displayName:"Sinta"},pubKeyCredParams:[{type:"public-key",alg:-7}]}},err:["400 passkey_limit","403 method_disabled"]}),
+E("POST","/auth/passkey/register/verify","Selesaikan pendaftaran","Mengirim hasil credential dari browser. challenge_id berlaku 5 menit dan sekali pakai.",{a:"user",b:{challenge_id:"pc_Ab12...",credential:{id:"...",rawId:"...",type:"public-key",response:{}},name:"MacBook"},r:{passkey:{id:"...",name:"MacBook",transports:["internal"]}},st:201,err:["400 passkey_invalid","409 passkey_exists"]}),
+E("POST","/auth/passkey/login/options","Opsi login","email opsional. Tanpa email, browser memakai discoverable credential.",{b:{email:"sinta@example.com"},r:{challenge_id:"pc_Cd34...",options:{challenge:"...",rpId:"auth.example.com"}}}),
+E("POST","/auth/passkey/login/verify","Selesaikan login passkey","Memverifikasi assertion dan menerbitkan sesi.",{b:{challenge_id:"pc_Cd34...",credential:{id:"...",type:"public-key",response:{}}},r:{...LOGIN,is_new_user:false},err:["400 passkey_invalid","401 passkey_invalid"]}),
+E("DELETE","/auth/passkey/{passkey_id}","Hapus passkey","Menghapus passkey yang hilang. Tidak boleh menghapus satu-satunya cara login.",{a:"user",r:{removed:true},err:["404 passkey_not_found","409 last_login_method"]})
+]},
+{id:"g-qr",icon:"fa-qrcode",title:"Login dengan QR",desc:"Web menampilkan QR berisi qr_payload (berlaku 2 menit). Aplikasi di HP yang sudah login memindai dan menyetujui. Sesi hasil QR melewati 2FA.",items:[
+E("POST","/auth/qr/create","Buat sesi QR","Menghasilkan qr_id (untuk QR) dan poll_token (rahasia, hanya untuk web).",{r:{qr_id:"qr_Ab12...",poll_token:"qp_Cd34...",qr_payload:"caca-qr:qr_Ab12...",expires_in:120,poll_interval:2},err:["403 method_disabled"]}),
+E("POST","/auth/qr/poll","Polling status","Status: pending, scanned, approved, rejected, atau expired. Saat approved, response memuat user dan token (hanya sekali).",{b:{qr_id:"qr_Ab12...",poll_token:"qp_Cd34..."},r:{status:"approved",user:USER,...TOK}}),
+E("POST","/auth/qr/scan","Pindai QR (aplikasi)","Menandai QR sudah dipindai dan mengembalikan perangkat serta lokasi kasar untuk ditampilkan sebelum menyetujui.",{a:"user",b:{qr_id:"qr_Ab12..."},r:{device:"Chrome on Windows",location:"Jakarta, Indonesia",expires_in:95},err:["410 qr_expired","409 qr_not_pending","403 forbidden Sesi anonymous tidak boleh menyetujui"]}),
+E("POST","/auth/qr/approve","Setujui login QR","Hanya user yang memindai yang bisa menyetujui.",{a:"user",b:{qr_id:"qr_Ab12..."},r:{approved:true},err:["409 qr_not_scanned","410 qr_expired"]}),
+E("POST","/auth/qr/reject","Tolak login QR","Menolak permintaan login.",{a:"user",b:{qr_id:"qr_Ab12..."},r:{rejected:true},err:["409 qr_not_pending"]})
+]},
+{id:"g-telegram",icon:"fa-brands fa-telegram",title:"Telegram dan anonymous",desc:"Telegram Login (widget), Telegram Bot OTP, dan sesi anonymous.",items:[
+E("POST","/auth/telegram/login","Telegram Login Widget","Body adalah field dari widget Telegram (id, first_name, auth_date, hash, dan lainnya). Tanda tangan dan masa berlaku (10 menit) diverifikasi di server.",{b:{id:"123456789",first_name:"Sinta",username:"sinta",auth_date:"1765267200",hash:"ab12..."},r:{...LOGIN,is_new_user:true},err:["401 telegram_invalid","503 provider_not_configured"]}),
+E("POST","/auth/telegram/link","Tautkan Telegram","Menautkan akun Telegram ke user yang sedang login.",{a:"user",b:{id:"123456789",first_name:"Sinta",auth_date:"1765267200",hash:"ab12..."},r:{linked:true,identity:{...IDENT,type:"telegram",value:"123456789"}},err:["409 identity_in_use"]}),
+E("POST","/auth/telegram-bot/start","Mulai login bot","Menghasilkan tautan deep link ke bot. User menekan Start dan bot mengirim OTP ke chat yang sudah terikat.",{r:{token:"tgb_Ab12...",deep_link:"https://t.me/CacaBot?start=tgb_Ab12...",expires_in:600},err:["503 provider_not_configured"]}),
+E("POST","/auth/telegram-bot/link/start","Mulai penautan bot","Membuat tautan bot untuk mengikat chat_id Telegram ke akun yang login.",{a:"user",r:{token:"tgb_Ef56...",deep_link:"https://t.me/CacaBot?start=tgb_Ef56...",expires_in:600}}),
+E("POST","/auth/telegram-bot/status","Status sesi bot","Status: waiting, otp_sent, linked, unbound, conflict, invalid, atau expired.",{b:{token:"tgb_Ab12..."},r:{status:"otp_sent"}}),
+E("POST","/auth/telegram-bot/verify","Verifikasi OTP bot","Memasukkan kode yang dikirim bot untuk menyelesaikan login.",{b:{token:"tgb_Ab12...",code:"123456"},r:LOGIN,err:["409 otp_not_sent","400 otp_invalid","410 token_expired"]}),
+E("POST","/auth/telegram-bot/webhook","Webhook bot Telegram","Dipanggil Telegram, bukan oleh client. Daftarkan dengan setWebhook dan secret_token yang sama dengan TELEGRAM_WEBHOOK_SECRET.",{a:"bot",b:{message:{text:"/start tgb_Ab12...",chat:{type:"private"},from:{id:123456789}}},r:{ok:true},notry:true,err:["403 forbidden Secret salah"]}),
+E("POST","/auth/anonymous","Buat sesi anonymous","Membuat user sementara (role anonymous, scope read:profile). Tautkan identitas lewat /users/me/identities agar data berpindah ke akun permanen. Akun yang tidak diklaim dihapus setelah 30 hari tidak aktif.",{r:{user:{...USER,role:"anonymous",is_anonymous:true,email:null,email_verified:false},...TOK},st:201,err:["400 captcha_failed Kirim header X-Captcha-Token","429 rate_limited 10 akun per hari per IP"]})
+]},
+{id:"g-sess",icon:"fa-laptop-mobile",title:"Sesi",desc:"Pelacakan multi-device: IP, user agent, perangkat, lokasi, waktu aktif terakhir.",items:[
+E("GET","/users/me/sessions","Daftar sesi aktif","Semua sesi aktif user. Field current menandai sesi yang sedang dipakai.",{a:"user",r:{sessions:[SESS]}}),
+E("DELETE","/users/me/sessions/{session_id}","Cabut sesi tertentu","Logout dari perangkat tertentu lewat ID sesi.",{a:"user",r:{revoked:true,session_id:SESS.id},err:["404 session_not_found"]})
+]},
+{id:"g-profile",icon:"fa-user",title:"Profil dan akun",desc:"Profil, password, preferensi, avatar, berkas, ekspor GDPR, nonaktifkan, dan hapus akun.",items:[
+E("GET","/users/me","Ambil profil","Profil user plus status Terms and Conditions.",{a:"user",r:{user:USER,profile:{bio:null,birth_date:null},terms_pending:false,terms:null}}),
+E("PATCH","/users/me","Ubah profil","Hanya field yang dikirim yang diubah.",{a:"user",b:{name:"Sinta Dewi",bio:"Product designer",birth_date:"1998-04-21"},r:{user:USER,profile:{bio:"Product designer",birth_date:"1998-04-21"}},err:["400 validation_error"]}),
+E("PUT","/users/me/password","Ganti password","Butuh identitas terverifikasi. Sesi lain dicabut dan notifikasi email dikirim. Akun tanpa password (login OTP atau sosial) boleh mengosongkan current_password untuk membuat password pertama.",{a:"ver",b:{current_password:"Rahasia#2026",new_password:"PasswordBaru#2026"},r:{password_changed:true,sessions_revoked:2},err:["403 invalid_password","400 password_reused","403 verification_required"]}),
+E("GET","/users/me/preferences","Ambil preferensi","Bahasa, zona waktu, notifikasi, privasi, lokasi, dan consent cookie.",{a:"user",r:{preferences:{locale:"id",timezone:"Asia/Jakarta",notifications:{email:true,sms:true,whatsapp:true,marketing:false},privacy:{profile_visibility:"private",show_email:false,show_last_seen:false},location:null,auto_location:false,consent:null}}}),
+E("PUT","/users/me/preferences","Ubah preferensi","Zona waktu default Asia/Jakarta. location_query diubah menjadi koordinat lewat router geocoding.",{a:"user",b:{locale:"id",timezone:"Asia/Jakarta",notifications:{marketing:false},privacy:{profile_visibility:"private"},location_query:"Bandung",auto_location:false},r:{preferences:{locale:"id",timezone:"Asia/Jakarta"}},err:["422 location_unresolved","400 validation_error Zona waktu tidak dikenal"]}),
+E("POST","/users/me/preferences/detect-location","Deteksi lokasi dari IP","Memakai router GeoIP untuk menyimpan lokasi kasar dari koneksi saat ini.",{a:"user",r:{location:{label:"Bandung, Indonesia",latitude:-6.9,longitude:107.6,country_code:"ID",source:"ip"},timezone_hint:"Asia/Jakarta"},err:["422 location_unresolved"]}),
+E("PUT","/users/me/consent","Simpan persetujuan cookie","Manajemen persetujuan cookie.",{a:"user",b:{functional:true,analytics:false,marketing:false},r:{consent:{necessary:true,functional:true,analytics:false,marketing:false,updated_at:"2026-12-09T08:00:00Z",version:"1"}}}),
+E("POST","/users/me/avatar","Unggah avatar","multipart/form-data dengan field file. Maksimal 5 MB. Otomatis diresize ke WEBP maksimal 512 px dan disimpan lewat router storage (R2, S3, dan seterusnya). Avatar lama dihapus.",{a:"user",file:true,r:{avatar_url:"https://cdn.example.com/avatars/.../a1b2.webp"},err:["400 invalid_image","413 file_too_large","429 rate_limited","503 storage_unavailable"]}),
+E("DELETE","/users/me/avatar","Hapus avatar","Menghapus avatar dan berkasnya.",{a:"user",r:{avatar_url:null}}),
+E("GET","/users/me/files","Daftar berkas","Dokumen dan gambar yang diunggah user.",{a:"user",r:{files:[{id:"...",name:"ktp.pdf",content_type:"application/pdf",size:182044,url:"https://cdn.example.com/files/...",created_at:"2026-12-09T08:00:00Z"}]}}),
+E("POST","/users/me/files","Unggah berkas","multipart/form-data dengan field file. Hanya PDF, PNG, JPEG, WEBP (tipe dideteksi dari isi berkas), maksimal 5 MB, maksimal 20 berkas per user.",{a:"user",file:true,r:{file:{id:"...",name:"ktp.pdf",content_type:"application/pdf",size:182044,url:"https://cdn.example.com/files/..."}},st:201,err:["400 file_limit","413 file_too_large","415 unsupported_file","503 storage_unavailable"]}),
+E("DELETE","/users/me/files/{file_id}","Hapus berkas","Menghapus berkas dari storage.",{a:"user",r:{deleted:true},err:["404 file_not_found"]}),
+E("GET","/users/me/export","Ekspor data (GDPR)","Mengunduh seluruh data akun. Format json atau csv. Batas 3 ekspor per jam.",{a:"ver",q:"format=json",raw:true,r:{exported_at:"2026-12-09T08:00:00Z",user:{id:"..."},preferences:{},identities:[],sessions:[],files:[],terms_acceptances:[],audit_log:[]},err:["429 rate_limited"],n:"Response berupa berkas unduhan, bukan envelope."}),
+E("POST","/users/me/deactivate","Nonaktifkan akun (soft delete)","Mencabut semua sesi dan menonaktifkan akun. Bisa diaktifkan lagi lewat /users/reactivate. Butuh password atau kode (anonymous dikecualikan).",{a:"user",b:{password:"Rahasia#2026"},r:{deactivated:true,reactivation:"sign in with email and password via /users/reactivate"},err:["403 reauth_required","403 reauth_failed"]}),
+E("DELETE","/users/me","Jadwalkan hapus akun (hard delete)","Hapus permanen setelah masa tenggang 30 hari. Selama masa tenggang akun bisa diaktifkan kembali. Kirim confirm bernilai DELETE.",{a:"user",b:{confirm:"DELETE",password:"Rahasia#2026"},r:{scheduled:true,deletion_at:"2027-01-08T08:00:00Z",grace_days:30},err:["400 confirmation_required","403 reauth_failed"],n:"Data diekspor lebih dulu lewat GET /users/me/export. Job pembersihan menghapus semua data dan berkas setelah tenggat."}),
+E("POST","/users/reactivate","Aktifkan kembali akun","Login dengan email dan password untuk mengaktifkan akun yang dinonaktifkan atau dijadwalkan hapus. Akun tanpa password diaktifkan admin.",{b:{email:"sinta@example.com",password:"Rahasia#2026"},r:LOGIN,err:["401 invalid_credentials","429 rate_limited"]})
+]},
+{id:"g-ident",icon:"fa-id-card",title:"Identitas, ganti kontak, dan account linking",desc:"Satu akun bisa punya banyak email dan nomor. Minimal satu identitas terverifikasi harus tersisa.",items:[
+E("GET","/users/me/identities","Daftar identitas","Email, nomor, dan identitas tertaut (google, github, telegram, sso).",{a:"user",r:{identities:[IDENT]}}),
+E("POST","/users/me/identities","Tambah email atau nomor","Mengirim kode verifikasi ke identitas baru. Maksimal 10 per tipe.",{a:"user",b:{type:"phone",value:"081298765432",channel:"whatsapp"},r:{identity:{...IDENT,type:"phone",value:"6281298765432",verified:false,verified_at:null,is_primary:false},sent:true,expires_in:300,resend_in:60},st:201,err:["409 identity_exists","400 identity_limit","429 otp_cooldown","503 delivery_failed"]}),
+E("POST","/users/me/identities/{identity_id}/resend","Kirim ulang kode","Untuk identitas yang belum terverifikasi.",{a:"user",b:{channel:"whatsapp"},r:{sent:true,expires_in:300,resend_in:60},err:["409 already_verified","429 otp_cooldown"]}),
+E("POST","/users/me/identities/{identity_id}/verify","Verifikasi identitas","Jika identitas sudah dipakai akun lain, response 409 identity_in_use memuat merge_token untuk penggabungan akun.",{a:"user",b:{code:"123456"},r:{identity:{...IDENT,type:"phone",value:"6281298765432"}},err:["400 otp_invalid","409 identity_in_use details: merge_available, merge_token, expires_in","409 identity_reserved Nomor masih ditahan untuk pemilik lama (7 hari)"],n:"Verifikasi berhasil mengirim notifikasi ke semua identitas terverifikasi lain."}),
+E("POST","/users/me/identities/merge","Gabungkan akun","Menggabungkan akun sumber ke akun saat ini. Syarat: password dan atau kode 2FA akun sumber. Penggabungan dicatat di audit log, akun sumber dinonaktifkan.",{a:"user",b:{merge_token:"mg_Ab12...",other_password:"PasswordAkunLain#1",other_code:"123456"},r:{merged:true,identity:IDENT},err:["400 merge_token_invalid","403 merge_reauth_failed","403 merge_forbidden"],n:"Passkey akun sumber tidak ikut dipindahkan."}),
+E("POST","/users/me/identities/{identity_id}/primary","Jadikan identitas utama","Hanya identitas terverifikasi (bukan ui_fallback) yang bisa jadi primer.",{a:"user",r:{identity:IDENT},err:["409 identity_not_verified"]}),
+E("DELETE","/users/me/identities/{identity_id}","Hapus identitas","Tidak boleh menghapus identitas terverifikasi terakhir.",{a:"user",r:{removed:true},err:["409 last_verified_identity","404 identity_not_found"]}),
+E("POST","/users/me/identities/{identity_id}/change","Mulai ganti email atau nomor","Mengirim kode ke nilai baru (dan ke email lama untuk ganti email). Berlaku 15 menit. Notifikasi dikirim ke identitas lama dan lainnya.",{a:"user",b:{new_value:"sinta.baru@example.com",channel:"whatsapp"},r:{sent:true,old_code_required:true,expires_in:900},err:["409 identity_taken","409 identity_reserved","400 same_value","409 identity_not_changeable"]}),
+E("POST","/users/me/identities/{identity_id}/change/confirm","Konfirmasi penggantian","Setelah dikonfirmasi, nilai lama dilepas. Nomor lama ditahan 7 hari sebelum bisa diklaim akun lain.",{a:"user",b:{new_code:"123456",old_code:"654321"},r:{identity:IDENT,previous_reserved_days:7},err:["400 change_not_started","400 old_code_required","400 otp_invalid"]})
+]},
+{id:"g-terms",icon:"fa-file-contract",title:"Terms and Conditions",desc:"Versi syarat dan ketentuan, persetujuan ulang saat berubah, dan timestamp persetujuan. Jika ada versi aktif, endpoint ber-Bearer (kecuali /terms/*, logout, GET /users/me, dan GET /users/me/sessions) menolak dengan 403 terms_required sampai user menyetujui.",items:[
+E("GET","/terms/current","Syarat versi aktif","Teks versi saat ini.",{r:{terms:{id:"...",version:"2026.2",title:"Syarat dan Ketentuan",content:"...",url:null,created_at:"2026-12-01T00:00:00Z"}}}),
+E("GET","/terms/status","Status persetujuan user","Apakah user sudah menyetujui versi aktif.",{a:"user",r:{required:true,accepted:false,accepted_at:null,current:{id:"...",version:"2026.2"}}}),
+E("POST","/terms/accept","Setujui syarat","Mencatat persetujuan beserta timestamp dan IP.",{a:"user",b:{terms_id:"7c3d..."},r:{accepted:true,version:"2026.2"},err:["409 terms_outdated Versi sudah berganti"]}),
+E("POST","/terms","Terbitkan versi baru (admin)","Versi baru menjadi aktif dan semua user diminta menyetujui ulang.",{a:"tadm",b:{version:"2026.3",title:"Syarat dan Ketentuan",content:"Isi lengkap...",url:"https://example.com/terms"},r:{id:"...",version:"2026.3"},st:201,err:["409 version_exists"]})
+]},
+{id:"g-idp",icon:"fa-right-to-bracket",title:"SSO: Caca sebagai identity provider",desc:"Aplikasi lain login lewat Caca memakai OIDC (authorization code + PKCE, RS256). Slug adalah slug tenant (mode single: default). Issuer: BASE/sso/{slug}.",items:[
+E("GET","/sso/{slug}/.well-known/openid-configuration","Discovery OIDC","Metadata issuer, endpoint, scope, dan algoritma.",{raw:true,nt:true,r:{issuer:"https://auth.example.com/sso/default",authorization_endpoint:"https://auth.example.com/sso/default/authorize",token_endpoint:"https://auth.example.com/sso/default/token",userinfo_endpoint:"https://auth.example.com/sso/default/userinfo",jwks_uri:"https://auth.example.com/sso/default/jwks.json",response_types_supported:["code"],id_token_signing_alg_values_supported:["RS256"],scopes_supported:["openid","profile","email"],code_challenge_methods_supported:["S256"]}}),
+E("GET","/sso/{slug}/jwks.json","Kunci publik (JWKS)","Kunci RS256 untuk memverifikasi id_token.",{raw:true,nt:true,r:{keys:[{kty:"RSA",use:"sig",alg:"RS256",kid:"a1b2c3d4e5f60718",n:"...",e:"AQAB"}]}}),
+E("GET","/sso/{slug}/authorize","Endpoint authorize","Mengalihkan (302) user ke dashboard untuk persetujuan: BASE/static/dashboard.html?action=sso&token=... Parameter: response_type=code, client_id, redirect_uri, scope, state, nonce, code_challenge, code_challenge_method=S256.",{raw:true,nt:true,notry:true,q:"response_type=code&client_id=cc_...&redirect_uri=https://app.example.com/cb&scope=openid%20email%20profile&state=xyz&nonce=abc&code_challenge=...&code_challenge_method=S256",r:"302 Location: BASE/static/dashboard.html?action=sso&token=sr_...",err:["400 invalid_client","400 invalid_redirect_uri","302 error=unsupported_response_type, invalid_scope, atau invalid_request ke redirect_uri"]}),
+E("GET","/sso/request/{token}","Detail permintaan persetujuan","Dipakai halaman persetujuan: nama aplikasi, scope, dan host tujuan.",{a:"user",r:{client_name:"Aplikasi HR",scopes:["openid","email","profile"],redirect_host:"hr.example.com",auto_approve:false},err:["400 sso_request_invalid"]}),
+E("POST","/sso/request/{token}/approve","Setujui permintaan","User yang sudah login menyetujui. Response berisi URL redirect dengan code (berlaku 2 menit).",{a:"user",r:{redirect_to:"https://hr.example.com/cb?code=ac_Ab12...&state=xyz"},err:["400 sso_request_invalid","403 forbidden Sesi anonymous"]}),
+E("POST","/sso/request/{token}/deny","Tolak permintaan","Mengembalikan redirect dengan error=access_denied.",{a:"user",r:{redirect_to:"https://hr.example.com/cb?error=access_denied&state=xyz"}}),
+E("POST","/sso/{slug}/token","Tukar code dengan token","Form-urlencoded. Autentikasi client lewat HTTP Basic atau client_id dan client_secret di body. Client publik wajib PKCE.",{raw:true,nt:true,form:true,a:"pub",b:{grant_type:"authorization_code",code:"ac_Ab12...",redirect_uri:"https://hr.example.com/cb",client_id:"cc_...",client_secret:"cs_...",code_verifier:"..."},r:{access_token:"at_...",token_type:"Bearer",expires_in:3600,id_token:"eyJhbGciOiJSUzI1NiIs...",scope:"openid email profile"},err:["401 invalid_client","400 invalid_grant","400 unsupported_grant_type"],n:"Error memakai format OAuth: {error, error_description}."}),
+E("GET","/sso/{slug}/userinfo","Userinfo","Klaim sesuai scope. Juga menerima POST.",{raw:true,nt:true,a:"user",r:{sub:USER.id,name:"Sinta",picture:null,locale:"id",zoneinfo:"Asia/Jakarta",email:"sinta@example.com",email_verified:true},err:["401 invalid_token"],n:"Pakai access_token hasil /token (awalan at_), bukan access token Caca."}),
+E("GET","/sso/providers","Daftar penyedia OIDC (admin)","Penyedia OIDC eksternal yang didaftarkan tenant.",{a:"tadm",r:{providers:[{name:"entra",label:"Microsoft Entra ID",issuer:"https://login.microsoftonline.com/<tenant>/v2.0",client_id:"...",scopes:"openid email profile",trust_email:false}]}}),
+E("POST","/sso/providers","Daftarkan penyedia OIDC","Discovery dijalankan saat didaftarkan. client_secret disimpan terenkripsi.",{a:"tadm",b:{name:"entra",label:"Microsoft Entra ID",issuer:"https://login.microsoftonline.com/<tenant>/v2.0",client_id:"...",client_secret:"...",scopes:"openid email profile",trust_email:false},r:{name:"entra",issuer:"https://login.microsoftonline.com/<tenant>/v2.0"},st:201,err:["400 invalid_url","502 provider_error"],n:"trust_email true mengizinkan penautan otomatis ke akun yang punya email terverifikasi sama."}),
+E("DELETE","/sso/providers/{name}","Hapus penyedia OIDC","Menghapus penyedia dari tenant.",{a:"tadm",r:{removed:true},err:["404 sso_provider_not_found"]}),
+E("GET","/sso/clients","Daftar client OIDC","Aplikasi yang boleh login lewat Caca.",{a:"tadm",r:{clients:[{client_id:"cc_...",name:"Aplikasi HR",redirect_uris:["https://hr.example.com/cb"],scopes:["openid","email","profile"],public:false,trusted:false,status:"active",created_at:"2026-12-09T08:00:00Z"}]}}),
+E("POST","/sso/clients","Daftarkan client OIDC","Redirect URI wajib HTTPS (atau localhost HTTP). client_secret hanya tampil sekali. public true membuat client tanpa secret.",{a:"tadm",b:{name:"Aplikasi HR",redirect_uris:["https://hr.example.com/cb"],scopes:["openid","email","profile"],public:false,trusted:false},r:{client:{client_id:"cc_..."},client_secret:"cs_..."},st:201,err:["400 invalid_redirect_uri"]}),
+E("POST","/sso/clients/{client_id}/rotate-secret","Putar secret client","Secret lama langsung tidak berlaku.",{a:"tadm",r:{client_id:"cc_...",client_secret:"cs_..."},err:["409 public_client","404 client_not_found"]}),
+E("DELETE","/sso/clients/{client_id}","Hapus client","Menghapus client OIDC.",{a:"tadm",r:{removed:true},err:["404 client_not_found"]})
+]},
+{id:"g-tenant",icon:"fa-building",title:"Dashboard tenant",desc:"Untuk developer atau admin tenant (user ber-role admin). Moderator hanya membaca user dan audit.",items:[
+E("GET","/tenant","Info tenant","Data tenant, metode login aktif, dan batas plan.",{a:"tadm",r:{tenant:TENANT}}),
+E("PATCH","/tenant","Ubah konfigurasi tenant","Hanya field yang dikirim yang berubah. Plan, status, wa_pool, dan quota hanya diubah owner platform.",{a:"tadm",b:{name:"Toko Maju",app_name:"Toko Maju",redirect_uris:["https://app.example.com/callback"],enabled_methods:["password","email_otp","google"],ui_otp_fallback:false,default_locale:"id",link_base_url:"https://app.example.com/auth",terms_enforced:true,provider_order:{email:["postmark","resend","brevo"]}},r:{tenant:TENANT},err:["400 validation_error Metode atau provider tidak dikenal"],n:"Format body ketat: field tak dikenal ditolak."}),
+E("GET","/tenant/usage","Kuota dan pemakaian","Pemakaian OTP bulan berjalan, per channel, dan request 7 hari.",{a:"tadm",r:{period:"202612",plan:"pro",limits:TENANT.limits,otp_used:412,otp_by_channel:{whatsapp:300,sms:12,email:100},requests_7d:[{date:"20261209",value:1204}],history:[{period:"202611",metric:"otp",value:3980}]}}),
+E("GET","/tenant/metrics","Metrik tenant","DAU, MAU, konversi registrasi, rasio login, metode auth terpopuler, durasi sesi, dan penggunaan API.",{a:"tmod",r:{metrics:{dau:120,mau:900,registration_conversion_rate:0.82,login_success_rate_24h:0.97,auth_methods:[{method:"password",count:700}],average_session_seconds:1830.4,api_usage_7d:[{date:"20261209",value:1204}],ui_fallback_7d:[{date:"20261209",value:0}]}}}),
+E("GET","/tenant/audit","Audit log tenant","Filter: user_id dan event. Nomor dan email hanya tampil sebagai fingerprint.",{a:"tmod",q:"event=login_success&page=1&per_page=50",r:{events:[{id:"...",tenant_id:"c0a1...",user_id:USER.id,event:"login_success",ip:"114.122.10.5",request_id:"a1b2...",details:{method:"password"},created_at:"2026-12-09T08:00:00Z"}]},meta:PAGE}),
+E("GET","/tenant/users","Daftar user tenant","Pagination dan filter q (nama, id, awalan email atau nomor), status, role.",{a:"tmod",q:"q=sinta&status=active&page=1&per_page=25",r:{users:[UROW]},meta:PAGE}),
+E("GET","/tenant/users/{user_id}/sessions","Sesi aktif user","Monitor sesi user tenant.",{a:"tmod",r:{sessions:[{id:SESS.id,device_name:"Chrome on Android",ip:"114.122.10.5",auth_method:"password",last_active_at:"2026-12-09T08:05:00Z"}]},err:["404 user_not_found"]}),
+E("POST","/tenant/users/{user_id}/{action}","Aksi pada user","action: block, unblock, unlock (moderator boleh), reset_mfa, activate, logout_all, set_role (khusus admin). set_role menerima role: user, moderator, atau admin.",{a:"tmod",b:{role:"moderator"},r:{user:UROW},err:["403 forbidden","409 not_blocked","409 self_action","400 invalid_role"]})
+]},
+{id:"g-keys",icon:"fa-key",title:"API key (sk/pk)",desc:"Sepasang key per aplikasi: caca-sk_ (secret, server-side) dan caca-pk_ (public, client-side). Key hanya tampil sekali dan disimpan sebagai hash. Wajib email terverifikasi.",items:[
+E("GET","/tenant/api-keys","Daftar key","Dikelompokkan per pasangan (group). Nilai key tidak pernah ditampilkan lagi.",{a:"tadm",r:{api_keys:[{group_id:"7d1e...",name:"Backend",created_at:"2026-12-09T08:00:00Z",keys:[{id:"...",kind:"sk",prefix:"caca-sk_Ab12Cd34",scopes:["users:read","auth:verify"],rate_limit:null,status:"active",expires_at:null,last_used_at:null}]}]},err:["403 verification_required"]}),
+E("POST","/tenant/api-keys","Buat pasangan key","Scope sk: users:read, auth:verify, audit:read, config:read. Key pk selalu config:read. rate_limit opsional (format jumlah/detik).",{a:"tadm",b:{name:"Backend",scopes:["users:read","auth:verify"],expires_in_days:365,rate_limit:"300/60"},r:KEYPAIR,st:201,err:["400 unknown_scope","409 api_key_limit Batas plan tercapai","403 verification_required"]}),
+E("POST","/tenant/api-keys/{group_id}/rotate","Rotasi tanpa downtime","Membuat pasangan baru, key lama tetap aktif selama masa tenggang (default 24 jam) sehingga dua key aktif sementara.",{a:"tadm",b:{grace_hours:24},r:{...KEYPAIR,previous_group_id:"7d1e...",previous_expires_at:"2026-12-10T08:00:00Z"},st:201,err:["409 api_key_revoked","404 api_key_not_found"]}),
+E("POST","/tenant/api-keys/{group_id}/regenerate","Regenerate","Key lama langsung dicabut dan diganti pasangan baru.",{a:"tadm",r:KEYPAIR,st:201,err:["404 api_key_not_found"]}),
+E("DELETE","/tenant/api-keys/{group_id}","Cabut key","Mencabut pasangan key.",{a:"tadm",r:{revoked:true},err:["404 api_key_not_found"]})
+]},
+{id:"g-webhook",icon:"fa-bolt",title:"Webhook event keamanan",desc:"Dikonfigurasi per tenant. URL wajib HTTPS publik. Payload ditandatangani HMAC dan tidak berisi email atau nomor mentah. Panduan verifikasi ada di bagian Webhook.",items:[
+E("GET","/tenant/webhooks","Daftar webhook","Webhook tenant plus daftar event yang tersedia.",{a:"tadm",r:{webhooks:[{id:"...",url:"https://app.example.com/hooks/caca",events:["*"],active:true,created_at:"2026-12-09T08:00:00Z"}],events:["login_failed_repeated","account_locked","account_unlocked","identity_added","identity_removed","logout_all","api_key_suspicious","wa_number_blocked","providers_all_failed","suspicious_activity"]}}),
+E("POST","/tenant/webhooks","Buat webhook","Secret whsec_ hanya tampil sekali. events: * atau daftar event.",{a:"tadm",b:{url:"https://app.example.com/hooks/caca",events:["account_locked","suspicious_activity"]},r:{webhook:{id:"...",url:"https://app.example.com/hooks/caca",events:["account_locked","suspicious_activity"],active:true},secret:"whsec_Ab12..."},st:201,err:["400 invalid_webhook_url","400 unknown_event","409 webhook_limit"]}),
+E("PATCH","/tenant/webhooks/{webhook_id}","Ubah webhook","Ubah url, events, atau active.",{a:"tadm",b:{events:["*"],active:true},r:{webhook:{id:"...",active:true}},err:["404 webhook_not_found","400 invalid_webhook_url"]}),
+E("POST","/tenant/webhooks/{webhook_id}/rotate-secret","Putar secret","Secret lama langsung tidak berlaku.",{a:"tadm",r:{webhook:{id:"..."},secret:"whsec_Cd34..."}}),
+E("POST","/tenant/webhooks/{webhook_id}/test","Kirim event uji","Mengantre event webhook.test.",{a:"tadm",r:{queued:true,delivery_id:"..."}}),
+E("GET","/tenant/webhooks/{webhook_id}/deliveries","Riwayat pengiriman","50 pengiriman terakhir beserta status dan jadwal retry.",{a:"tadm",r:{deliveries:[{id:"...",event:"account_locked",status:"success",attempts:1,last_status:200,last_error:null,next_attempt_at:"2026-12-09T08:00:00Z",created_at:"2026-12-09T08:00:00Z",delivered_at:"2026-12-09T08:00:01Z"}]}}),
+E("DELETE","/tenant/webhooks/{webhook_id}","Hapus webhook","Menghapus webhook dan riwayatnya.",{a:"tadm",r:{deleted:true}})
+]},
+{id:"g-tpl",icon:"fa-envelope-open-text",title:"Template pesan",desc:"Template default per bahasa (id dan en) dengan override per tenant. Variabel memakai sintaks $nama, misalnya $app_name, $name, $code, $link, $minutes.",items:[
+E("GET","/tenant/templates","Daftar template","Nama template dan bagian yang sudah dikustomisasi.",{a:"tadm",r:{templates:[{name:"otp",customized:["id"]},{name:"welcome",customized:[]}]},n:"Template: welcome, email_verification, email_otp, otp, magic_link, password_reset, password_changed, suspicious_activity, new_device_login, contact_changed, account_locked, account_unlocked, newsletter."}),
+E("GET","/tenant/templates/{name}","Detail template","Isi default dan override tenant.",{a:"tadm",r:{name:"otp",defaults:{id:{subject:"Kode verifikasi $app_name",text:"$app_name: kode verifikasi Anda $code."}},custom:{}},err:["404 template_not_found"]}),
+E("PUT","/tenant/templates/{name}","Simpan override","Isi minimal satu field: subject, text, short (SMS/WA), html.",{a:"tadm",b:{locale:"id",subject:"Kode $app_name",text:"Kode Anda $code. Berlaku $minutes menit.",short:"$app_name: $code"},r:{name:"otp",custom:{id:{subject:"Kode $app_name",text:"Kode Anda $code. Berlaku $minutes menit."}}},err:["400 empty_template","404 template_not_found"]}),
+E("DELETE","/tenant/templates/{name}","Reset ke default","Query locale opsional untuk satu bahasa.",{a:"tadm",q:"locale=id",r:{reset:true}})
+]},
+{id:"g-server",icon:"fa-server",title:"Server-ke-server (API key)",desc:"Untuk backend aplikasi Anda. Kirim Authorization: Bearer caca-sk_... atau X-API-Key. Rate limit terpisah per key, pemakaian dicatat di audit log, dan lonjakan IP berbeda memicu event api_key_suspicious.",items:[
+E("GET","/server/config","Konfigurasi publik","Boleh memakai key sk atau pk (aman di client).",{a:"keypk",nt:true,r:{tenant:{name:"Toko Maju",client_id:"caca_8f2a91c3d4e5f60718293a4b",slug:"toko-maju"},enabled_methods:["password","google"]},err:["401 invalid_api_key","403 insufficient_scope"]}),
+E("POST","/server/verify-token","Verifikasi access token","Scope auth:verify. Token tenant lain, kedaluwarsa, atau dicabut menghasilkan active false.",{a:"key",nt:true,b:{token:"eyJhbGciOiJIUzI1NiIs..."},r:{active:true,user_id:USER.id,role:"user",scope:"read:profile write:data",session_id:SESS.id,expires_at:1765268100}}),
+E("GET","/server/users","Daftar user","Scope users:read.",{a:"key",nt:true,q:"q=sinta&page=1&per_page=25",r:{users:[UROW]},meta:PAGE}),
+E("GET","/server/users/{user_id}","Detail user","Scope users:read.",{a:"key",nt:true,r:{user:UROW},err:["404 user_not_found"]})
+]},
+{id:"g-admin",icon:"fa-user-shield",title:"Admin platform: user dan sesi",desc:"Khusus owner platform. Login memakai ADMIN_EMAIL dan ADMIN_PASSWORD dari environment. Endpoint /admin tetap bisa diakses saat maintenance.",items:[
+E("POST","/admin/login","Login admin","Token admin berlaku 60 menit (ADMIN_TOKEN_TTL_MINUTES). Batas 5 percobaan per 15 menit per IP.",{a:"pub",nt:true,b:{email:"owner@example.com",password:"kata-sandi-admin"},r:{access_token:"eyJhbGciOiJIUzI1NiIs...",token_type:"Bearer",expires_in:3600},err:["401 invalid_credentials","503 admin_disabled","429 rate_limited"]}),
+E("POST","/admin/logout","Logout admin","Memasukkan token admin ke blacklist.",{a:"adm",nt:true,r:{logged_out:true}}),
+E("GET","/admin/users","Daftar semua user","Lintas tenant dengan pagination dan filter.",{a:"adm",nt:true,q:"tenant_id=&q=sinta&status=active&role=user&page=1&per_page=25",r:{users:[UROW]},meta:PAGE}),
+E("GET","/admin/users/{user_id}","Detail user","Identitas dan jumlah sesi aktif.",{a:"adm",nt:true,r:{user:UROW,identities:[{id:"...",type:"email",value:"sinta@example.com",verified_at:"2026-12-09T08:02:00Z",verified_via:"provider",is_primary:true}],active_sessions:2},err:["404 user_not_found"]}),
+E("POST","/admin/users/{user_id}/{action}","Aksi admin pada user","action: block, unblock, unlock, reset_mfa, activate, logout_all, set_role (role termasuk owner).",{a:"adm",nt:true,b:{role:"admin"},r:{user:UROW},err:["409 not_blocked","409 not_disabled","400 invalid_role"]}),
+E("DELETE","/admin/users/{user_id}","Hapus user permanen","Menghapus data user dan berkasnya.",{a:"adm",nt:true,r:{deleted:true},err:["404 user_not_found"]}),
+E("GET","/admin/sessions","Monitor sesi","Filter tenant_id, user_id, active_only.",{a:"adm",nt:true,q:"active_only=true&page=1&per_page=25",r:{sessions:[{id:SESS.id,tenant_id:"c0a1...",user_id:USER.id,device_name:"Chrome on Android",ip:"114.122.10.5",auth_method:"password",revoked_at:null}]},meta:PAGE}),
+E("DELETE","/admin/sessions/{session_id}","Cabut sesi","Mencabut sesi mana pun.",{a:"adm",nt:true,r:{revoked:true},err:["404 session_not_found"]})
+]},
+{id:"g-admin-t",icon:"fa-sitemap",title:"Admin platform: tenant",desc:"Mendaftarkan dan mengelola tenant. Mode SaaS: setiap tenant punya user, API key, template, provider, dan kuota sendiri.",items:[
+E("GET","/admin/tenants","Daftar tenant","Disertai jumlah user.",{a:"adm",nt:true,r:{tenants:[{...TENANT,user_count:42}]},meta:PAGE}),
+E("POST","/admin/tenants","Daftarkan tenant","client_secret hanya tampil sekali. Isi admin_email dan admin_password bersama-sama untuk membuat admin tenant (email langsung terverifikasi).",{a:"adm",nt:true,b:{name:"Toko Maju",slug:"toko-maju",plan:"pro",redirect_uris:["https://app.example.com/callback"],admin_email:"admin@tokomaju.id",admin_password:"Rahasia#2026"},r:{tenant:TENANT,client_secret:"cts_...",admin_user_id:"..."},st:201,err:["409 slug_taken","400 validation_error"]}),
+E("GET","/admin/tenants/{tenant_id}","Detail tenant","Data tenant dan statistik.",{a:"adm",nt:true,r:{tenant:TENANT,stats:{users:42,api_keys:2,webhooks:1}},err:["404 tenant_not_found"]}),
+E("PATCH","/admin/tenants/{tenant_id}","Ubah tenant","Semua field dashboard tenant plus plan (free, pro, business, unlimited), status (active, suspended), wa_pool, dan quota.",{a:"adm",nt:true,b:{plan:"business",status:"active",wa_pool:{mode:"dedicated",meta:["1092837465"],sidecar:["wa-1"]},quota:{otp_monthly:20000,api_rate:"600/60",max_api_keys:20,max_webhooks:20}},r:{tenant:TENANT},err:["404 tenant_not_found","400 validation_error"]}),
+E("POST","/admin/tenants/{tenant_id}/rotate-secret","Putar client secret","Secret tenant lama tidak berlaku.",{a:"adm",nt:true,r:{client_id:TENANT.client_id,client_secret:"cts_..."}})
+]},
+{id:"g-admin-o",icon:"fa-gauge-high",title:"Admin platform: keamanan dan operasional",desc:"IP rule, audit, SIEM, alert, metrik, dan maintenance.",items:[
+E("GET","/admin/ip-rules","Daftar IP rule","Whitelist (allow) mengalahkan blacklist (block). Rule auto muncul saat auto-blacklist aktif.",{a:"adm",nt:true,r:{rules:[{id:"...",ip:"203.0.113.0/24",kind:"block",reason:"abuse",auto:false,expires_at:null,created_at:"2026-12-09T08:00:00Z"}]}}),
+E("POST","/admin/ip-rules","Tambah IP rule","IP atau CIDR. expires_in_minutes opsional.",{a:"adm",nt:true,b:{ip:"203.0.113.0/24",kind:"block",reason:"abuse",expires_in_minutes:1440},r:{id:"...",ip:"203.0.113.0/24",kind:"block"},st:201,err:["400 invalid_ip","409 self_block"]}),
+E("DELETE","/admin/ip-rules/{rule_id}","Hapus IP rule","Perubahan berlaku maksimal 10 detik.",{a:"adm",nt:true,r:{deleted:true},err:["404 rule_not_found"]}),
+E("GET","/admin/audit","Audit log dan event keamanan","Filter: tenant_id, user_id, event, ip, since, until.",{a:"adm",nt:true,q:"event=login_failed&page=1&per_page=50",r:{events:[{id:"...",tenant_id:"c0a1...",user_id:USER.id,event:"login_failed",ip:"114.122.10.5",details:{attempts:2},created_at:"2026-12-09T08:00:00Z"}]},meta:PAGE}),
+E("GET","/admin/audit/export","Ekspor audit","Format ndjson atau json, maksimal 10.000 baris.",{a:"adm",nt:true,raw:true,q:"format=ndjson&limit=1000",r:"{\"id\":\"...\",\"event\":\"login_success\",\"created_at\":\"2026-12-09T08:00:00Z\"}"}),
+E("POST","/admin/siem/test","Uji SIEM","Mengirim event contoh ke Datadog, Axiom, atau Betterstack sesuai SIEM_PROVIDER.",{a:"adm",nt:true,r:{delivered:true,provider:"axiom"},err:["409 siem_not_configured"]}),
+E("GET","/admin/alerts","Alert admin","Event penting: fallback alert UI terpakai, nomor WhatsApp diblokir, IP auto-blacklist, API key mencurigakan, aktivitas mencurigakan, akun terkunci.",{a:"adm",nt:true,r:{alerts:[{event:"otp_delivered_via_ui",tenant_id:"c0a1...",created_at:"2026-12-09T08:00:00Z",details:{purpose:"register_verify"}}]}}),
+E("GET","/admin/metrics","Ringkasan metrik","DAU/MAU, konversi registrasi, rasio login, auth method terpopuler, durasi sesi, penggunaan API, error, dan frekuensi fallback alert UI. Filter tenant_id.",{a:"adm",nt:true,q:"tenant_id=",r:{metrics:{dau:320,mau:4100,registration_conversion_rate:0.8,login_success_rate_24h:0.96,auth_methods:[{method:"password",count:2500}],errors_7d:[{date:"20261209",value:2}],ui_fallback_7d:[{date:"20261209",value:0}]}}}),
+E("GET","/admin/stats/series","Deret harian","Registrasi, login sukses, dan login gagal per hari.",{a:"adm",nt:true,q:"days=30",r:{series:[{date:"2026-12-09",user_registered:12,login_success:340,login_failed:21}]}}),
+E("GET","/admin/maintenance","Status maintenance","Maintenance dari env (MAINTENANCE_MODE) tidak bisa dimatikan lewat endpoint.",{a:"adm",nt:true,r:{enabled:false,forced_by_env:false,message:null,retry_after:600}}),
+E("POST","/admin/maintenance","Atur maintenance","Saat aktif, semua endpoint selain /health dan /admin menjawab 503 dengan header Retry-After. IP di MAINTENANCE_ALLOW_IPS tetap lolos. Sesi aktif tidak dicabut. Berlaku maksimal 5 detik kemudian.",{a:"adm",nt:true,b:{enabled:true,message:"Pemeliharaan terjadwal, kembali 30 menit lagi",retry_after:1800},r:{enabled:true,forced_by_env:false}})
+]},
+{id:"g-admin-p",icon:"fa-route",title:"Admin platform: router provider",desc:"Urutan penyedia, circuit breaker, dan pool nomor WhatsApp. Perubahan berlaku tanpa deploy ulang.",items:[
+E("GET","/admin/providers","Kesehatan provider","Status konfigurasi, circuit breaker, waktu sukses dan gagal terakhir, sesi WhatsApp, dan urutan aktif per jenis.",{a:"adm",nt:true,r:{providers:[{name:"postmark",kinds:["email"],configured:true,circuit_open:false,last_ok:"1765267200",last_error:null}],wa_sessions:[{id:"wa-1",status:"healthy"}],orders:{email:["postmark","resend","brevo"]}}}),
+E("PUT","/admin/providers/{kind}/order","Atur urutan provider","kind: email, sms, whatsapp, storage, geoip, geocoding, device. Provider tanpa API key otomatis dilewati.",{a:"adm",nt:true,b:{order:["resend","postmark","brevo"]},r:{kind:"email",order:["resend","postmark","brevo"]},err:["404 unknown_kind","400 unknown_provider"]}),
+E("DELETE","/admin/providers/{kind}/order","Reset urutan","Kembali ke env atau default.",{a:"adm",nt:true,r:{kind:"email",order:["postmark","resend","brevo"]}}),
+E("POST","/admin/providers/{name}/circuit/reset","Reset circuit breaker","Mengaktifkan kembali provider yang dinonaktifkan sementara.",{a:"adm",nt:true,r:{reset:true}}),
+E("POST","/admin/wa/{provider}/{number_id}/{action}","Blokir atau buka nomor WhatsApp","provider: sidecar atau meta. action: block atau unblock. minutes opsional untuk block (default 1440).",{a:"adm",nt:true,b:{minutes:1440},r:{provider:"sidecar",number:"wa-1",action:"block"}})
+]},
+{id:"g-admin-d",icon:"fa-database",title:"Admin platform: schema dan monitoring DB",desc:"Inspeksi database dan performa.",items:[
+E("GET","/admin/schema/info","Info database","Dialek, versi engine, jumlah tabel, dan ukuran.",{a:"adm",nt:true,r:{dialect:"postgresql",driver:"psycopg",engine_version:"16.4",table_count:24,database_size_bytes:48234496}}),
+E("GET","/admin/schema/tables","Daftar tabel","Jumlah baris dan ukuran per tabel.",{a:"adm",nt:true,r:{tables:[{name:"users",rows:1200,size_bytes:524288}]}}),
+E("GET","/admin/schema/tables/{name}","Struktur tabel","Kolom, index, foreign key, jumlah baris, dan ukuran.",{a:"adm",nt:true,r:{name:"users",columns:[{name:"id",type:"VARCHAR(36)",nullable:false,default:null,primary_key:true}],indexes:[{name:"ix_users_tenant_id",columns:["tenant_id"],unique:false}],foreign_keys:[{columns:["tenant_id"],references:"tenants",referred_columns:["id"]}],rows:1200,size_bytes:524288},err:["404 table_not_found"]}),
+E("GET","/admin/monitor/db","Monitoring database","Reachability, waktu query, pool, slow query, dan statistik pemakaian index (PostgreSQL).",{a:"adm",nt:true,r:{reachable:true,query_ms:1.8,pool:{size:5,checkedin:4,checkedout:1,overflow:0},database_size_bytes:48234496,slow_queries:[],slow_query_threshold_ms:500,index_usage:[],redis:{backend:"tcp",ok:true,response_time_ms:2.1}}})
+]},
+{id:"g-health",icon:"fa-heart-pulse",title:"Health check",desc:"Tetap menjawab saat maintenance. Swagger otomatis FastAPI tersedia di /docs dan skema di /openapi.json.",items:[
+E("GET","/health","Health","Status layanan, mode, versi, uptime. status bernilai maintenance saat mode maintenance aktif.",{nt:true,r:{status:"ok",mode:"single",version:"1.0.0",uptime_seconds:86400}}),
+E("GET","/health/db","Health database","Waktu respons query.",{nt:true,r:{status:"ok",response_time_ms:2.4},err:["503 db_unavailable"]}),
+E("GET","/health/redis","Health Redis","Backend memory, tcp, atau rest.",{nt:true,r:{status:"ok",backend:"tcp",ok:true,response_time_ms:1.9},err:["503 redis_unavailable"]})
+]}
+];
+
+const EPS=[];
+GROUPS.forEach(g=>g.items.forEach(e=>{e.i=EPS.length;EPS.push(e)}));
+
+const FLOWS=[
+{t:"Registrasi dan verifikasi email",s:["POST /auth/register: akun aktif, sesi terbit, email verifikasi dikirim","User langsung memakai endpoint umum (profil, preferensi)","Banner pengingat di dashboard sampai email terverifikasi","POST /auth/verify-email/code atau /confirm: email terverifikasi","Endpoint sensitif (ganti password, API key, ekspor data, setup TOTP) terbuka"]},
+{t:"Fallback alert UI (verifikasi registrasi saja)",s:["Semua provider email gagal mengirim kode verifikasi registrasi","Router mengembalikan kode di response: delivery ui_alert dan meta.fallback ui_alert","Frontend menampilkan kode lewat custom alert, user memasukkannya ke form","Identitas bertanda verified_via ui_fallback: tidak mengunci email dan tidak membuka endpoint sensitif","Pemilik asli yang memverifikasi lewat jalur normal otomatis menang"]},
+{t:"Login password dengan 2FA",s:["POST /auth/login mengembalikan 401 mfa_required dengan mfa_token","POST /auth/mfa/send untuk kode via email, WhatsApp, atau SMS (TOTP dan backup code tidak perlu dikirim)","POST /auth/mfa/verify dengan method dan code","Sesi terbit: access token 15 menit dan refresh token 30 hari"]},
+{t:"Login OTP",s:["POST /auth/otp/request (channel whatsapp, sms, atau email)","Router mencoba Meta Cloud API, Baileys, neonize, gateway, SMS, lalu email","POST /auth/otp/verify: akun dibuat otomatis jika baru","Selesai, atau lanjut ke 2FA bila akun memakainya"]},
+{t:"Rotasi refresh token",s:["Simpan access_token dan refresh_token dari login","Saat access token habis (401 token_expired), POST /auth/refresh","Simpan pasangan baru, token lama sudah tidak berlaku","Memakai token lama lagi: seluruh sesi dicabut (token_reuse)"]},
+{t:"Login QR",s:["Web: POST /auth/qr/create lalu tampilkan qr_payload sebagai QR (2 menit)","Web mem-polling POST /auth/qr/poll tiap 2 detik","Aplikasi HP: POST /auth/qr/scan lalu tampilkan perangkat dan lokasi","Aplikasi: POST /auth/qr/approve, web menerima token pada poll berikutnya"]},
+{t:"SSO: aplikasi lain login lewat Caca",s:["Aplikasi mengalihkan user ke /sso/{slug}/authorize dengan PKCE","Caca mengalihkan ke dashboard untuk persetujuan (user login dulu bila perlu)","Dashboard memanggil /sso/request/{token}/approve lalu mengalihkan ke redirect_to","Aplikasi menukar code di /sso/{slug}/token dan memverifikasi id_token lewat JWKS"]},
+{t:"Anonymous menjadi akun permanen",s:["POST /auth/anonymous: sesi sementara dengan role anonymous","Pakai aplikasi seperti biasa dengan fitur terbatas","POST /users/me/identities lalu /verify: identitas ditautkan, role menjadi user","Data tetap sama karena user_id tidak berubah"]}
+];
+
+const ERRORS=[
+["400","validation_error","Body atau query tidak valid. details.fields berisi daftar field."],
+["400","client_id_required","Mode SaaS tanpa X-Client-Id atau query client_id."],
+["401","invalid_client","client_id tidak dikenal."],
+["401","missing_token / invalid_token / token_expired / token_revoked","Masalah access token. Refresh token saat token_expired."],
+["401","mfa_required","Login butuh langkah 2FA. details.mfa_token dan details.methods."],
+["401","invalid_api_key","API key salah, dicabut, atau kedaluwarsa."],
+["403","forbidden / insufficient_scope","Role atau scope tidak cukup."],
+["403","verification_required","Endpoint sensitif butuh identitas terverifikasi."],
+["403","terms_required","User harus menyetujui Terms and Conditions terbaru. details.terms_id."],
+["403","method_disabled / tenant_inactive","Metode login dimatikan atau tenant ditangguhkan."],
+["403","account_blocked / account_disabled","Akun diblokir atau dinonaktifkan."],
+["403","ip_blocked","IP masuk blacklist."],
+["404","not_found","Resource tidak ditemukan atau bukan milik tenant Anda."],
+["409","identity_taken / identity_in_use / identity_reserved","Konflik identitas. identity_in_use menyertakan merge_token."],
+["410","qr_expired / token_expired","Sesi sementara kedaluwarsa."],
+["423","account_locked / otp_locked","Akun atau nomor terkunci. Lihat Retry-After."],
+["429","rate_limited / otp_cooldown / quota_exceeded","Terlalu banyak permintaan atau kuota habis. Lihat Retry-After dan details.retry_after."],
+["500","internal_error","Kesalahan server. Sertakan request_id saat melapor."],
+["503","maintenance","Mode maintenance. Lihat Retry-After."],
+["503","delivery_failed / storage_unavailable / db_unavailable / redis_unavailable","Layanan pendukung gagal."]
+];
+
+const ENVS=[
+["Wajib","",""],
+["JWT_SECRET","(wajib)","Minimal 32 karakter, berbeda dari OTP_SECRET."],
+["OTP_SECRET","(wajib)","Untuk HMAC kode OTP, fingerprint nomor, dan enkripsi secret."],
+["Umum","",""],
+["APP_ENV, MODE","development, single","MODE: single atau saas."],
+["APP_BASE_URL, APP_DISPLAY_NAME","kosong, Caca Auth","URL publik untuk tautan email dan issuer SSO."],
+["DATABASE_URL","sqlite:///./caca.db","PostgreSQL: Neon utama, Aiven cadangan. Skema postgres:// dinormalisasi."],
+["REDIS_URL, REDIS_REST_TOKEN","kosong","redis:// atau rediss:// (TCP), atau https:// (REST). Kosong memakai memori per proses."],
+["AUTO_MIGRATE","true","Menjalankan Alembic saat start."],
+["PORT","7860","Port Uvicorn dan Dockerfile."],
+["TRUST_PROXY_HEADERS, TRUSTED_PROXY_HOPS","false, 1","Aktifkan di balik proxy agar IP klien benar."],
+["CORS_ORIGINS","*","Dipisah koma. Tanpa cookie, wildcard aman."],
+["MAINTENANCE_MODE, MAINTENANCE_ALLOW_IPS","false, kosong","Paksa maintenance dari env."],
+["Token dan sesi","",""],
+["ACCESS_TOKEN_TTL_MINUTES","15","Masa berlaku access token."],
+["REFRESH_TOKEN_TTL_DAYS, SESSION_MAX_DAYS","30, 90","Masa refresh token dan batas atas sesi."],
+["LOCKOUT_MAX_ATTEMPTS, LOCKOUT_WARN_AT, LOCKOUT_MINUTES","5, 3, 30","Penguncian akun."],
+["OTP dan fallback","",""],
+["OTP_PROVIDER_ORDER","meta,sidecar,neonize,gateway,sms,email","Urutan OTP default. Bisa diubah per tenant."],
+["OTP_DAILY_LIMIT_PER_PHONE, OTP_DAILY_LIMIT_PER_IP","5, 20","Batas 24 jam."],
+["VERIFY_FAILURES_DAILY_LIMIT","10","Verifikasi gagal per nomor per 24 jam."],
+["OTP_TTL_SECONDS, OTP_RESEND_SECONDS","300, 60","Masa berlaku kode dan jeda kirim ulang."],
+["UI_OTP_FALLBACK_ENABLED","kosong","Kosong: aktif untuk single, nonaktif untuk SaaS. Bisa diubah per tenant."],
+["CAPTCHA_PROVIDER, CAPTCHA_SECRET","turnstile, kosong","turnstile, hcaptcha, atau recaptcha. Header X-Captcha-Token."],
+["Provider (kosong = dilewati otomatis)","",""],
+["EMAIL_FROM","Caca Auth <no-reply@example.com>","Pengirim email."],
+["POSTMARK_API_KEY, RESEND_API_KEY, BREVO_API_KEY, MAILJET_API_KEY/SECRET, MAILGUN_API_KEY/DOMAIN, SENDGRID_API_KEY, GMAIL_*","kosong","Chain email."],
+["ZENZIVA_*, TWILIO_*, VONAGE_*, TERMII_*, FONNTE_TOKEN, WABLAS_*, MESSAGEBIRD_*, TEXTBEE_*","kosong","Chain SMS dan gateway WhatsApp lokal."],
+["META_WA_TOKEN, META_WA_PHONE_IDS, META_WA_TEMPLATE_NAME","kosong","WhatsApp Cloud API (butuh template disetujui)."],
+["WA_SIDECAR_URL, WA_SIDECAR_TOKEN, NEONIZE_URL, NEONIZE_TOKEN","kosong","Jalur WhatsApp lokal di VPS."],
+["R2_*, AWS_*, SUPABASE_*, IMAGEKIT_PRIVATE_KEY, IMGBB_API_KEY, GITHUB_STORAGE_*","kosong","Chain storage."],
+["FIREBASE_*, NTFY_*, GOTIFY_*, APPRISE_*","kosong","Provider outbox dan notifikasi cadangan."],
+["CIRCUIT_FAILURE_THRESHOLD, CIRCUIT_OPEN_SECONDS","3, 300","Circuit breaker provider."],
+["Login lanjutan","",""],
+["GOOGLE_CLIENT_ID/SECRET, GITHUB_CLIENT_ID/SECRET","kosong","Login sosial."],
+["WEBAUTHN_RP_ID, WEBAUTHN_ORIGINS","dari APP_BASE_URL","Passkey."],
+["TELEGRAM_BOT_TOKEN, TELEGRAM_BOT_USERNAME, TELEGRAM_WEBHOOK_SECRET","kosong","Telegram Login dan Bot OTP."],
+["OAUTH_ALLOWED_REDIRECTS","kosong","Redirect tambahan untuk mode single."],
+["Operasional","",""],
+["ADMIN_EMAIL, ADMIN_PASSWORD","kosong","Kredensial owner platform. Boleh hash bcrypt."],
+["ADMIN_ALERT_EMAIL","kosong","Tujuan alert admin (fallback UI terpakai, nomor diblokir, dan lainnya)."],
+["SCHEDULER_ENABLED","true","Scheduler tugas latar belakang di dalam proses."],
+["WEBHOOK_MAX_ATTEMPTS","5","Retry webhook dengan exponential backoff."],
+["ANONYMOUS_RETENTION_DAYS, AUDIT_RETENTION_DAYS","30, 90","Retensi data."],
+["IP_AUTO_BLOCK_THRESHOLD, IP_AUTO_BLOCK_MINUTES","100, 60","Auto-blacklist."],
+["SIEM_PROVIDER, SIEM_API_KEY, SIEM_DATASET, SIEM_SITE","kosong","datadog, axiom, atau betterstack."]
+];
+
+const PROVIDERS=[
+["Email","Postmark, Resend, Brevo, Mailjet, SMTP Gmail, Mailgun, SendGrid, Gmail API, Firebase, Supabase, ntfy, Gotify, Apprise, lalu alert UI (khusus verifikasi registrasi)"],
+["SMS","Zenziva, Twilio, Vonage, Termii, Fonnte, Wablas, MessageBird, Firebase, Supabase, Telegram Bot API, Meta WhatsApp Cloud API, ntfy, Gotify, Apprise, TextBee, lalu alert UI (khusus verifikasi registrasi)"],
+["WhatsApp","Meta Cloud API, Baileys sidecar (pool nomor), neonize, gateway lokal (Fonnte atau Wablas)"],
+["Urutan OTP","WhatsApp (empat jalur di atas), SMS, email OTP, alert UI (hanya verifikasi registrasi)"],
+["Storage","Cloudflare R2, AWS S3, Supabase Storage, ImageKit, ImgBB, GitHub, lokal (tidak dipakai untuk avatar di produksi)"],
+["GeoIP","ipapi.co, ip-api.com, IPGeolocation.io, ipwho.is"],
+["Geocoding","Nominatim (OpenStreetMap), Photon, maps.co"],
+["Device detection","user-agents, ua-parser, device_detector, 51Degrees, built-in"]
+];
+
+const LIMITS=[
+["Login password","20/menit per IP, 10 per 15 menit per email"],
+["Registrasi","10/jam per IP"],
+["Refresh token","60/menit per IP"],
+["Endpoint umum","120/menit per IP, 300/menit per user"],
+["Aksi sensitif (verifikasi ulang, ganti password)","10 per 15 menit"],
+["OTP","5 per nomor dan 20 per IP per 24 jam, jeda kirim ulang 60 detik, 5 salah per kode, 10 verifikasi gagal per 24 jam"],
+["Fallback alert UI","3/jam per IP dan 3/hari per target, plus captcha"],
+["Anonymous","10 akun per hari per IP, plus captcha"],
+["Upload dan ekspor","20 upload per jam, 3 ekspor per jam"],
+["Login admin","5 per 15 menit per IP"],
+["Penguncian akun","Peringatan di gagal ke-3, kunci di gagal ke-5 selama 30 menit"]
+];
+const PLANS=[
+["free","100","60/60 detik","2","2"],
+["pro","5.000","300/60 detik","10","10"],
+["business","50.000","1.200/60 detik","50","50"],
+["unlimited (default mode single)","tak terbatas","6.000/60 detik","200","100"]
+];
+
+const WH_EVENTS=[
+["login_failed_repeated","Login gagal berulang (mulai percobaan ke-3)"],
+["account_locked / account_unlocked","Akun terkunci atau dibuka"],
+["identity_added / identity_removed","Identitas ditambah atau dihapus"],
+["logout_all","User logout dari semua perangkat"],
+["api_key_suspicious","Satu key dipakai dari banyak IP berbeda"],
+["wa_number_blocked","Nomor WhatsApp terputus atau diblokir"],
+["providers_all_failed","Semua provider gagal dan fallback alert UI terpakai"],
+["suspicious_activity","IP, negara, atau perangkat baru, waktu tidak biasa, ganti password dari perangkat baru"]
+];
+const WH_NODE=`const crypto = require("crypto");
+
+function verifyWebhook(secret, rawBody, signatureHeader, timestampHeader) {
+  const age = Math.abs(Date.now() / 1000 - Number(timestampHeader));
+  if (!Number.isFinite(age) || age > 300) return false;
+  const expected = "sha256=" + crypto
+    .createHmac("sha256", secret)
+    .update(timestampHeader + "." + rawBody)
+    .digest("hex");
+  const a = Buffer.from(expected);
+  const b = Buffer.from(signatureHeader || "");
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}`;
+const WH_PY=`import hashlib
+import hmac
+import time
+
+
+def verify_webhook(secret: str, raw_body: bytes, signature: str, timestamp: str) -> bool:
+    try:
+        if abs(time.time() - int(timestamp)) > 300:
+            return False
+    except ValueError:
+        return False
+    message = timestamp.encode() + b"." + raw_body
+    expected = "sha256=" + hmac.new(secret.encode(), message, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, signature or "")`;
+const WH_PAYLOAD={id:"2b6f0c1e-...",event:"account_locked",created_at:"2026-12-09T08:00:00+00:00",tenant_id:"c0a1...",data:{user_id:"3f9c...",request_id:"a1b2c3...",ip_fingerprint:"9f2c0a...",details:{identity:"7d1e..."}}};
+
+function snippets(e,cfg){
+let path=e.p;
+const url=cfg.base+path+(e.q?"?"+e.q:"");
+const headers={};
+const a=e.a||"pub";
+if(cfg.client&&!e.nt)headers["X-Client-Id"]=cfg.client;
+if(a==="user"||a==="ver"||a==="tmod"||a==="tadm")headers["Authorization"]="Bearer <ACCESS_TOKEN>";
+else if(a==="adm")headers["Authorization"]="Bearer <ADMIN_TOKEN>";
+else if(a==="key"||a==="keypk")headers["Authorization"]="Bearer <API_KEY>";
+else if(a==="bot")headers["X-Telegram-Bot-Api-Secret-Token"]="<TELEGRAM_WEBHOOK_SECRET>";
+const hasBody=e.b&&!e.file;
+if(hasBody&&!e.form)headers["Content-Type"]="application/json";
+const curl=[`curl -X ${e.m} "${url}"`];
+Object.entries(headers).forEach(([k,v])=>curl.push(`-H "${k}: ${v}"`));
+if(e.file)curl.push('-F "file=@./berkas.png"');
+else if(e.form)Object.entries(e.b).forEach(([k,v])=>curl.push(`--data-urlencode "${k}=${v}"`));
+else if(hasBody)curl.push(`-d '${JSON.stringify(e.b)}'`);
+let js;
+if(e.file){
+js=`const form = new FormData();\nform.append("file", fileInput.files[0]);\n\nconst res = await fetch("${url}", {\n  method: "${e.m}",\n  headers: ${pj(headers)},\n  body: form\n});\nconst json = await res.json();`;
+}else if(e.form){
+js=`const res = await fetch("${url}", {\n  method: "${e.m}",\n  headers: ${pj({...headers,"Content-Type":"application/x-www-form-urlencoded"})},\n  body: new URLSearchParams(${pj(e.b)})\n});\nconst json = await res.json();`;
+}else{
+js=`const res = await fetch("${url}", {\n  method: "${e.m}",\n  headers: ${pj(headers)}`+(hasBody?`,\n  body: JSON.stringify(${pj(e.b)})`:"")+`\n});\nconst json = await res.json();`;
+}
+let pyc;
+if(e.file)pyc=`import requests\n\nwith open("berkas.png", "rb") as handle:\n    res = requests.request("${e.m}", "${url}", headers=${py(headers)}, files={"file": handle})\nprint(res.json())`;
+else if(e.form)pyc=`import requests\n\nres = requests.request("${e.m}", "${url}", headers=${py(headers)}, data=${py(e.b)})\nprint(res.json())`;
+else pyc=`import requests\n\nres = requests.request("${e.m}", "${url}", headers=${py(headers)}`+(hasBody?`, json=${py(e.b)}`:"")+`)\nprint(res.json())`;
+return [["cURL",curl.join(" \\\n  ")],["JavaScript",js],["Python",pyc]];
+}
+
+function bodyHtml(e,cfg){
+const a=e.a||"pub";
+const info=A[a];
+let h=`<p class="d">${esc(e.d)}</p><div class="meta"><span class="auth ${a}" title="${esc(info[1])}"><i class="fa-solid fa-lock"></i> ${esc(info[0])}</span><span class="st"><i class="fa-solid fa-circle-check"></i> ${e.st||200}</span>`+(e.file?'<span class="st"><i class="fa-solid fa-paperclip"></i> multipart</span>':"")+(e.form?'<span class="st"><i class="fa-solid fa-align-left"></i> form-urlencoded</span>':"")+`</div>`;
+if(e.n)h+=`<div class="callout">${esc(e.n)}</div>`;
+if(/\{\w+\}/.test(e.p))h+=`<h4>Parameter path</h4><p>${[...e.p.matchAll(/\{(\w+)\}/g)].map(m=>c(m[1])).join(" ")}</p>`;
+if(e.q)h+=`<h4>Query</h4>${code(e.q)}`;
+if(e.b)h+=`<h4>Body ${e.file?"(multipart: field file)":e.form?"(form-urlencoded)":"(JSON)"}</h4>${code(pj(e.b),true)}`;
+else if(e.file)h+=`<h4>Body (multipart)</h4><p>Field ${c("file")} berisi berkas.</p>`;
+h+=`<h4>Response ${e.st||200}</h4>`;
+if(e.raw)h+=code(typeof e.r==="string"?e.r:pj(e.r),typeof e.r!=="string");
+else{
+const env={success:true,data:e.r,meta:{request_id:"a1b2c3d4e5f6...",...(e.meta||{})}};
+h+=code(pj(env),true);
+}
+if(e.err&&e.err.length){
+h+=`<h4>Error</h4><ul class="errs">`+e.err.map(s=>{
+const m=s.match(/^(\d+)\s+(\S+)\s*(.*)$/);
+return m?`<li><b>${m[1]}</b> ${c(m[2])} ${esc(m[3])}</li>`:`<li>${esc(s)}</li>`;
+}).join("")+`</ul>`;
+}
+const sn=snippets(e,cfg);
+h+=`<h4>Contoh kode</h4><div class="snip"><div class="tabs">${sn.map((s,i)=>`<button class="tab${i?"":" on"}" data-tab="${i}">${s[0]}</button>`).join("")}</div>${sn.map((s,i)=>`<div class="pane${i?"":" on"}" data-pane="${i}">${code(s[1])}</div>`).join("")}</div>`;
+if(e.notry||e.file)h+=`<p style="color:var(--mut);font-size:13px;margin-top:10px"><i class="fa-solid fa-circle-info"></i> Panel Coba tidak tersedia untuk endpoint ini.</p>`;
+else{
+const params=[...e.p.matchAll(/\{(\w+)\}/g)].map(m=>m[1]);
+h+=`<div style="margin-top:12px"><button class="btn ghost" data-try="${e.i}"><i class="fa-solid fa-play"></i> Coba</button></div><div class="try" id="try-${e.i}">`
++params.map(p=>`<div class="fld"><label>${esc(p)}</label><input class="in" data-param="${esc(p)}" placeholder="${esc(p)}"></div>`).join("")
++`<div class="fld"><label>Query</label><input class="in" data-query value="${esc(e.q||"")}" placeholder="a=1&b=2"></div>`
++(e.b?`<div class="fld"><label>Body ${e.form?"(JSON, dikirim sebagai form)":"(JSON)"}</label><textarea class="in" data-body spellcheck="false">${esc(pj(e.b))}</textarea></div>`:"")
++(a==="pub"&&!e.form?"":`<div class="fld"><label>Token</label><input class="in" data-token type="password" value="${esc(cfg.token)}" placeholder="Token untuk header Authorization"></div>`)
++`<button class="btn" data-send="${e.i}"><i class="fa-solid fa-paper-plane"></i> Kirim</button><div class="res" data-res></div></div>`;
+}
+return h;
+}
+
+function epHtml(e){
+const s=(e.m+" "+e.p+" "+e.t+" "+e.d).toLowerCase();
+return `<article class="ep" id="ep-${e.i}" data-s="${esc(s)}"><button class="ep-head" aria-expanded="false"><span class="m ${e.m}">${e.m}</span><code class="pth">${esc(e.p).replace(/\{(\w+)\}/g,'<span class="pp">{$1}</span>')}</code><span class="tt">${esc(e.t)}</span><i class="fa-solid fa-chevron-down chev"></i></button><div class="ep-body"></div></article>`;
+}
+
+function concept(cfg){
+const base=cfg.base;
+const hdr=cfg.client?`-H "X-Client-Id: ${cfg.client}" `:"";
+const feats=[
+["fa-right-to-bracket","14 metode login","Password, WhatsApp/SMS/email OTP, magic link, Google, GitHub, passkey, QR, Telegram, TOTP, anonymous, SSO."],
+["fa-rotate","Sesi dan token","JWT 15 menit, refresh token rotasi dengan deteksi pemakaian ulang, blacklist di Redis, multi-device."],
+["fa-user-lock","2FA lengkap","TOTP, OTP kontak, Telegram, dan backup codes."],
+["fa-id-card","Identitas ganda","Banyak email dan nomor, account linking, merge akun, ganti kontak dengan masa tenggang."],
+["fa-building","Multi-tenant","Mode single atau SaaS dengan skema sama. Setiap tenant punya user, key, template, provider, dan kuota."],
+["fa-route","Router provider","Hybrid dengan fallback otomatis dan circuit breaker untuk email, SMS, WhatsApp, storage, GeoIP."],
+["fa-bolt","Webhook","Event keamanan bertanda tangan HMAC dengan retry exponential backoff."],
+["fa-chart-line","Observabilitas","Audit log, request ID, metrik DAU/MAU, SIEM export, dan monitoring database."]
+];
+return `
+<section class="concept" id="overview">
+<h1>Caca Auth API</h1>
+<p class="lead">Auth-as-a-Service multi-tenant setara Supabase Auth, Firebase Auth, dan Auth0. Dibangun dengan Python dan FastAPI, PostgreSQL (Neon), serta Redis.</p>
+<div class="grid g3">${feats.map(f=>`<div class="card feat"><i class="fa-solid ${f[0]}"></i><div><b>${f[1]}</b><span>${f[2]}</span></div></div>`).join("")}</div>
+<div class="chips"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Redis (TCP atau REST)</span><span class="chip">Alembic</span><span class="chip">Docker :7860</span><span class="chip">Appwrite, Vercel, Hugging Face, VPS</span></div>
+<p>Dokumentasi interaktif Swagger: ${`<a href="${esc(base)}/docs" target="_blank" rel="noopener">${esc(base)}/docs</a>`} dan skema OpenAPI di ${`<a href="${esc(base)}/openapi.json" target="_blank" rel="noopener">/openapi.json</a>`}.</p>
+</section>
+<section class="concept" id="quickstart">
+<h2><i class="fa-solid fa-rocket"></i> Mulai cepat</h2>
+<div class="steps">
+<div><b>Atur Base URL dan Client ID</b><br>Buka ikon pengaturan di kanan atas. Mode single tidak butuh Client ID (tenant bawaan dipakai otomatis). Mode SaaS wajib mengirim header ${c("X-Client-Id")}.</div>
+<div><b>Registrasi</b>${code(`curl -X POST "${base}/auth/register" ${hdr}\\\n  -H "Content-Type: application/json" \\\n  -d '{"email":"sinta@example.com","password":"Rahasia#2026","name":"Sinta"}'`)}</div>
+<div><b>Pakai access token</b>${code(`curl "${base}/users/me" \\\n  -H "Authorization: Bearer <ACCESS_TOKEN>"`)}</div>
+<div><b>Perbarui token sebelum 15 menit habis</b>${code(`curl -X POST "${base}/auth/refresh" ${hdr}\\\n  -H "Content-Type: application/json" \\\n  -d '{"refresh_token":"<REFRESH_TOKEN>"}'`)}</div>
+<div><b>Verifikasi email</b><br>Masukkan kode dengan ${c("POST /auth/verify-email/code")} agar endpoint sensitif (ganti password, API key, ekspor data) terbuka.</div>
+</div>
+</section>
+<section class="concept" id="modes">
+<h2><i class="fa-solid fa-diagram-project"></i> Mode operasi</h2>
+${table(["","Single tenant","SaaS"],[
+["Konfigurasi",c("MODE=single"),c("MODE=saas")],
+["Identitas tenant","Tenant bawaan dibuat saat pertama jalan. Client tidak mengirim identitas.","Wajib header "+c("X-Client-Id")+" (atau query "+c("client_id")+")."],
+["Pendaftaran tenant","Otomatis","Lewat "+c("POST /admin/tenants")],
+["Fallback alert UI","Aktif secara default","Nonaktif secara default (bisa diubah per tenant)"],
+["Plan dan kuota","Unlimited","free, pro, business, unlimited"]
+])}
+<p>Skema database sama di kedua mode: setiap tabel data punya ${c("tenant_id")} dan setiap query memfilter tenant. Token membawa ${c("tid")} dan ${c("aud")}, jadi token satu tenant tidak bisa dipakai di tenant lain. Nomor atau email yang sama di dua tenant menjadi dua akun terpisah.</p>
+</section>
+<section class="concept" id="envelope">
+<h2><i class="fa-solid fa-envelopes-bulk"></i> Format response dan header</h2>
+<p>Semua response JSON memakai envelope yang konsisten. Kode HTTP tetap sesuai semantik.</p>
+<h4>Sukses</h4>${code(pj({success:true,data:{},meta:{request_id:"a1b2c3d4e5f6..."}}),true)}
+<h4>Gagal</h4>${code(pj({success:false,error:{code:"validation_error",message:"Request validation failed",details:{fields:[{field:"email",message:"value is not a valid email address",type:"value_error"}]},request_id:"a1b2c3d4e5f6..."}}),true)}
+<h4>Fallback alert UI (hanya verifikasi registrasi)</h4>${code(pj({success:true,data:{delivery:"ui_alert",otp:"123456",expires_in:300},meta:{fallback:"ui_alert",request_id:"a1b2c3d4e5f6..."}}),true)}
+${table(["Header","Arah","Keterangan"],[
+[c("Authorization: Bearer ..."),"Request","Access token user, token admin, atau API key sk/pk."],
+[c("X-Client-Id"),"Request","Identitas tenant (wajib mode SaaS)."],
+[c("X-API-Key"),"Request","Alternatif Authorization untuk endpoint /server."],
+[c("X-Request-ID"),"Request dan response","Dari client jika ada (8 sampai 64 karakter), atau dibuat server. Muncul di response, log, audit, dan error."],
+[c("X-Captcha-Token"),"Request","Wajib bila CAPTCHA_SECRET aktif, untuk jalur fallback alert UI dan anonymous."],
+[c("Accept-Language"),"Request","id atau en untuk bahasa pesan."],
+[c("Retry-After"),"Response","Pada 423, 429, dan 503."],
+[c("X-Signature, X-Timestamp"),"Webhook keluar","Tanda tangan HMAC dan waktu kirim."]
+])}
+<p>Auth murni lewat header Bearer, tanpa cookie. CORS dengan ${c("*")} diizinkan karena tidak ada credentials.</p>
+</section>
+<section class="concept" id="tokens">
+<h2><i class="fa-solid fa-ticket"></i> Token dan sesi</h2>
+<ul>
+<li>Access token (JWT HS256) berlaku <b>15 menit</b>, membawa ${c("sub")}, ${c("tid")}, ${c("aud")}, ${c("sid")}, ${c("jti")}, ${c("role")}, dan ${c("scope")} (${c("read:profile")}, ${c("write:data")}).</li>
+<li>Refresh token berlaku <b>30 hari</b>, disimpan sebagai hash. Setiap refresh memberi token baru dan mencabut yang lama.</li>
+<li>Refresh token lama yang dipakai ulang mencabut seluruh sesi (deteksi pencurian).</li>
+<li>Logout dan logout-all benar-benar menghentikan sesi: access token masuk blacklist Redis.</li>
+<li>Keterbatasan: access token tunggal tidak bisa dicabut sebelum habis kecuali lewat logout, logout-all, atau pencabutan sesi.</li>
+<li>Scope anonymous hanya ${c("read:profile")}. Endpoint yang ditulis ${c("write")} menolak dengan 403 ${c("insufficient_scope")}.</li>
+</ul>
+</section>
+<section class="concept" id="flows">
+<h2><i class="fa-solid fa-code-branch"></i> Diagram alur</h2>
+<div class="grid">${FLOWS.map(f=>`<div class="card"><b>${esc(f.t)}</b><div class="steps">${f.s.map(x=>`<div>${esc(x)}</div>`).join("")}</div></div>`).join("")}</div>
+</section>
+<section class="concept" id="errors">
+<h2><i class="fa-solid fa-triangle-exclamation"></i> Kode error</h2>
+${table(["HTTP","Kode","Arti"],ERRORS.map(r=>[r[0],c(r[1]),esc(r[2])]))}
+</section>
+<section class="concept" id="limits">
+<h2><i class="fa-solid fa-gauge"></i> Rate limit dan kuota</h2>
+<p>Counter disimpan di Redis. Respons 429 menyertakan ${c("Retry-After")}.</p>
+${table(["Area","Batas"],LIMITS.map(r=>[esc(r[0]),esc(r[1])]))}
+<h4>Plan tenant</h4>
+${table(["Plan","OTP per bulan","Rate API","Pasangan API key","Webhook"],PLANS.map(r=>r.map(esc)))}
+</section>
+<section class="concept" id="providers">
+<h2><i class="fa-solid fa-route"></i> Router provider</h2>
+<p>Setiap jenis pesan punya daftar penyedia terurut. Jika satu gagal, router mencoba berikutnya. Provider tanpa API key di environment otomatis dilewati. Circuit breaker menonaktifkan provider yang gagal berulang selama 5 menit. Urutan bisa diubah lewat env, konfigurasi tenant, atau ${c("PUT /admin/providers/{kind}/order")} tanpa deploy ulang.</p>
+${table(["Jenis","Urutan default"],PROVIDERS.map(r=>[esc(r[0]),esc(r[1])]))}
+<div class="callout warn"><b>Fallback alert UI</b> hanya untuk <b>verifikasi registrasi</b>, dan hanya jika seluruh provider di chain gagal. Login akun yang sudah ada, reset password, ganti nomor atau email, 2FA, dan verifikasi identitas tambahan tidak memakainya. Kode tampil di layar sehingga tidak membuktikan kepemilikan email: identitasnya bertanda ${c("ui_fallback")}, tidak mengunci email atau nomor, dan tidak membuka endpoint sensitif. Kejadian dicatat sebagai ${c("otp_delivered_via_ui")}, memicu peringatan admin dan webhook ${c("providers_all_failed")}.</div>
+<p>Pool nomor WhatsApp: satu tenant boleh memakai beberapa nomor (pool bersama atau khusus), dipilih round robin dari nomor yang sehat, dengan batas kirim harian per nomor. Nomor terputus atau diblokir otomatis dikeluarkan dari pool.</p>
+</section>
+<section class="concept" id="webhook-guide">
+<h2><i class="fa-solid fa-bolt"></i> Webhook</h2>
+<p>Endpoint harus HTTPS publik. Pengiriman gagal diulang dengan exponential backoff (30 detik, 2 menit, 8 menit, 32 menit), maksimal 5 percobaan. Payload tidak berisi email atau nomor mentah, hanya fingerprint dan ID.</p>
+${table(["Event","Pemicu"],WH_EVENTS.map(r=>[c(r[0]),esc(r[1])]))}
+<h4>Contoh payload</h4>${code(pj(WH_PAYLOAD),true)}
+<p>Header ${c("X-Signature")} berisi ${c("sha256=")} diikuti HMAC-SHA256 dari string ${c("timestamp.rawBody")} dengan secret webhook. Hitung dari body mentah persis seperti diterima, dan tolak jika ${c("X-Timestamp")} lebih tua dari 5 menit untuk mencegah replay.</p>
+<h4>Node.js</h4>${code(WH_NODE)}
+<h4>Python</h4>${code(WH_PY)}
+</section>
+<section class="concept" id="config">
+<h2><i class="fa-solid fa-gear"></i> Konfigurasi environment</h2>
+<p>Variabel disimpan di Appwrite atau penyedia deploy lain, tidak di repo. Salin ${c(".env.example")} sebagai awal.</p>
+<div class="tw"><table><thead><tr><th>Variabel</th><th>Default</th><th>Keterangan</th></tr></thead><tbody>${ENVS.map(r=>r[1]===""&&r[2]===""?`<tr><td colspan="3"><b>${esc(r[0])}</b></td></tr>`:`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>
+</section>
+<section class="concept" id="notes">
+<h2><i class="fa-solid fa-circle-exclamation"></i> Batasan yang diketahui</h2>
+<ul>
+<li>Access token tidak bisa dicabut sebelum habis, kecuali lewat logout, logout-all, atau pencabutan sesi.</li>
+<li>Tanpa Redis, rate limit dan blacklist berbasis memori dan berlaku per proses saja.</li>
+<li>Neonize dan Baileys tidak resmi dan melanggar ketentuan layanan WhatsApp. Pakai hanya sebagai cadangan, internal, atau prototipe.</li>
+<li>Meta Cloud API untuk OTP butuh template yang disetujui dan verifikasi bisnis.</li>
+<li>Sidecar butuh proses yang selalu aktif dan penyimpanan sesi yang persisten. Satu nomor WhatsApp yang diblokir menghentikan jalur itu, jadi pool nomor perlu dipantau.</li>
+<li>Fallback alert UI tidak membuktikan kepemilikan email atau nomor, sehingga dibatasi ke verifikasi registrasi.</li>
+</ul>
+</section>`;
+}
+
+function refHtml(){
+return `<div class="concept"><h1 style="font-size:24px;margin-top:34px" id="reference">Referensi endpoint</h1><p class="lead">${EPS.length} endpoint. Klik baris untuk melihat detail, contoh kode, dan mencoba langsung.</p></div>`+GROUPS.map(g=>`<section class="grp" id="${g.id}"><div class="grp-head"><h2><i class="${g.icon.includes("fa-brands")?g.icon:"fa-solid "+g.icon}"></i> ${esc(g.title)}</h2></div><p class="grp-desc">${esc(g.desc)}</p>${g.items.map(epHtml).join("")}</section>`).join("")+`<div class="empty hide" id="empty"><i class="fa-regular fa-face-frown" style="font-size:28px"></i><p>Tidak ada endpoint yang cocok.</p></div>`;
+}
+
+const CONCEPTS=[["overview","fa-house","Ikhtisar"],["quickstart","fa-rocket","Mulai cepat"],["modes","fa-diagram-project","Mode operasi"],["envelope","fa-envelopes-bulk","Format response"],["tokens","fa-ticket","Token dan sesi"],["flows","fa-code-branch","Diagram alur"],["errors","fa-triangle-exclamation","Kode error"],["limits","fa-gauge","Rate limit dan kuota"],["providers","fa-route","Router provider"],["webhook-guide","fa-bolt","Webhook"],["config","fa-gear","Environment"],["notes","fa-circle-exclamation","Batasan"]];
+
+function buildNav(){
+const icon=i=>i.includes("fa-brands")?i:"fa-solid "+i;
+$("#nav").innerHTML=`<h6>Panduan</h6>`+CONCEPTS.map(x=>`<a href="#${x[0]}" data-id="${x[0]}"><i class="fa-solid ${x[1]}"></i>${x[2]}</a>`).join("")+`<h6>Referensi endpoint</h6>`+GROUPS.map(g=>`<a href="#${g.id}" data-id="${g.id}"><i class="${icon(g.icon)}"></i>${esc(g.title.length>30?g.title.slice(0,28)+"...":g.title)}<em>${g.items.length}</em></a>`).join("");
+}
+
+let observer=null;
+function spy(){
+if(observer)observer.disconnect();
+const links=new Map($$("#nav a").map(a=>[a.dataset.id,a]));
+observer=new IntersectionObserver(entries=>{
+entries.forEach(en=>{
+if(en.isIntersecting){
+links.forEach(l=>l.classList.remove("on"));
+const l=links.get(en.target.id);
+if(l){l.classList.add("on");l.scrollIntoView({block:"nearest"})}
+}
+});
+},{rootMargin:"-70px 0px -70% 0px"});
+$$("main section[id]").forEach(s=>observer.observe(s));
+}
+
+function render(){
+copies.length=0;
+const cfg=getCfg();
+$("#main").innerHTML=concept(cfg)+refHtml()+`<footer>Caca Auth API · ${EPS.length} endpoint · Dokumen ini dibuat dari definisi yang sama dengan implementasi.</footer>`;
+buildNav();
+spy();
+applySearch();
+}
+
+function applySearch(){
+const q=$("#search").value.trim().toLowerCase();
+const terms=q.split(/\s+/).filter(Boolean);
+$("#main").classList.toggle("searching",terms.length>0);
+let shown=0;
+$$(".ep").forEach(el=>{
+const hit=terms.every(t=>el.dataset.s.includes(t));
+el.classList.toggle("hide",!hit);
+if(hit)shown++;
+});
+$$(".grp").forEach(g=>g.classList.toggle("hide",!$$(".ep:not(.hide)",g).length));
+$("#empty").classList.toggle("hide",shown>0||!terms.length);
+}
+
+async function sendTry(i){
+const e=EPS[i];
+const box=$("#try-"+i);
+const res=$("[data-res]",box);
+const cfg=getCfg();
+let path=e.p;
+for(const input of $$("[data-param]",box)){
+const v=input.value.trim();
+if(!v){showAlert("Parameter belum diisi","Isi nilai untuk "+input.dataset.param+" terlebih dahulu.");return}
+path=path.replace("{"+input.dataset.param+"}",encodeURIComponent(v));
+}
+const query=($("[data-query]",box).value||"").trim().replace(/^\?/,"");
+const url=cfg.base+path+(query?"?"+query:"");
+const headers={};
+if(cfg.client&&!e.nt)headers["X-Client-Id"]=cfg.client;
+const tokenInput=$("[data-token]",box);
+const token=tokenInput?tokenInput.value.trim():"";
+if(token)headers["Authorization"]="Bearer "+token;
+const init={method:e.m,headers};
+const area=$("[data-body]",box);
+if(area&&e.m!=="GET"){
+let parsed;
+try{parsed=JSON.parse(area.value||"{}")}
+catch(err){showAlert("JSON tidak valid","Perbaiki format body: "+err.message);return}
+if(e.form){
+headers["Content-Type"]="application/x-www-form-urlencoded";
+init.body=new URLSearchParams(parsed).toString();
+}else{
+headers["Content-Type"]="application/json";
+init.body=JSON.stringify(parsed);
+}
+}
+const btn=$("[data-send]",box);
+btn.disabled=true;
+res.innerHTML=`<p style="color:var(--mut)"><i class="fa-solid fa-spinner fa-spin"></i> Mengirim...</p>`;
+const started=performance.now();
+try{
+const r=await fetch(url,init);
+const text=await r.text();
+const ms=Math.round(performance.now()-started);
+let shownText=text;
+let isJson=false;
+try{shownText=pj(JSON.parse(text));isJson=true}catch(err){}
+const color=r.ok?"var(--ok)":r.status>=500?"var(--err)":"var(--warn)";
+const retry=r.headers.get("retry-after");
+res.innerHTML=`<p><span class="pill" style="background:${color}">${r.status} ${esc(r.statusText||"")}</span> <span style="color:var(--mut);font-size:13px">${ms} ms${retry?" · Retry-After "+esc(retry)+" detik":""}</span></p>`+code(shownText.length>20000?shownText.slice(0,20000)+"\n...":shownText,isJson);
+}catch(err){
+res.innerHTML="";
+showAlert("Permintaan gagal","Tidak dapat menghubungi "+cfg.base+". Periksa Base URL, koneksi, dan pengaturan CORS server.");
+}finally{
+btn.disabled=false;
+}
+}
+
+document.addEventListener("click",ev=>{
+const t=ev.target;
+const copyBtn=t.closest("[data-copy]");
+if(copyBtn){copyText(copies[Number(copyBtn.dataset.copy)]);return}
+const head=t.closest(".ep-head");
+if(head){
+const ep=head.parentElement;
+const body=$(".ep-body",ep);
+if(!body.dataset.ready){
+body.innerHTML=bodyHtml(EPS[Number(ep.id.slice(3))],getCfg());
+body.dataset.ready="1";
+}
+const open=ep.classList.toggle("open");
+head.setAttribute("aria-expanded",String(open));
+return;
+}
+const tab=t.closest(".tab");
+if(tab){
+const snip=tab.closest(".snip");
+$$(".tab",snip).forEach(x=>x.classList.toggle("on",x===tab));
+$$(".pane",snip).forEach(x=>x.classList.toggle("on",x.dataset.pane===tab.dataset.tab));
+return;
+}
+const tryBtn=t.closest("[data-try]");
+if(tryBtn){$("#try-"+tryBtn.dataset.try).classList.toggle("on");return}
+const send=t.closest("[data-send]");
+if(send){sendTry(Number(send.dataset.send));return}
+const navLink=t.closest("#nav a");
+if(navLink)closeNav();
+});
+
+function openNav(){$("#nav").classList.add("open");$("#scrim").classList.add("on")}
+function closeNav(){$("#nav").classList.remove("open");$("#scrim").classList.remove("on")}
+$("#menuBtn").addEventListener("click",openNav);
+$("#scrim").addEventListener("click",closeNav);
+$("#search").addEventListener("input",applySearch);
+
+const root=document.documentElement;
+function setTheme(mode){
+root.setAttribute("data-theme",mode);
+store.set("caca.theme",mode);
+}
+setTheme(store.get("caca.theme",window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("#themeBtn").addEventListener("click",()=>setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark"));
+
+const cfgDlg=$("#cfg");
+$("#cfgBtn").addEventListener("click",()=>{
+const cfg=getCfg();
+$("#cBase").value=store.get("caca.base","");
+$("#cBase").placeholder=defaultBase();
+$("#cClient").value=cfg.client;
+$("#cToken").value=cfg.token;
+cfgDlg.showModal();
+});
+$("#cCancel").addEventListener("click",()=>cfgDlg.close());
+$("#cSave").addEventListener("click",()=>{
+const base=$("#cBase").value.trim();
+if(base&&!/^https?:\/\/[^\s/]+/i.test(base)){showAlert("Base URL tidak valid","Gunakan format https://domain-anda atau http://localhost:7860.");return}
+store.set("caca.base",base);
+store.set("caca.client",$("#cClient").value.trim());
+store.set("caca.token",$("#cToken").value.trim());
+cfgDlg.close();
+render();
+toast("Pengaturan disimpan");
+});
+$("#cReset").addEventListener("click",()=>{
+store.del("caca.base");store.del("caca.client");store.del("caca.token");
+cfgDlg.close();
+render();
+toast("Pengaturan direset");
+});
+$("#alertOk").addEventListener("click",()=>$("#alertBox").close());
+
+render();
+if(location.hash){
+const target=document.getElementById(location.hash.slice(1));
+if(target)setTimeout(()=>target.scrollIntoView(),50);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<title>Caca Auth · Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#f5f6fb;--card:#ffffff;--tx:#1b1f2a;--mut:#667085;--bd:#e4e7f0;--ac:#5b5bd6;--ac2:#eeefff;--ok:#12a150;--warn:#d98a00;--err:#d92d4a;--code:#0e1322;--sh:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);--r:14px}
+[data-theme=dark]{--bg:#0b0e18;--card:#131829;--tx:#e8ebf7;--mut:#9aa3bd;--bd:#232a41;--ac:#8c8cff;--ac2:#1b2040;--code:#080b14;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--ac)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.hide{display:none!important}
+.mut{color:var(--mut)}
+.warn{color:var(--warn)}
+.sub{color:var(--mut);font-size:12.5px;word-break:break-all}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;height:58px;padding:0 12px;padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.top h2{margin:0;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border:1px solid var(--bd);border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}
+.ib:hover{border-color:var(--ac);color:var(--ac)}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--ac),#9b6bff);color:#fff;display:grid;place-items:center;flex:none}
+.logo.big{width:56px;height:56px;border-radius:16px;font-size:24px;margin:0 auto 12px}
+.shell{display:block;max-width:1400px;margin:0 auto}
+nav{position:fixed;z-index:40;top:0;bottom:0;left:0;width:260px;max-width:84vw;background:var(--card);border-right:1px solid var(--bd);transform:translateX(-102%);transition:transform .25s ease;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 14px) 12px 24px}
+nav.open{transform:none;box-shadow:var(--sh)}
+nav .nb{display:flex;align-items:center;gap:10px;font-weight:700;padding:4px 8px 14px}
+nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:11px;color:var(--tx);text-decoration:none;margin-bottom:2px}
+nav a i{width:18px;text-align:center;color:var(--mut)}
+nav a:hover{background:var(--bg)}
+nav a.on{background:var(--ac2);color:var(--ac);font-weight:600}
+nav a.on i{color:var(--ac)}
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(5,8,20,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+main{padding:16px 14px 80px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px}
+.bar h1{margin:0;font-size:22px;letter-spacing:-.01em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px;box-shadow:var(--sh);margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
+.kpi small{display:block;color:var(--mut);font-size:12px}
+.kpi b{display:block;font-size:22px;line-height:1.3;margin:2px 0}
+.kpi span{color:var(--mut);font-size:12px}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:var(--bg);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.clk{cursor:pointer}
+tr.clk:hover td{background:var(--ac2)}
+.badge{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--bd);color:var(--mut);white-space:nowrap}
+.badge.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.badge.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.badge.err{color:var(--err);border-color:color-mix(in srgb,var(--err) 40%,transparent)}
+.badge.ac{color:var(--ac);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
+.btn{border:0;border-radius:10px;background:var(--ac);color:#fff;padding:8px 14px;font-weight:600;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn.danger{background:var(--err)}
+.btn.sm{padding:4px 10px;font-size:12.5px;border-radius:8px}
+.btn.block{width:100%;padding:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.in{width:100%;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);padding:9px 11px;font:inherit;font-size:13.5px;outline:none}
+.in:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac2)}
+textarea.in{resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.filters{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:12px}
+.filters .wide{grid-column:1/-1}
+.filters .in{min-width:0}
+.fld{display:grid;gap:4px;margin-bottom:10px}
+.fld label{font-size:12px;font-weight:600;color:var(--mut)}
+.fld small{color:var(--mut);font-size:12px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:8px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px;margin:4px 0 12px}
+.empty{text-align:center;color:var(--mut);padding:34px 10px}
+.spin{text-align:center;color:var(--mut);padding:30px}
+.err-box{border:1px solid color-mix(in srgb,var(--err) 40%,transparent);background:color-mix(in srgb,var(--err) 8%,transparent);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:1fr;gap:8px 14px;margin-bottom:12px}
+.kv div small{display:block;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.kv div span{word-break:break-word}
+.pre{background:var(--code);color:#e7eaf6;border-radius:12px;padding:12px;overflow:auto;font-size:12.5px;max-height:320px;white-space:pre-wrap;word-break:break-word;margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{border:1px solid var(--bd);border-radius:20px;padding:2px 10px;font-size:12.5px;background:var(--bg)}
+.chart{width:100%;height:auto;display:block}
+.gl{stroke:var(--bd);stroke-width:1}
+.tl{fill:var(--mut);font-size:10px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.hb{display:grid;gap:8px}
+.hb div{display:grid;grid-template-columns:110px 1fr 50px;gap:8px;align-items:center;font-size:13px}
+.hb em{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;display:block}
+.hb em i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.alert-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd)}
+.alert-item:last-child{border-bottom:0}
+.alert-item i{margin-top:4px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{width:min(400px,100%);padding:24px}
+.login-card h1{text-align:center;margin:0 0 4px;font-size:22px}
+.login-card p{text-align:center;margin:0 0 16px}
+.msg{border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:13.5px;background:color-mix(in srgb,var(--err) 10%,transparent);color:var(--err)}
+details summary{cursor:pointer;color:var(--mut);font-size:13px;margin:6px 0 10px}
+dialog{border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);padding:0;width:min(520px,calc(100vw - 24px));box-shadow:var(--sh);max-height:92vh}
+dialog.wide{width:min(760px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(5,8,20,.55);backdrop-filter:blur(3px)}
+.dlg{padding:18px;overflow:auto;max-height:90vh}
+.dlg h3{margin:0 0 8px}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.dh h3{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.drow{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+#toasts{position:fixed;z-index:80;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:8px;justify-items:center;pointer-events:none;padding:0 12px}
+.toast{background:var(--code);color:#e7eaf6;border-radius:12px;padding:9px 16px;font-size:13.5px;box-shadow:var(--sh);animation:up .25s ease;max-width:520px}
+.toast.err{background:var(--err);color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(3,1fr)}.filters{grid-template-columns:repeat(4,1fr)}.kv{grid-template-columns:1fr 1fr}.grid.two{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){
+.ib.menu{display:none}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr)}
+nav{position:sticky;top:58px;height:calc(100vh - 58px);transform:none;width:auto;max-width:none;z-index:1;background:transparent;border:0;border-right:1px solid var(--bd);padding-top:14px}
+nav .nb{display:none}
+.scrim{display:none}
+main{padding:24px 30px 90px}
+.kpis{grid-template-columns:repeat(6,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="login" class="login hide">
+<form id="loginForm" class="card login-card" autocomplete="on">
+<div class="logo big"><i class="fa-solid fa-user-shield"></i></div>
+<h1>Admin Caca Auth</h1>
+<p class="mut">Masuk sebagai owner platform</p>
+<div id="loginErr" class="msg hide"></div>
+<div class="fld"><label for="lEmail">Email admin</label><input class="in" id="lEmail" type="email" autocomplete="username" required></div>
+<div class="fld"><label for="lPass">Password</label><input class="in" id="lPass" type="password" autocomplete="current-password" required></div>
+<details><summary>Pengaturan server</summary><div class="fld"><label for="lBase">Base URL API</label><input class="in" id="lBase" placeholder="https://auth.example.com"></div></details>
+<button class="btn block" id="loginBtn" type="submit">Masuk</button>
+</form>
+</div>
+<div id="app" class="hide">
+<header class="top">
+<button class="ib menu" data-act="nav-open" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+<span class="logo"><i class="fa-solid fa-user-shield"></i></span>
+<h2 id="pageTitle">Admin</h2>
+<button class="ib" data-act="settings" aria-label="Pengaturan"><i class="fa-solid fa-sliders"></i></button>
+<button class="ib" data-act="theme" aria-label="Tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+<button class="ib" data-act="logout" aria-label="Keluar"><i class="fa-solid fa-right-from-bracket"></i></button>
+</header>
+<div class="shell">
+<nav id="nav"></nav>
+<div class="scrim" id="scrim" data-act="nav-close"></div>
+<main id="content"></main>
+</div>
+</div>
+<dialog id="ask">
+<form id="askForm" class="dlg">
+<h3 id="askT"></h3>
+<p id="askM" class="mut"></p>
+<div id="askH"></div>
+<div id="askF"></div>
+<div class="drow"><button type="button" class="btn ghost" id="askCancel">Batal</button><button type="submit" class="btn" id="askOk">Simpan</button></div>
+</form>
+</dialog>
+<dialog id="detail" class="wide">
+<div class="dlg">
+<div class="dh"><h3 id="detT"></h3><button class="ib" data-act="close-detail" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div>
+<div id="detB"></div>
+</div>
+</dialog>
+<div id="toasts"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s===null||s===undefined?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mk=(store)=>({get(k,d){try{const v=store.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{store.setItem(k,v)}catch(e){}},del(k){try{store.removeItem(k)}catch(e){}}});
+const ls=mk(window.localStorage);
+const ss=mk(window.sessionStorage);
+const defaultBase=()=>/^https?:$/.test(location.protocol)?location.origin:"http://localhost:7860";
+const base=()=>(ls.get("caca.admin.base","")||defaultBase()).replace(/\/+$/,"");
+let token=ss.get("caca.admin.token","");
+let expiryTimer=null;
+let timer=null;
+let retryFn=null;
+const ST={tenants:null};
+const S={users:{page:1,q:"",status:"",role:"",tenant_id:""},sessions:{page:1,tenant_id:"",user_id:"",active_only:true},audit:{page:1,tenant_id:"",user_id:"",event:"",ip:"",since:"",until:""}};
+const PER=25;
+const METHODS=["password","whatsapp_otp","sms_otp","email_otp","magic_link","google","github","passkey","qr","telegram","telegram_bot","totp","anonymous","sso"];
+const spin=`<div class="spin"><i class="fa-solid fa-spinner fa-spin"></i> Memuat...</div>`;
+const empty=(t)=>`<div class="empty"><i class="fa-regular fa-folder-open" style="font-size:26px"></i><p>${esc(t||"Tidak ada data.")}</p></div>`;
+const dt=v=>v?new Date(v).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"-";
+const num=v=>v===null||v===undefined?"-":Number(v).toLocaleString("id-ID");
+const pct=v=>v===null||v===undefined?"-":(v*100).toFixed(1)+"%";
+const dur=s=>{if(s===null||s===undefined)return"-";s=Math.round(s);const m=Math.floor(s/60);return m?m+" mnt "+(s%60)+" dtk":s+" dtk"};
+const bytes=n=>{if(n===null||n===undefined)return"-";const u=["B","KB","MB","GB","TB"];let i=0,v=Number(n);while(v>=1024&&i<4){v/=1024;i++}return v.toFixed(i?1:0)+" "+u[i]};
+const short=s=>s?String(s).slice(0,8):"-";
+const epoch=v=>v?dt(Number(v)*1000):"-";
+const day=d=>{d=String(d);if(/^\d{8}$/.test(d))return d.slice(4,6)+"/"+d.slice(6);if(/^\d{4}-\d{2}-\d{2}/.test(d))return d.slice(5,10).replace("-","/");return d};
+const badge=(t,k)=>`<span class="badge ${k||""}">${esc(t)}</span>`;
+const statusBadge=s=>badge(s,{active:"ok",blocked:"err",disabled:"warn",suspended:"warn"}[s]||"");
+const roleBadge=r=>badge(r,{owner:"ac",admin:"ac",moderator:"warn"}[r]||"");
+const kv=(l,v)=>`<div><small>${esc(l)}</small><span>${v===null||v===undefined||v===""?"-":v}</span></div>`;
+const lines=t=>String(t||"").split("\n").map(x=>x.trim()).filter(Boolean);
+const csv=t=>String(t||"").split(",").map(x=>x.trim()).filter(Boolean);
+
+class ApiError extends Error{
+constructor(status,code,message,details,retry){super(message);this.status=status;this.code=code;this.details=details||{};this.retry=retry}
+}
+const errMsg=e=>{
+let m=e.message||"Terjadi kesalahan";
+const f=e.details&&e.details.fields;
+if(Array.isArray(f)&&f.length)m+=": "+f.map(x=>x.field+" "+x.message).join("; ");
+if(e.retry)m+=" (coba lagi dalam "+e.retry+" detik)";
+return m;
+};
+async function api(method,path,o={}){
+const q=new URLSearchParams();
+Object.entries(o.query||{}).forEach(([k,v])=>{if(v!==""&&v!==null&&v!==undefined)q.set(k,v)});
+const qs=q.toString();
+const headers={};
+if(token&&!o.anon)headers.Authorization="Bearer "+token;
+let body;
+if(o.body!==undefined){headers["Content-Type"]="application/json";body=JSON.stringify(o.body)}
+let res;
+try{res=await fetch(base()+path+(qs?"?"+qs:""),{method,headers,body})}
+catch(e){throw new ApiError(0,"network","Tidak dapat menghubungi server. Periksa Base URL dan pengaturan CORS.")}
+const text=await res.text();
+let json=null;
+try{json=JSON.parse(text)}catch(e){}
+if(!res.ok||(json&&json.success===false)){
+const er=(json&&json.error)||{};
+if(res.status===401&&!o.anon)forceLogout("Sesi admin berakhir, silakan masuk lagi.");
+throw new ApiError(res.status,er.code||"http_"+res.status,er.message||res.statusText||"Permintaan gagal",er.details,res.headers.get("retry-after"));
+}
+return o.text?text:json;
+}
+async function guard(fn){
+try{return await fn()}catch(e){toast(errMsg(e),"err");return undefined}
+}
+function toast(msg,type){
+const el=document.createElement("div");
+el.className="toast"+(type==="err"?" err":"");
+el.textContent=msg;
+$("#toasts").appendChild(el);
+setTimeout(()=>el.remove(),type==="err"?4200:2400);
+}
+async function copyText(text){
+try{await navigator.clipboard.writeText(text);toast("Disalin ke clipboard")}
+catch(e){
+const t=document.createElement("textarea");
+t.value=text;t.style.position="fixed";t.style.opacity="0";
+document.body.appendChild(t);t.select();
+try{document.execCommand("copy");toast("Disalin ke clipboard")}catch(x){toast("Gagal menyalin","err")}
+t.remove();
+}
+}
+function download(name,text,type){
+const url=URL.createObjectURL(new Blob([text],{type}));
+const a=document.createElement("a");
+a.href=url;a.download=name;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+const askState={res:null,fields:[]};
+function fieldHtml(f){
+const id="f_"+f.name;
+const req=f.required?" required":"";
+let inp;
+if(f.type==="select"){
+inp=`<select class="in" name="${esc(f.name)}" id="${id}">${f.options.map(o=>{const p=Array.isArray(o)?o:[o,o];return `<option value="${esc(p[0])}"${String(p[0])===String(f.value)?" selected":""}>${esc(p[1])}</option>`}).join("")}</select>`;
+}else if(f.type==="textarea"){
+inp=`<textarea class="in" name="${esc(f.name)}" id="${id}" rows="${f.rows||4}" placeholder="${esc(f.placeholder||"")}" spellcheck="false"${req}>${esc(f.value||"")}</textarea>`;
+}else if(f.type==="checkbox"){
+return `<label class="chk"><input type="checkbox" name="${esc(f.name)}"${f.value?" checked":""}> ${esc(f.label)}</label>`;
+}else if(f.type==="checks"){
+return `<div class="fld"><label>${esc(f.label)}</label><div class="checks">${f.options.map(o=>`<label class="chk"><input type="checkbox" name="${esc(f.name)}" value="${esc(o)}"${(f.value||[]).includes(o)?" checked":""}> ${esc(o)}</label>`).join("")}</div></div>`;
+}else{
+inp=`<input class="in" name="${esc(f.name)}" id="${id}" type="${f.type||"text"}" value="${esc(f.value===null||f.value===undefined?"":f.value)}" placeholder="${esc(f.placeholder||"")}"${f.min!==undefined?` min="${f.min}"`:""}${f.max!==undefined?` max="${f.max}"`:""} autocomplete="off"${req}>`;
+}
+return `<div class="fld"><label for="${id}">${esc(f.label)}</label>${inp}${f.hint?`<small>${esc(f.hint)}</small>`:""}</div>`;
+}
+function ask(o){
+return new Promise(resolve=>{
+if(askState.res)finishAsk(null);
+askState.fields=o.fields||[];
+$("#askT").textContent=o.title||"";
+$("#askM").innerHTML=o.message?esc(o.message):"";
+$("#askM").classList.toggle("hide",!o.message);
+$("#askH").innerHTML=o.html||"";
+$("#askF").innerHTML=askState.fields.map(fieldHtml).join("");
+const ok=$("#askOk");
+ok.textContent=o.ok||"Simpan";
+ok.className="btn"+(o.danger?" danger":"");
+$("#askCancel").classList.toggle("hide",!!o.info);
+askState.res=resolve;
+$("#ask").showModal();
+});
+}
+function finishAsk(v){
+if(askState.res){const r=askState.res;askState.res=null;r(v)}
+if($("#ask").open)$("#ask").close();
+}
+function collect(){
+const fm=$("#askForm");
+const out={};
+askState.fields.forEach(f=>{
+if(f.type==="checks"){out[f.name]=$$(`input[name="${f.name}"]:checked`,fm).map(x=>x.value)}
+else if(f.type==="checkbox"){out[f.name]=fm.elements[f.name].checked}
+else{
+const v=fm.elements[f.name].value.trim();
+out[f.name]=f.type==="number"?(v===""?null:Number(v)):v;
+}
+});
+return out;
+}
+$("#askForm").addEventListener("submit",ev=>{ev.preventDefault();finishAsk(collect())});
+$("#askCancel").addEventListener("click",()=>finishAsk(null));
+$("#ask").addEventListener("close",()=>finishAsk(null));
+$("#detail").addEventListener("click",ev=>{if(ev.target.id==="detail")ev.target.close()});
+const confirmBox=(title,message,okText,danger)=>ask({title,message,ok:okText||"Lanjutkan",danger});
+const info=(title,message)=>ask({title,message,ok:"Mengerti",info:true});
+function secretBox(title,rows){
+const html=rows.map(r=>`<div class="fld"><label>${esc(r[0])}</label><div class="row" style="flex-wrap:nowrap"><input class="in mono" readonly value="${esc(r[1])}"><button type="button" class="btn ghost sm" data-act="copy" data-v="${esc(r[1])}"><i class="fa-regular fa-copy"></i></button></div></div>`).join("");
+return ask({title,message:"Simpan nilai ini sekarang. Rahasia hanya ditampilkan satu kali.",html,ok:"Sudah saya simpan",info:true});
+}
+function openDetail(title,html){
+$("#detT").textContent=title;
+$("#detB").innerHTML=html;
+if(!$("#detail").open)$("#detail").showModal();
+}
+const closeDetail=()=>{if($("#detail").open)$("#detail").close()};
+
+function fail(el,e,retry){
+retryFn=retry||null;
+el.innerHTML=`<div class="err-box"><span><i class="fa-solid fa-circle-exclamation"></i> ${esc(errMsg(e))}</span>${retry?`<button class="btn ghost sm" data-act="retry"><i class="fa-solid fa-rotate"></i> Coba lagi</button>`:""}</div>`;
+}
+function pager(view,meta){
+if(!meta)return"";
+const page=meta.page,pages=Math.max(Math.ceil(meta.total/meta.per_page),1);
+return `<div class="pager"><span>${num(meta.total)} data · halaman ${page} dari ${pages}</span><span class="row"><button class="btn ghost sm" data-act="pg" data-v="${view}" data-p="${page-1}"${page<=1?" disabled":""}><i class="fa-solid fa-chevron-left"></i></button><button class="btn ghost sm" data-act="pg" data-v="${view}" data-p="${page+1}"${page>=pages?" disabled":""}><i class="fa-solid fa-chevron-right"></i></button></span></div>`;
+}
+const fsel=(name,opts,val)=>`<select class="in" name="${name}">${opts.map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(val)?" selected":""}>${esc(o[1])}</option>`).join("")}</select>`;
+const finp=(name,ph,val,type)=>`<input class="in" name="${name}" type="${type||"text"}" placeholder="${esc(ph)}" value="${esc(val||"")}" autocomplete="off">`;
+
+async function loadTenants(force){
+if(!force&&ST.tenants)return ST.tenants;
+try{
+const r=await api("GET","/admin/tenants",{query:{page:1,per_page:100}});
+ST.tenants=r.data.tenants;
+}catch(e){ST.tenants=ST.tenants||[]}
+return ST.tenants;
+}
+const tname=id=>{const t=(ST.tenants||[]).find(x=>x.id===id);return t?t.name:short(id)};
+const tenantOpts=(sel,all)=>[["",all||"Semua tenant"]].concat((ST.tenants||[]).map(t=>[t.id,t.name]));
+
+function lineChart(data,keys){
+if(!data.length)return empty("Belum ada data.");
+const w=640,h=220,p={l:38,r:10,t:10,b:24};
+const max=Math.max(1,...data.flatMap(d=>keys.map(k=>d[k.k]||0)));
+const x=i=>p.l+(data.length<2?(w-p.l-p.r)/2:i*(w-p.l-p.r)/(data.length-1));
+const y=v=>h-p.b-(v/max)*(h-p.t-p.b);
+let g="";
+for(let i=0;i<=4;i++){
+const v=max*i/4;
+g+=`<line class="gl" x1="${p.l}" x2="${w-p.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tl" x="${p.l-6}" y="${y(v)+3}" text-anchor="end">${Math.round(v)}</text>`;
+}
+const idx=[0,Math.floor((data.length-1)/2),data.length-1].filter((v,i,a)=>a.indexOf(v)===i);
+const xl=idx.map(i=>`<text class="tl" x="${x(i)}" y="${h-6}" text-anchor="middle">${esc(day(data[i].date))}</text>`).join("");
+const lines=keys.map(k=>`<polyline fill="none" stroke="${k.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${data.map((d,i)=>x(i)+","+y(d[k.k]||0)).join(" ")}"/>`).join("");
+const dots=data.length===1?keys.map(k=>`<circle cx="${x(0)}" cy="${y(data[0][k.k]||0)}" r="3.5" fill="${k.c}"/>`).join(""):"";
+return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img">${g}${xl}${lines}${dots}</svg><div class="legend">${keys.map(k=>`<span><i style="background:${k.c}"></i>${esc(k.l)}</span>`).join("")}</div>`;
+}
+function barChart(items,color){
+if(!items||!items.length)return empty("Belum ada data.");
+const w=320,h=130,p={l:6,r:6,t:14,b:20};
+const max=Math.max(1,...items.map(i=>i.value));
+const bw=(w-p.l-p.r)/items.length;
+const bars=items.map((it,i)=>{
+const bh=(it.value/max)*(h-p.t-p.b);
+const bx=p.l+i*bw+bw*.15;
+return `<rect x="${bx}" y="${h-p.b-bh}" width="${bw*.7}" height="${Math.max(bh,1)}" rx="3" fill="${color||"var(--ac)"}"/><text class="tl" x="${bx+bw*.35}" y="${h-6}" text-anchor="middle">${esc(day(it.date))}</text><text class="tl" x="${bx+bw*.35}" y="${h-p.b-bh-3}" text-anchor="middle">${it.value}</text>`;
+}).join("");
+return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img">${bars}</svg>`;
+}
+function hbars(items){
+if(!items||!items.length)return empty("Belum ada data.");
+const max=Math.max(1,...items.map(i=>i.count));
+return `<div class="hb">${items.map(i=>`<div><span>${esc(i.method)}</span><em><i style="width:${(i.count/max*100).toFixed(1)}%"></i></em><b>${num(i.count)}</b></div>`).join("")}</div>`;
+}
+const alertItems=list=>list.length?list.map(a=>`<div class="alert-item"><i class="fa-solid fa-triangle-exclamation warn"></i><div><b>${esc(a.event)}</b> <span class="sub">${esc(tname(a.tenant_id))} · ${esc(dt(a.created_at))}</span><div class="sub">${esc(JSON.stringify(a.details||{}))}</div></div></div>`).join(""):empty("Tidak ada alert.");
+
+async function vDashboard(){
+const c=$("#content");
+c.innerHTML=`<div class="bar"><h1>Dasbor</h1><div class="row"><select class="in" id="dTenant" style="width:auto"></select><button class="btn ghost" id="dRefresh"><i class="fa-solid fa-rotate"></i></button></div></div><div id="dBody">${spin}</div>`;
+const body=$("#dBody"),sel=$("#dTenant");
+await loadTenants();
+sel.innerHTML=tenantOpts().map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("");
+const load=async()=>{
+body.innerHTML=spin;
+try{
+const t=sel.value;
+const res=await Promise.all([api("GET","/admin/metrics",{query:{tenant_id:t}}),api("GET","/admin/stats/series",{query:{tenant_id:t,days:30}}),api("GET","/admin/alerts"),api("GET","/admin/maintenance")]);
+const m=res[0].data.metrics,series=res[1].data.series,alerts=res[2].data.alerts,mt=res[3].data;
+const kp=[["DAU",num(m.dau),"pengguna aktif harian"],["MAU",num(m.mau),"30 hari"],["Registrasi",num(m.registrations_30d),"konversi "+pct(m.registration_conversion_rate)],["Login sukses 24 jam",num(m.login_success_24h),"rasio "+pct(m.login_success_rate_24h)],["Login gagal 24 jam",num(m.login_failed_24h),"7 hari: "+num(m.login_failed_7d)],["Durasi sesi",dur(m.average_session_seconds),"rata-rata 30 hari"]];
+body.innerHTML=`<div class="kpis">${kp.map(k=>`<div class="kpi"><small>${esc(k[0])}</small><b>${esc(k[1])}</b><span>${esc(k[2])}</span></div>`).join("")}</div>
+<div class="card"><div class="bar" style="margin-bottom:6px"><h3 style="margin:0">Aktivitas 30 hari</h3>${mt.enabled?badge("Maintenance aktif","warn"):badge("Layanan normal","ok")}</div>${lineChart(series,[{k:"user_registered",l:"Registrasi",c:"#5b5bd6"},{k:"login_success",l:"Login sukses",c:"#12a150"},{k:"login_failed",l:"Login gagal",c:"#d92d4a"}])}</div>
+<div class="grid two"><div class="card"><h3>Metode login terpopuler</h3>${hbars(m.auth_methods)}</div><div class="card"><h3>Penggunaan API 7 hari</h3>${barChart(m.api_usage_7d)}</div><div class="card"><h3>Error server 7 hari</h3>${barChart(m.errors_7d,"var(--err)")}</div><div class="card"><h3>Fallback alert UI 7 hari</h3><p class="sub">Indikator provider pengiriman bermasalah.</p>${barChart(m.ui_fallback_7d,"var(--warn)")}</div></div>
+<div class="card"><div class="bar" style="margin-bottom:0"><h3 style="margin:0">Alert terbaru</h3><a href="#alerts">Lihat semua</a></div>${alertItems(alerts.slice(0,6))}</div>`;
+}catch(e){fail(body,e,load)}
+};
+sel.addEventListener("change",load);
+$("#dRefresh").addEventListener("click",load);
+load();
+}
+
+function usersTable(list){
+if(!list.length)return empty("Tidak ada pengguna.");
+return `<div class="tw"><table><thead><tr><th>Pengguna</th><th>Tenant</th><th>Peran</th><th>Status</th><th>2FA</th><th>Login terakhir</th></tr></thead><tbody>${list.map(u=>`<tr class="clk" data-act="user" data-id="${esc(u.id)}"><td><b>${esc(u.name||"(tanpa nama)")}</b>${u.is_anonymous?" "+badge("anonymous"):""}<div class="sub">${esc(u.email||u.phone||short(u.id))}${u.email&&!u.email_verified?` <i class="fa-solid fa-triangle-exclamation warn" title="Email belum terverifikasi"></i>`:""}</div></td><td>${esc(tname(u.tenant_id))}</td><td>${roleBadge(u.role)}</td><td>${statusBadge(u.status)}${u.locked_until&&new Date(u.locked_until)>new Date()?" "+badge("terkunci","warn"):""}${u.deletion_scheduled_at?" "+badge("dihapus "+dt(u.deletion_scheduled_at),"err"):""}</td><td>${u.mfa_enabled?badge("aktif","ok"):badge("mati")}</td><td>${esc(dt(u.last_login_at))}</td></tr>`).join("")}</tbody></table></div>`;
+}
+async function vUsers(){
+const s=S.users;
+await loadTenants();
+$("#content").innerHTML=`<div class="bar"><h1>Pengguna</h1></div><form class="filters" data-filter="users">${finp("q","Cari nama, id, awalan email/nomor",s.q).replace('class="in"','class="in wide-in"')}${fsel("status",[["","Semua status"],["active","active"],["blocked","blocked"],["disabled","disabled"]],s.status)}${fsel("role",[["","Semua peran"],["owner","owner"],["admin","admin"],["moderator","moderator"],["user","user"],["anonymous","anonymous"]],s.role)}${fsel("tenant_id",tenantOpts(),s.tenant_id)}<button class="btn" type="submit"><i class="fa-solid fa-filter"></i> Terapkan</button></form><div id="uList">${spin}</div>`;
+loadUsers();
+}
+async function loadUsers(){
+const el=$("#uList");
+if(!el)return;
+el.innerHTML=spin;
+const s=S.users;
+try{
+const r=await api("GET","/admin/users",{query:{tenant_id:s.tenant_id,q:s.q,status:s.status,role:s.role,page:s.page,per_page:PER}});
+el.innerHTML=usersTable(r.data.users)+pager("users",r.meta);
+}catch(e){fail(el,e,loadUsers)}
+}
+function userActions(u){
+const a=[];
+if(u.status==="blocked")a.push(["unblock","fa-lock-open","Buka blokir"]);
+else if(u.status==="active")a.push(["block","fa-ban","Blokir","danger"]);
+if(u.status==="disabled")a.push(["activate","fa-power-off","Aktifkan"]);
+a.push(["unlock","fa-unlock","Buka kunci"]);
+if(u.mfa_enabled)a.push(["reset_mfa","fa-user-lock","Reset 2FA"]);
+a.push(["logout_all","fa-right-from-bracket","Logout semua"]);
+a.push(["set_role","fa-user-tag","Ubah peran"]);
+a.push(["delete","fa-trash","Hapus permanen","danger"]);
+return a.map(x=>`<button class="btn ${x[3]==="danger"?"danger":"ghost"} sm" data-act="uact" data-id="${esc(u.id)}" data-a="${x[0]}"><i class="fa-solid ${x[1]}"></i> ${x[2]}</button>`).join("");
+}
+async function openUser(id){
+openDetail("Detail pengguna",spin);
+try{
+const r=await api("GET","/admin/users/"+encodeURIComponent(id));
+const u=r.data.user,ids=r.data.identities;
+$("#detB").innerHTML=`<div class="kv">${kv("Nama",esc(u.name))}${kv("ID",`<code>${esc(u.id)}</code>`)}${kv("Tenant",esc(tname(u.tenant_id)))}${kv("Peran",roleBadge(u.role))}${kv("Status",statusBadge(u.status))}${kv("2FA",u.mfa_enabled?"Aktif":"Mati")}${kv("Email",esc(u.email)+(u.email&&!u.email_verified?" (belum terverifikasi)":""))}${kv("Telepon",esc(u.phone))}${kv("Dibuat",esc(dt(u.created_at)))}${kv("Login terakhir",esc(dt(u.last_login_at)))}${kv("Terkunci sampai",esc(dt(u.locked_until)))}${kv("Sesi aktif",num(r.data.active_sessions))}</div>
+<h3>Identitas</h3>${ids.length?`<div class="tw"><table><thead><tr><th>Tipe</th><th>Nilai</th><th>Terverifikasi</th><th>Via</th></tr></thead><tbody>${ids.map(i=>`<tr><td>${esc(i.type)}${i.is_primary?" "+badge("utama","ac"):""}</td><td class="sub">${esc(i.value)}</td><td>${i.verified_at?esc(dt(i.verified_at)):badge("belum","warn")}</td><td>${esc(i.verified_via||"-")}</td></tr>`).join("")}</tbody></table></div>`:empty("Tidak ada identitas.")}
+<h3>Aksi</h3><div class="acts">${userActions(u)}</div><div class="acts"><button class="btn ghost sm" data-act="user-sessions" data-id="${esc(u.id)}"><i class="fa-solid fa-laptop-mobile"></i> Lihat sesi</button><button class="btn ghost sm" data-act="user-audit" data-id="${esc(u.id)}"><i class="fa-solid fa-clipboard-list"></i> Lihat audit</button></div>`;
+}catch(e){$("#detB").innerHTML="";fail($("#detB"),e,()=>openUser(id))}
+}
+async function userAct(id,a){
+let body;
+if(a==="set_role"){
+const v=await ask({title:"Ubah peran",fields:[{name:"role",label:"Peran baru",type:"select",options:["user","moderator","admin","owner"],value:"user"}],ok:"Terapkan"});
+if(!v)return;
+body={role:v.role};
+}else{
+const text={block:["Blokir pengguna","Semua sesi pengguna akan dicabut.","Blokir",true],unblock:["Buka blokir","Pengguna bisa login kembali.","Buka blokir"],unlock:["Buka kunci akun","Pengguna akan diberi notifikasi email.","Buka kunci"],reset_mfa:["Reset 2FA","TOTP dan backup codes dihapus.","Reset",true],activate:["Aktifkan akun","Status akun menjadi active.","Aktifkan"],logout_all:["Logout semua perangkat","Semua sesi dicabut.","Cabut sesi"],delete:["Hapus permanen","Data pengguna dan berkasnya dihapus dan tidak bisa dikembalikan.","Hapus",true]}[a];
+if(!await confirmBox(text[0],text[1],text[2],!!text[3]))return;
+}
+const done=await guard(async()=>{
+if(a==="delete")await api("DELETE","/admin/users/"+encodeURIComponent(id));
+else await api("POST","/admin/users/"+encodeURIComponent(id)+"/"+a,{body});
+return true;
+});
+if(!done)return;
+toast("Berhasil");
+if(a==="delete")closeDetail();else openUser(id);
+loadUsers();
+}
+
+async function vSessions(){
+const s=S.sessions;
+await loadTenants();
+$("#content").innerHTML=`<div class="bar"><h1>Monitor sesi</h1></div><form class="filters" data-filter="sessions">${fsel("tenant_id",tenantOpts(),s.tenant_id)}${finp("user_id","User ID",s.user_id)}<label class="chk" style="margin:0"><input type="checkbox" name="active_only"${s.active_only?" checked":""}> Hanya aktif</label><button class="btn" type="submit"><i class="fa-solid fa-filter"></i> Terapkan</button></form><div id="sList">${spin}</div>`;
+loadSessions();
+}
+async function loadSessions(){
+const el=$("#sList");
+if(!el)return;
+el.innerHTML=spin;
+const s=S.sessions;
+try{
+const r=await api("GET","/admin/sessions",{query:{tenant_id:s.tenant_id,user_id:s.user_id,active_only:s.active_only,page:s.page,per_page:PER}});
+const list=r.data.sessions;
+el.innerHTML=(list.length?`<div class="tw"><table><thead><tr><th>Perangkat</th><th>Pengguna</th><th>Tenant</th><th>IP</th><th>Metode</th><th>Aktif terakhir</th><th>Status</th><th></th></tr></thead><tbody>${list.map(x=>`<tr><td>${esc(x.device_name||"-")}<div class="sub">${esc(x.location||"")}</div></td><td><a href="#users" data-act="user" data-id="${esc(x.user_id)}">${esc(short(x.user_id))}</a></td><td>${esc(tname(x.tenant_id))}</td><td>${esc(x.ip||"-")}</td><td>${esc(x.auth_method)}</td><td>${esc(dt(x.last_active_at))}</td><td>${x.revoked_at?badge("dicabut "+(x.revoked_reason||""),"err"):badge("aktif","ok")}</td><td>${x.revoked_at?"":`<button class="btn danger sm" data-act="sess-revoke" data-id="${esc(x.id)}">Cabut</button>`}</td></tr>`).join("")}</tbody></table></div>`:empty("Tidak ada sesi."))+pager("sessions",r.meta);
+}catch(e){fail(el,e,loadSessions)}
+}
+
+function tenantsTable(list){
+if(!list.length)return empty("Belum ada tenant.");
+return `<div class="tw"><table><thead><tr><th>Tenant</th><th>Plan</th><th>Status</th><th>Pengguna</th><th>Client ID</th><th>Dibuat</th></tr></thead><tbody>${list.map(t=>`<tr class="clk" data-act="tenant" data-id="${esc(t.id)}"><td><b>${esc(t.name)}</b><div class="sub">${esc(t.slug)}</div></td><td>${badge(t.plan,"ac")}</td><td>${statusBadge(t.status)}</td><td>${num(t.user_count)}</td><td class="sub">${esc(t.client_id)}</td><td>${esc(dt(t.created_at))}</td></tr>`).join("")}</tbody></table></div>`;
+}
+async function vTenants(){
+$("#content").innerHTML=`<div class="bar"><h1>Tenant</h1><button class="btn" data-act="tenant-new"><i class="fa-solid fa-plus"></i> Daftarkan tenant</button></div><div id="tList">${spin}</div>`;
+loadTenantList();
+}
+async function loadTenantList(){
+const el=$("#tList");
+if(!el)return;
+el.innerHTML=spin;
+try{
+const r=await api("GET","/admin/tenants",{query:{page:1,per_page:100}});
+ST.tenants=r.data.tenants;
+el.innerHTML=tenantsTable(r.data.tenants)+pager("tenants",r.meta).replace(/<span class="row">.*<\/span>/,"");
+}catch(e){fail(el,e,loadTenantList)}
+}
+async function openTenant(id){
+openDetail("Detail tenant",spin);
+try{
+const r=await api("GET","/admin/tenants/"+encodeURIComponent(id));
+const t=r.data.tenant,st=r.data.stats;
+$("#detB").innerHTML=`<div class="kv">${kv("Nama",esc(t.name))}${kv("Slug",esc(t.slug))}${kv("Client ID",`<code>${esc(t.client_id)}</code> <button class="btn ghost sm" data-act="copy" data-v="${esc(t.client_id)}"><i class="fa-regular fa-copy"></i></button>`)}${kv("Plan",badge(t.plan,"ac"))}${kv("Status",statusBadge(t.status))}${kv("Fallback alert UI",t.ui_otp_fallback===null?"mengikuti default":(t.ui_otp_fallback?"aktif":"nonaktif"))}${kv("Pengguna",num(st.users))}${kv("API key aktif",num(st.api_keys))}${kv("Webhook",num(st.webhooks))}${kv("Dibuat",esc(dt(t.created_at)))}</div>
+<h4 class="mut">Metode login aktif</h4><div class="chips">${(t.enabled_methods||[]).map(m=>`<span class="chip">${esc(m)}</span>`).join("")||"-"}</div>
+<h4 class="mut">Redirect URI</h4><div class="chips">${(t.redirect_uris||[]).map(m=>`<span class="chip">${esc(m)}</span>`).join("")||"-"}</div>
+<h4 class="mut">Batas plan efektif</h4><pre class="pre">${esc(JSON.stringify(t.limits,null,2))}</pre>
+<h4 class="mut">Opsi</h4><pre class="pre">${esc(JSON.stringify(t.options,null,2))}</pre>
+<div class="acts"><button class="btn sm" data-act="tenant-edit" data-id="${esc(t.id)}"><i class="fa-solid fa-pen"></i> Ubah</button><button class="btn ghost sm" data-act="tenant-rotate" data-id="${esc(t.id)}"><i class="fa-solid fa-key"></i> Putar client secret</button><button class="btn ghost sm" data-act="tenant-users" data-id="${esc(t.id)}"><i class="fa-solid fa-users"></i> Pengguna</button><button class="btn ghost sm" data-act="tenant-audit" data-id="${esc(t.id)}"><i class="fa-solid fa-clipboard-list"></i> Audit</button></div>`;
+}catch(e){fail($("#detB"),e,()=>openTenant(id))}
+}
+async function newTenant(){
+const v=await ask({title:"Daftarkan tenant",fields:[{name:"name",label:"Nama",required:true},{name:"slug",label:"Slug",required:true,hint:"Huruf kecil, angka, tanda hubung (2 sampai 63)"},{name:"plan",label:"Plan",type:"select",options:["free","pro","business","unlimited"],value:"free"},{name:"redirect_uris",label:"Redirect URI (satu per baris)",type:"textarea",rows:3},{name:"admin_email",label:"Email admin tenant",type:"email",hint:"Opsional. Isi bersama password."},{name:"admin_password",label:"Password admin tenant",type:"password"}],ok:"Daftarkan"});
+if(!v)return;
+const body={name:v.name,slug:v.slug,plan:v.plan,redirect_uris:lines(v.redirect_uris)};
+if(v.admin_email||v.admin_password){body.admin_email=v.admin_email;body.admin_password=v.admin_password}
+const r=await guard(()=>api("POST","/admin/tenants",{body}));
+if(!r)return;
+await loadTenants(true);
+loadTenantList();
+const rows=[["Client ID",r.data.tenant.client_id],["Client secret",r.data.client_secret]];
+if(r.data.admin_user_id)rows.push(["ID admin tenant",r.data.admin_user_id]);
+secretBox("Tenant dibuat",rows);
+}
+async function editTenant(id){
+const r=await guard(()=>api("GET","/admin/tenants/"+encodeURIComponent(id)));
+if(!r)return;
+const t=r.data.tenant,o=t.options||{},q=o.quota||{},w=o.wa_pool||{};
+const tri=x=>x===undefined||x===null?"default":String(x);
+const v=await ask({title:"Ubah tenant",fields:[
+{name:"name",label:"Nama",value:t.name,required:true},
+{name:"plan",label:"Plan",type:"select",options:["free","pro","business","unlimited"],value:t.plan},
+{name:"status",label:"Status",type:"select",options:["active","suspended"],value:t.status},
+{name:"app_name",label:"Nama aplikasi di pesan",value:o.app_name||""},
+{name:"default_locale",label:"Bahasa default",type:"select",options:[["","(bawaan)"],"id","en"],value:o.default_locale||""},
+{name:"link_base_url",label:"Base URL tautan email (HTTPS)",value:o.link_base_url||""},
+{name:"ui_otp_fallback",label:"Fallback alert UI",type:"select",options:[["default","Ikuti default"],["true","Aktif"],["false","Nonaktif"]],value:tri(t.ui_otp_fallback)},
+{name:"terms_enforced",label:"Wajib setujui T&C",type:"select",options:[["default","Ikuti default (wajib)"],["true","Wajib"],["false","Tidak wajib"]],value:tri(o.terms_enforced)},
+{name:"redirect_uris",label:"Redirect URI (satu per baris)",type:"textarea",rows:3,value:(t.redirect_uris||[]).join("\n")},
+{name:"enabled_methods",label:"Metode login aktif",type:"checks",options:METHODS,value:t.enabled_methods||[]},
+{name:"wa_mode",label:"Pool WhatsApp",type:"select",options:["shared","dedicated"],value:w.mode||"shared"},
+{name:"wa_meta",label:"Nomor Meta (ID, pisah koma)",value:(w.meta||[]).join(", ")},
+{name:"wa_sidecar",label:"Sesi sidecar (ID, pisah koma)",value:(w.sidecar||[]).join(", ")},
+{name:"otp_monthly",label:"Kuota OTP bulanan (0 = tak terbatas)",type:"number",min:0,value:q.otp_monthly},
+{name:"api_rate",label:"Rate API (jumlah/detik)",placeholder:"300/60",value:q.api_rate||""},
+{name:"max_api_keys",label:"Maks pasangan API key",type:"number",min:0,value:q.max_api_keys},
+{name:"max_webhooks",label:"Maks webhook",type:"number",min:0,value:q.max_webhooks},
+{name:"provider_order",label:"Urutan provider (JSON)",type:"textarea",rows:3,placeholder:'{"email":["postmark","resend"]}',value:o.provider_order&&Object.keys(o.provider_order).length?JSON.stringify(o.provider_order):""}
+],ok:"Simpan"});
+if(!v)return;
+const body={name:v.name,plan:v.plan,status:v.status,enabled_methods:v.enabled_methods,redirect_uris:lines(v.redirect_uris),app_name:v.app_name||null,default_locale:v.default_locale||null,link_base_url:v.link_base_url||null,ui_otp_fallback:v.ui_otp_fallback==="default"?null:v.ui_otp_fallback==="true",terms_enforced:v.terms_enforced==="default"?null:v.terms_enforced==="true",wa_pool:{mode:v.wa_mode,meta:csv(v.wa_meta),sidecar:csv(v.wa_sidecar)}};
+const quota={};
+if(v.otp_monthly!==null)quota.otp_monthly=v.otp_monthly;
+if(v.api_rate)quota.api_rate=v.api_rate;
+if(v.max_api_keys!==null)quota.max_api_keys=v.max_api_keys;
+if(v.max_webhooks!==null)quota.max_webhooks=v.max_webhooks;
+if(Object.keys(quota).length)body.quota=quota;
+if(v.provider_order){
+try{body.provider_order=JSON.parse(v.provider_order)}
+catch(e){toast("Urutan provider bukan JSON yang valid","err");return}
+}else body.provider_order={};
+const done=await guard(()=>api("PATCH","/admin/tenants/"+encodeURIComponent(id),{body}));
+if(!done)return;
+toast("Tenant diperbarui");
+await loadTenants(true);
+openTenant(id);
+loadTenantList();
+}
+async function rotateTenant(id){
+if(!await confirmBox("Putar client secret","Secret lama langsung tidak berlaku.","Putar",true))return;
+const r=await guard(()=>api("POST","/admin/tenants/"+encodeURIComponent(id)+"/rotate-secret"));
+if(r)secretBox("Client secret baru",[["Client ID",r.data.client_id],["Client secret",r.data.client_secret]]);
+}
+
+async function vIpRules(){
+$("#content").innerHTML=`<div class="bar"><h1>Aturan IP</h1><button class="btn" data-act="ip-new"><i class="fa-solid fa-plus"></i> Tambah aturan</button></div><p class="mut">Whitelist (allow) mengalahkan blacklist (block). Aturan otomatis dibuat saat IP melewati ambang gagal. Perubahan berlaku maksimal 10 detik.</p><div id="ipList">${spin}</div>`;
+loadIpRules();
+}
+async function loadIpRules(){
+const el=$("#ipList");
+if(!el)return;
+el.innerHTML=spin;
+try{
+const r=await api("GET","/admin/ip-rules");
+const list=r.data.rules;
+el.innerHTML=list.length?`<div class="tw"><table><thead><tr><th>IP / CIDR</th><th>Jenis</th><th>Alasan</th><th>Kedaluwarsa</th><th>Dibuat</th><th></th></tr></thead><tbody>${list.map(x=>`<tr><td class="mono">${esc(x.ip)}</td><td>${badge(x.kind,x.kind==="allow"?"ok":"err")}${x.auto?" "+badge("otomatis","warn"):""}</td><td>${esc(x.reason||"-")}</td><td>${esc(x.expires_at?dt(x.expires_at):"tidak ada")}</td><td>${esc(dt(x.created_at))}</td><td><button class="btn danger sm" data-act="ip-del" data-id="${esc(x.id)}">Hapus</button></td></tr>`).join("")}</tbody></table></div>`:empty("Belum ada aturan IP.");
+}catch(e){fail(el,e,loadIpRules)}
+}
+async function newIpRule(){
+const v=await ask({title:"Tambah aturan IP",fields:[{name:"ip",label:"IP atau CIDR",required:true,placeholder:"203.0.113.0/24"},{name:"kind",label:"Jenis",type:"select",options:[["block","Blacklist (block)"],["allow","Whitelist (allow)"]],value:"block"},{name:"reason",label:"Alasan"},{name:"expires_in_minutes",label:"Kedaluwarsa (menit)",type:"number",min:1,hint:"Kosongkan agar permanen"}]});
+if(!v)return;
+const body={ip:v.ip,kind:v.kind};
+if(v.reason)body.reason=v.reason;
+if(v.expires_in_minutes!==null)body.expires_in_minutes=v.expires_in_minutes;
+if(await guard(()=>api("POST","/admin/ip-rules",{body}))){toast("Aturan ditambahkan");loadIpRules()}
+}
+
+function auditTable(list){
+if(!list.length)return empty("Tidak ada event.");
+return `<div class="tw"><table><thead><tr><th>Waktu</th><th>Event</th><th>Tenant</th><th>User</th><th>IP</th><th>Request ID</th></tr></thead><tbody>${list.map((x,i)=>`<tr class="clk" data-act="audit-row" data-i="${i}"><td>${esc(dt(x.created_at))}</td><td><b>${esc(x.event)}</b></td><td>${esc(x.tenant_id?tname(x.tenant_id):"-")}</td><td class="sub">${esc(short(x.user_id))}</td><td>${esc(x.ip||"-")}</td><td class="sub">${esc(short(x.request_id))}</td></tr>`).join("")}</tbody></table></div>`;
+}
+let auditRows=[];
+async function vAudit(){
+const s=S.audit;
+await loadTenants();
+$("#content").innerHTML=`<div class="bar"><h1>Audit log dan event keamanan</h1><button class="btn ghost" data-act="audit-export"><i class="fa-solid fa-file-export"></i> Ekspor</button></div><form class="filters" data-filter="audit">${fsel("tenant_id",tenantOpts(),s.tenant_id)}${finp("user_id","User ID",s.user_id)}${finp("event","Event, mis. login_failed",s.event)}${finp("ip","IP",s.ip)}<div class="fld" style="margin:0"><label>Sejak</label><input class="in" name="since" type="datetime-local" value="${esc(s.since)}"></div><div class="fld" style="margin:0"><label>Sampai</label><input class="in" name="until" type="datetime-local" value="${esc(s.until)}"></div><button class="btn" type="submit"><i class="fa-solid fa-filter"></i> Terapkan</button></form><div id="aList">${spin}</div>`;
+loadAudit();
+}
+async function loadAudit(){
+const el=$("#aList");
+if(!el)return;
+el.innerHTML=spin;
+const s=S.audit;
+try{
+const r=await api("GET","/admin/audit",{query:{tenant_id:s.tenant_id,user_id:s.user_id,event:s.event,ip:s.ip,since:s.since?new Date(s.since).toISOString():"",until:s.until?new Date(s.until).toISOString():"",page:s.page,per_page:50}});
+auditRows=r.data.events;
+el.innerHTML=auditTable(auditRows)+pager("audit",r.meta);
+}catch(e){fail(el,e,loadAudit)}
+}
+async function exportAudit(){
+const v=await ask({title:"Ekspor audit log",message:"Memakai filter tenant yang sedang dipilih.",fields:[{name:"format",label:"Format",type:"select",options:[["ndjson","NDJSON"],["json","JSON"]],value:"ndjson"},{name:"limit",label:"Jumlah maksimal",type:"number",min:1,max:10000,value:1000,required:true}],ok:"Unduh"});
+if(!v)return;
+const text=await guard(()=>api("GET","/admin/audit/export",{text:true,query:{tenant_id:S.audit.tenant_id,format:v.format,limit:v.limit}}));
+if(text===undefined)return;
+download("audit-"+new Date().toISOString().slice(0,10)+"."+(v.format==="json"?"json":"ndjson"),text,"application/json");
+toast("Ekspor diunduh");
+}
+
+async function vAlerts(){
+$("#content").innerHTML=`<div class="bar"><h1>Alert dan SIEM</h1><div class="row"><button class="btn ghost" data-act="siem-test"><i class="fa-solid fa-paper-plane"></i> Uji SIEM</button><button class="btn ghost" data-act="retry"><i class="fa-solid fa-rotate"></i></button></div></div><p class="mut">Event penting: fallback alert UI terpakai, pengiriman verifikasi gagal, nomor WhatsApp diblokir, IP auto-blacklist, API key mencurigakan, aktivitas mencurigakan, dan akun terkunci.</p><div class="card" id="alList">${spin}</div>`;
+const el=$("#alList");
+const load=async()=>{
+el.innerHTML=spin;
+try{
+const r=await api("GET","/admin/alerts");
+el.innerHTML=r.data.alerts.length?r.data.alerts.map(a=>`<div class="alert-item"><i class="fa-solid fa-triangle-exclamation warn"></i><div><b>${esc(a.event)}</b> <span class="sub">${esc(a.tenant_id?tname(a.tenant_id):"platform")} · ${esc(dt(a.created_at))}${a.ip?" · "+esc(a.ip):""}</span><div class="sub">${esc(JSON.stringify(a.details||{}))}</div></div></div>`).join(""):empty("Tidak ada alert.");
+}catch(e){fail(el,e,load)}
+};
+retryFn=load;
+await loadTenants();
+load();
+}
+
+async function vMaintenance(){
+$("#content").innerHTML=`<div class="bar"><h1>Maintenance</h1></div><div id="mBody">${spin}</div>`;
+const el=$("#mBody");
+const load=async()=>{
+el.innerHTML=spin;
+try{
+const r=await api("GET","/admin/maintenance");
+const m=r.data;
+el.innerHTML=`<div class="card"><div class="kv">${kv("Status",m.enabled?badge("Aktif","warn"):badge("Nonaktif","ok"))}${kv("Dipaksa env",m.forced_by_env?"Ya (MAINTENANCE_MODE)":"Tidak")}${kv("Pesan",esc(m.message||"(bawaan)"))}${kv("Retry-After",num(m.retry_after)+" detik")}</div>${m.forced_by_env?`<div class="msg">Maintenance dipaksa lewat environment dan tidak bisa dimatikan dari sini.</div>`:""}<button class="btn" data-act="maint-set" data-en="${m.enabled?1:0}" data-msg="${esc(m.message||"")}" data-retry="${esc(m.retry_after)}"><i class="fa-solid fa-screwdriver-wrench"></i> Atur maintenance</button></div><div class="card"><h3>Perilaku</h3><p class="mut">Saat aktif, semua endpoint selain <code>/health</code> dan <code>/admin</code> menjawab 503 dengan header Retry-After. IP di <code>MAINTENANCE_ALLOW_IPS</code> tetap lolos. Login OTP dan refresh token dihentikan sementara, sesi aktif tidak dicabut. Perubahan berlaku maksimal 5 detik.</p></div>`;
+}catch(e){fail(el,e,load)}
+};
+load();
+}
+async function setMaintenance(en,msg,retry){
+const v=await ask({title:"Atur maintenance",fields:[{name:"enabled",label:"Aktifkan mode maintenance",type:"checkbox",value:!en},{name:"message",label:"Pesan",value:msg,placeholder:"Pemeliharaan terjadwal"},{name:"retry_after",label:"Retry-After (detik)",type:"number",min:1,max:86400,value:retry}],ok:"Terapkan"});
+if(!v)return;
+const body={enabled:v.enabled};
+if(v.message)body.message=v.message;
+if(v.retry_after!==null)body.retry_after=v.retry_after;
+if(await guard(()=>api("POST","/admin/maintenance",{body}))){toast(v.enabled?"Maintenance diaktifkan":"Maintenance dimatikan");vMaintenance()}
+}
+
+async function vProviders(){
+$("#content").innerHTML=`<div class="bar"><h1>Router provider</h1><div class="row"><button class="btn ghost" data-act="wa-manual"><i class="fa-brands fa-whatsapp"></i> Blokir/buka nomor</button><button class="btn ghost" data-act="retry"><i class="fa-solid fa-rotate"></i></button></div></div><div id="pBody">${spin}</div>`;
+const el=$("#pBody");
+const load=async()=>{
+el.innerHTML=spin;
+try{
+const r=await api("GET","/admin/providers");
+const d=r.data;
+const prov=d.providers.slice().sort((a,b)=>Number(b.configured)-Number(a.configured)||a.name.localeCompare(b.name));
+el.innerHTML=`<div class="card"><h3>Provider</h3><p class="sub">Provider tanpa API key di environment otomatis dilewati. Circuit breaker menonaktifkan provider yang gagal berulang selama 5 menit.</p><div class="tw"><table><thead><tr><th>Nama</th><th>Jenis</th><th>Konfigurasi</th><th>Circuit</th><th>Sukses terakhir</th><th>Error terakhir</th><th></th></tr></thead><tbody>${prov.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.kinds.join(", "))}</td><td>${p.configured?badge("siap","ok"):badge("kosong")}</td><td>${p.circuit_open?badge("terbuka","err"):badge("tertutup","ok")}</td><td>${esc(epoch(p.last_ok))}</td><td class="sub">${esc(p.last_error||"-")}</td><td>${p.circuit_open?`<button class="btn ghost sm" data-act="circuit" data-n="${esc(p.name)}">Reset</button>`:""}</td></tr>`).join("")}</tbody></table></div></div>
+<div class="card"><h3>Urutan per jenis</h3>${Object.keys(d.orders).map(k=>`<div style="margin-bottom:12px"><div class="bar" style="margin-bottom:4px"><b>${esc(k)}</b><span class="row"><button class="btn ghost sm" data-act="order-edit" data-k="${esc(k)}" data-o="${esc(d.orders[k].join(", "))}"><i class="fa-solid fa-pen"></i> Ubah</button><button class="btn ghost sm" data-act="order-reset" data-k="${esc(k)}">Reset</button></span></div><div class="chips">${d.orders[k].map((n,i)=>`<span class="chip">${i+1}. ${esc(n)}</span>`).join("")}</div></div>`).join("")}</div>
+<div class="card"><h3>Sesi WhatsApp (sidecar)</h3>${d.wa_sessions.length?`<div class="tw"><table><thead><tr><th>ID</th><th>Status</th><th></th></tr></thead><tbody>${d.wa_sessions.map(s=>`<tr><td class="mono">${esc(s.id)}</td><td>${badge(s.status,s.status==="healthy"?"ok":s.status==="limited"?"warn":"err")}</td><td><button class="btn ghost sm" data-act="wa" data-p="sidecar" data-n="${esc(s.id)}" data-a="block">Blokir</button> <button class="btn ghost sm" data-act="wa" data-p="sidecar" data-n="${esc(s.id)}" data-a="unblock">Buka</button></td></tr>`).join("")}</tbody></table></div>`:empty("Sidecar tidak terhubung atau belum dikonfigurasi.")}</div>`;
+}catch(e){fail(el,e,load)}
+};
+retryFn=load;
+load();
+}
+async function waAction(p,n,a,minutes){
+const body=a==="block"?{minutes:minutes||1440}:undefined;
+if(await guard(()=>api("POST","/admin/wa/"+p+"/"+encodeURIComponent(n)+"/"+a,{body}))){toast(a==="block"?"Nomor diblokir":"Nomor dibuka");if(retryFn)retryFn()}
+}
+
+async function vSchema(){
+$("#content").innerHTML=`<div class="bar"><h1>Schema database</h1></div><div id="scBody">${spin}</div>`;
+const el=$("#scBody");
+const load=async()=>{
+el.innerHTML=spin;
+try{
+const res=await Promise.all([api("GET","/admin/schema/info"),api("GET","/admin/schema/tables")]);
+const i=res[0].data,t=res[1].data.tables;
+el.innerHTML=`<div class="kpis"><div class="kpi"><small>Dialek</small><b>${esc(i.dialect)}</b><span>${esc(i.driver)}</span></div><div class="kpi"><small>Versi engine</small><b>${esc(i.engine_version)}</b></div><div class="kpi"><small>Jumlah tabel</small><b>${num(i.table_count)}</b></div><div class="kpi"><small>Ukuran database</small><b>${esc(bytes(i.database_size_bytes))}</b></div></div><div class="tw"><table><thead><tr><th>Tabel</th><th>Baris</th><th>Ukuran</th></tr></thead><tbody>${t.map(x=>`<tr class="clk" data-act="table" data-n="${esc(x.name)}"><td class="mono"><b>${esc(x.name)}</b></td><td>${num(x.rows)}</td><td>${esc(bytes(x.size_bytes))}</td></tr>`).join("")}</tbody></table></div>`;
+}catch(e){fail(el,e,load)}
+};
+load();
+}
+async function openTable(name){
+openDetail("Tabel "+name,spin);
+try{
+const r=await api("GET","/admin/schema/tables/"+encodeURIComponent(name));
+const d=r.data;
+$("#detB").innerHTML=`<div class="kv">${kv("Baris",num(d.rows))}${kv("Ukuran",esc(bytes(d.size_bytes)))}</div><h3>Kolom</h3><div class="tw"><table><thead><tr><th>Nama</th><th>Tipe</th><th>Null</th><th>Default</th></tr></thead><tbody>${d.columns.map(c=>`<tr><td class="mono">${esc(c.name)}${c.primary_key?" "+badge("PK","ac"):""}</td><td>${esc(c.type)}</td><td>${c.nullable?"ya":"tidak"}</td><td class="sub">${esc(c.default||"-")}</td></tr>`).join("")}</tbody></table></div><h3>Index</h3>${d.indexes.length?`<div class="tw"><table><thead><tr><th>Nama</th><th>Kolom</th><th>Unik</th></tr></thead><tbody>${d.indexes.map(x=>`<tr><td class="mono">${esc(x.name)}</td><td>${esc((x.columns||[]).join(", "))}</td><td>${x.unique?"ya":"tidak"}</td></tr>`).join("")}</tbody></table></div>`:empty("Tidak ada index.")}<h3>Foreign key</h3>${d.foreign_keys.length?`<div class="tw"><table><thead><tr><th>Kolom</th><th>Mengacu ke</th></tr></thead><tbody>${d.foreign_keys.map(x=>`<tr><td>${esc(x.columns.join(", "))}</td><td>${esc(x.references)}(${esc(x.referred_columns.join(", "))})</td></tr>`).join("")}</tbody></table></div>`:empty("Tidak ada foreign key.")}`;
+}catch(e){fail($("#detB"),e,()=>openTable(name))}
+}
+
+async function vMonitor(){
+$("#content").innerHTML=`<div class="bar"><h1>Monitor database</h1><div class="row"><label class="chk" style="margin:0"><input type="checkbox" id="mAuto" checked> Auto refresh 10 detik</label><button class="btn ghost" id="mNow"><i class="fa-solid fa-rotate"></i></button></div></div><div id="moBody">${spin}</div>`;
+const el=$("#moBody");
+const load=async(quiet)=>{
+if(!quiet)el.innerHTML=spin;
+try{
+const r=await api("GET","/admin/monitor/db");
+const d=r.data;
+const pool=Object.entries(d.pool||{}).map(([k,v])=>`<div class="kpi"><small>pool.${esc(k)}</small><b>${esc(v===null||v===undefined?"-":v)}</b></div>`).join("");
+el.innerHTML=`<div class="kpis"><div class="kpi"><small>Reachability</small><b>${d.reachable?"Ya":"Tidak"}</b></div><div class="kpi"><small>Waktu query</small><b>${esc(d.query_ms)} ms</b></div><div class="kpi"><small>Ukuran database</small><b>${esc(bytes(d.database_size_bytes))}</b></div><div class="kpi"><small>Redis</small><b>${esc(d.redis.backend)}</b><span>${d.redis.ok?"sehat":"bermasalah"} · ${esc(d.redis.response_time_ms)} ms</span></div>${pool}</div>
+<div class="card"><h3>Slow query (&gt; ${num(d.slow_query_threshold_ms)} ms)</h3>${d.slow_queries.length?`<div class="tw"><table><thead><tr><th>Waktu</th><th>ms</th><th>Statement</th></tr></thead><tbody>${d.slow_queries.map(x=>`<tr><td>${esc(dt(x.at))}</td><td>${esc(x.ms)}</td><td class="sub mono">${esc(x.statement)}</td></tr>`).join("")}</tbody></table></div>`:empty("Tidak ada slow query.")}</div>
+<div class="card"><h3>Pemakaian index (PostgreSQL)</h3>${d.index_usage.length?`<div class="tw"><table><thead><tr><th>Tabel</th><th>Index</th><th>Scan</th></tr></thead><tbody>${d.index_usage.map(x=>`<tr><td>${esc(x.table)}</td><td class="mono">${esc(x.index)}</td><td>${num(x.scans)}</td></tr>`).join("")}</tbody></table></div>`:empty("Statistik index hanya tersedia di PostgreSQL.")}</div>`;
+}catch(e){if(!quiet)fail(el,e,()=>load(false))}
+};
+$("#mNow").addEventListener("click",()=>load(false));
+const arm=()=>{
+if(timer){clearInterval(timer);timer=null}
+if($("#mAuto").checked)timer=setInterval(()=>load(true),10000);
+};
+$("#mAuto").addEventListener("change",arm);
+await load(false);
+arm();
+}
+
+const ROUTES={
+dashboard:["Dasbor","fa-gauge-high",vDashboard],
+users:["Pengguna","fa-users",vUsers],
+sessions:["Sesi","fa-laptop-mobile",vSessions],
+tenants:["Tenant","fa-building",vTenants],
+iprules:["Aturan IP","fa-shield-halved",vIpRules],
+audit:["Audit log","fa-clipboard-list",vAudit],
+alerts:["Alert dan SIEM","fa-bell",vAlerts],
+providers:["Provider","fa-route",vProviders],
+maintenance:["Maintenance","fa-screwdriver-wrench",vMaintenance],
+schema:["Schema","fa-database",vSchema],
+monitor:["Monitor DB","fa-heart-pulse",vMonitor]
+};
+const LOADERS={users:()=>loadUsers(),sessions:()=>loadSessions(),audit:()=>loadAudit(),tenants:()=>loadTenantList()};
+
+function buildNav(){
+$("#nav").innerHTML=`<div class="nb"><span class="logo"><i class="fa-solid fa-user-shield"></i></span>Caca Admin</div>`+Object.entries(ROUTES).map(([k,v])=>`<a href="#${k}" data-id="${k}"><i class="fa-solid ${v[1]}"></i>${esc(v[0])}</a>`).join("");
+}
+function route(){
+if(!token)return;
+if(timer){clearInterval(timer);timer=null}
+retryFn=null;
+const name=location.hash.slice(1);
+const key=ROUTES[name]?name:"dashboard";
+$$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.id===key));
+$("#pageTitle").textContent=ROUTES[key][0];
+closeNav();
+window.scrollTo(0,0);
+ROUTES[key][2]();
+}
+function openNav(){$("#nav").classList.add("open");$("#scrim").classList.add("on")}
+function closeNav(){$("#nav").classList.remove("open");$("#scrim").classList.remove("on")}
+
+function showLogin(msg){
+$("#app").classList.add("hide");
+$("#login").classList.remove("hide");
+$("#lBase").value=ls.get("caca.admin.base","");
+$("#lBase").placeholder=defaultBase();
+const box=$("#loginErr");
+box.textContent=msg||"";
+box.classList.toggle("hide",!msg);
+}
+function showApp(){
+$("#login").classList.add("hide");
+$("#app").classList.remove("hide");
+buildNav();
+route();
+}
+function armExpiry(seconds){
+if(expiryTimer)clearTimeout(expiryTimer);
+expiryTimer=setTimeout(()=>forceLogout("Sesi admin berakhir, silakan masuk lagi."),Math.max(seconds-5,1)*1000);
+}
+function forceLogout(msg){
+if(!token&&$("#app").classList.contains("hide"))return;
+token="";
+ss.del("caca.admin.token");
+ss.del("caca.admin.exp");
+if(expiryTimer){clearTimeout(expiryTimer);expiryTimer=null}
+if(timer){clearInterval(timer);timer=null}
+finishAsk(null);
+closeDetail();
+ST.tenants=null;
+showLogin(msg);
+}
+$("#loginForm").addEventListener("submit",async ev=>{
+ev.preventDefault();
+const btn=$("#loginBtn");
+const b=$("#lBase").value.trim();
+if(b&&!/^https?:\/\/[^\s/]+/i.test(b)){showLogin("Base URL tidak valid. Gunakan https://domain-anda");return}
+ls.set("caca.admin.base",b);
+btn.disabled=true;
+btn.innerHTML=`<i class="fa-solid fa-spinner fa-spin"></i> Memproses`;
+try{
+const r=await api("POST","/admin/login",{anon:true,body:{email:$("#lEmail").value.trim(),password:$("#lPass").value}});
+token=r.data.access_token;
+ss.set("caca.admin.token",token);
+ss.set("caca.admin.exp",String(Date.now()+r.data.expires_in*1000));
+armExpiry(r.data.expires_in);
+$("#lPass").value="";
+showApp();
+}catch(e){
+showLogin(errMsg(e));
+}finally{
+btn.disabled=false;
+btn.textContent="Masuk";
+}
+});
+
+document.addEventListener("submit",ev=>{
+const f=ev.target.closest("form[data-filter]");
+if(!f)return;
+ev.preventDefault();
+const v=f.dataset.filter;
+Array.from(f.elements).forEach(el=>{if(el.name)S[v][el.name]=el.type==="checkbox"?el.checked:el.value.trim()});
+S[v].page=1;
+LOADERS[v]();
+});
+
+const ACTS={
+"nav-open":()=>openNav(),
+"nav-close":()=>closeNav(),
+"close-detail":()=>closeDetail(),
+retry:()=>{if(retryFn)retryFn()},
+copy:el=>copyText(el.dataset.v),
+theme:()=>{
+const root=document.documentElement;
+const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+root.setAttribute("data-theme",next);
+ls.set("caca.admin.theme",next);
+},
+logout:async()=>{
+if(!await confirmBox("Keluar","Token admin akan dicabut.","Keluar"))return;
+try{await api("POST","/admin/logout")}catch(e){}
+forceLogout("");
+},
+settings:async()=>{
+const v=await ask({title:"Pengaturan",fields:[{name:"base",label:"Base URL API",value:ls.get("caca.admin.base",""),placeholder:defaultBase(),hint:"Kosongkan untuk memakai origin halaman ini."}]});
+if(!v)return;
+if(v.base&&!/^https?:\/\/[^\s/]+/i.test(v.base)){toast("Base URL tidak valid","err");return}
+ls.set("caca.admin.base",v.base);
+ST.tenants=null;
+toast("Pengaturan disimpan");
+route();
+},
+pg:el=>{S[el.dataset.v].page=Number(el.dataset.p);LOADERS[el.dataset.v]()},
+user:el=>openUser(el.dataset.id),
+uact:el=>userAct(el.dataset.id,el.dataset.a),
+"user-sessions":el=>{S.sessions={page:1,tenant_id:"",user_id:el.dataset.id,active_only:true};closeDetail();if(location.hash==="#sessions")route();else location.hash="#sessions"},
+"user-audit":el=>{S.audit={page:1,tenant_id:"",user_id:el.dataset.id,event:"",ip:"",since:"",until:""};closeDetail();if(location.hash==="#audit")route();else location.hash="#audit"},
+"sess-revoke":async el=>{
+if(!await confirmBox("Cabut sesi","Perangkat ini akan logout.","Cabut",true))return;
+if(await guard(()=>api("DELETE","/admin/sessions/"+encodeURIComponent(el.dataset.id)))){toast("Sesi dicabut");loadSessions()}
+},
+tenant:el=>openTenant(el.dataset.id),
+"tenant-new":()=>newTenant(),
+"tenant-edit":el=>editTenant(el.dataset.id),
+"tenant-rotate":el=>rotateTenant(el.dataset.id),
+"tenant-users":el=>{S.users={page:1,q:"",status:"",role:"",tenant_id:el.dataset.id};closeDetail();location.hash="#users";if(location.hash==="#users")route()},
+"tenant-audit":el=>{S.audit={page:1,tenant_id:el.dataset.id,user_id:"",event:"",ip:"",since:"",until:""};closeDetail();location.hash="#audit";if(location.hash==="#audit")route()},
+"ip-new":()=>newIpRule(),
+"ip-del":async el=>{
+if(!await confirmBox("Hapus aturan IP","Aturan akan dihapus.","Hapus",true))return;
+if(await guard(()=>api("DELETE","/admin/ip-rules/"+encodeURIComponent(el.dataset.id)))){toast("Aturan dihapus");loadIpRules()}
+},
+"audit-row":el=>{
+const x=auditRows[Number(el.dataset.i)];
+if(x)openDetail("Event "+x.event,`<div class="kv">${kv("Waktu",esc(dt(x.created_at)))}${kv("Tenant",esc(x.tenant_id?tname(x.tenant_id):"-"))}${kv("User",esc(x.user_id))}${kv("IP",esc(x.ip))}${kv("Request ID",esc(x.request_id))}${kv("ID",esc(x.id))}</div><h4 class="mut">Detail</h4><pre class="pre">${esc(JSON.stringify(x.details,null,2))}</pre>`);
+},
+"audit-export":()=>exportAudit(),
+"siem-test":async()=>{
+const r=await guard(()=>api("POST","/admin/siem/test"));
+if(r)info(r.data.delivered?"SIEM berhasil":"SIEM gagal","Provider: "+r.data.provider+(r.data.delivered?". Event uji terkirim.":". Pengiriman ditolak, periksa API key dan URL."));
+},
+"maint-set":el=>setMaintenance(el.dataset.en==="1",el.dataset.msg,Number(el.dataset.retry)||null),
+circuit:async el=>{
+if(await guard(()=>api("POST","/admin/providers/"+encodeURIComponent(el.dataset.n)+"/circuit/reset"))){toast("Circuit breaker direset");if(retryFn)retryFn()}
+},
+"order-edit":async el=>{
+const v=await ask({title:"Urutan "+el.dataset.k,message:"Nama provider dipisah koma. Provider tanpa API key otomatis dilewati.",fields:[{name:"order",label:"Urutan",type:"textarea",rows:4,value:el.dataset.o,required:true}]});
+if(!v)return;
+if(await guard(()=>api("PUT","/admin/providers/"+el.dataset.k+"/order",{body:{order:csv(v.order)}}))){toast("Urutan disimpan");if(retryFn)retryFn()}
+},
+"order-reset":async el=>{
+if(!await confirmBox("Reset urutan","Kembali ke env atau default.","Reset"))return;
+if(await guard(()=>api("DELETE","/admin/providers/"+el.dataset.k+"/order"))){toast("Urutan direset");if(retryFn)retryFn()}
+},
+wa:async el=>{
+const a=el.dataset.a;
+if(a==="block"){
+const v=await ask({title:"Blokir nomor "+el.dataset.n,fields:[{name:"minutes",label:"Durasi (menit)",type:"number",min:1,max:43200,value:1440,required:true}],ok:"Blokir",danger:true});
+if(v)waAction(el.dataset.p,el.dataset.n,a,v.minutes);
+}else waAction(el.dataset.p,el.dataset.n,a);
+},
+"wa-manual":async()=>{
+const v=await ask({title:"Blokir atau buka nomor WhatsApp",fields:[{name:"provider",label:"Provider",type:"select",options:["sidecar","meta"],value:"sidecar"},{name:"number",label:"ID nomor atau sesi",required:true},{name:"action",label:"Aksi",type:"select",options:[["block","Blokir"],["unblock","Buka blokir"]],value:"block"},{name:"minutes",label:"Durasi blokir (menit)",type:"number",min:1,max:43200,value:1440}]});
+if(v)waAction(v.provider,v.number,v.action,v.minutes);
+},
+table:el=>openTable(el.dataset.n)
+};
+document.addEventListener("click",ev=>{
+const el=ev.target.closest("[data-act]");
+if(!el)return;
+if(el.tagName==="A")ev.preventDefault();
+const fn=ACTS[el.dataset.act];
+if(fn)fn(el);
+});
+window.addEventListener("hashchange",route);
+
+document.documentElement.setAttribute("data-theme",ls.get("caca.admin.theme",window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+if(token){
+const exp=Number(ss.get("caca.admin.exp","0"));
+if(exp&&exp>Date.now()){armExpiry((exp-Date.now())/1000);showApp()}
+else forceLogout("");
+}else showLogin("");
+</script>
+</body>
+</html>
