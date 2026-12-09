@@ -232,13 +232,16 @@ def auto_block(ip: str, minutes: int, reason: str) -> bool:
             return False
     except ValueError:
         return False
+    if ip_rules_stale():
+        load_ip_rules()
     if ip_decision(ip) is not None:
         return False
     with SessionLocal() as db:
         db.add(IpRule(ip=ip, kind="block", reason=reason[:200], auto=True, expires_at=utcnow() + timedelta(minutes=minutes)))
         write_audit(db, None, None, "ip_auto_blocked", None, {"ip_fp": fingerprint(ip), "minutes": minutes})
         db.commit()
-    invalidate_ip_rules()
+
+    load_ip_rules()
     return True
 
 
