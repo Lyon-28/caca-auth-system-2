@@ -384,6 +384,8 @@ def revoke_all_sessions(db: DbSession, user_id: str, tenant_id: str, reason: str
     ).all()
     for sess in sessions:
         revoke_session(db, sess, reason)
+
+    db.flush()
     return len(sessions)
 
 
@@ -441,8 +443,6 @@ def get_auth(
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise unauthorized("missing_token", "Authorization header with a Bearer token is required")
     payload = decode_access_token(credentials.credentials)
-    if cache.get(f"bl:jti:{payload['jti']}") or cache.get(f"bl:sid:{payload['sid']}"):
-        raise unauthorized("token_revoked", "Access token has been revoked")
     tenant = db.get(Tenant, payload["tid"])
     if tenant is None or tenant.client_id != payload["aud"]:
         raise unauthorized("invalid_token", "Access token is invalid")
@@ -458,6 +458,8 @@ def get_auth(
         raise AppError(403, "account_blocked", "This account has been blocked")
     if user.status == "disabled":
         raise AppError(403, "account_disabled", "This account has been deactivated")
+    if cache.get(f"bl:jti:{payload['jti']}") or cache.get(f"bl:sid:{payload['sid']}"):
+        raise unauthorized("token_revoked", "Access token has been revoked")
     enforce_rate_limit("user", user.id, settings.rate_user)
     request.state.user_id = user.id
     request.state.tenant_id = tenant.id
