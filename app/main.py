@@ -266,6 +266,133 @@ def health_redis(request: Request):
     return ok(request, {"status": "ok", **result})
 
 
+def parse_rate(value: str) -> dict:
+    try:
+        limit, window = value.split("/", 1)
+        return {"limit": int(limit), "window_seconds": int(window)}
+    except (ValueError, AttributeError):
+        return {"raw": value}
+
+
+_endpoint_index: dict | None = None
+
+
+def endpoint_index() -> dict:
+    global _endpoint_index
+    if _endpoint_index is not None:
+        return _endpoint_index
+    groups: dict[str, list] = {}
+    for path, operations in app.openapi().get("paths", {}).items():
+        if path == "/":
+            continue
+        for method, operation in operations.items():
+            tag = (operation.get("tags") or ["other"])[0]
+            groups.setdefault(tag, []).append(
+                {
+                    "method": method.upper(),
+                    "path": path,
+                    "summary": operation.get("summary", ""),
+                    "auth": bool(operation.get("security")),
+                }
+            )
+    _endpoint_index = {
+        "total": sum(len(items) for items in groups.values()),
+        "groups": {tag: {"count": len(items), "endpoints": items} for tag, items in sorted(groups.items())},
+    }
+    return _endpoint_index
+
+
+@app.api_route("/", methods=["GET", "HEAD"], tags=["meta"])
+async def root(request: Request):
+    maintenance = await maintenance_enabled()
+    base = (settings.app_base_url or str(request.base_url)).rstrip("/")
+    return ok(
+        request,
+        {
+            "service": {
+                "name": settings.app_name,
+                "description": "Authentication & identity service: password, OTP, magic link, social login, passkey, QR, Telegram, MFA, and SSO (OIDC provider)",
+                "version": settings.app_version,
+                "environment": settings.app_env,
+                "mode": settings.mode,
+                "status": "maintenance" if maintenance else "ok",
+                "base_url": base,
+            },
+            "server": {
+                "time": utcnow().isoformat(),
+                "uptime_seconds": int(time.time() - STARTED_AT),
+            },
+            "docs": {
+                "swagger": "/docs",
+                "redoc": "/redoc",
+                "openapi": "/openapi.json",
+                "guide": "/static/docs.html",
+                "dashboard": "/static/dashboard.html",
+            },
+            "health": {
+                "app": "/health",
+                "database": "/health/db",
+                "redis": "/health/redis",
+            },
+            "auth": {
+                "scheme": "Bearer",
+                "token_type": "JWT",
+                "header": "Authorization: Bearer <access_token>",
+                "issuer": settings.jwt_issuer,
+                "client_id_header": "X-Client-ID" if settings.mode == "saas" else None,
+                "client_id_required": settings.mode == "saas",
+                "access_token_ttl_seconds": settings.access_token_ttl_minutes * 60,
+                "refresh_token_ttl_seconds": settings.refresh_token_ttl_days * 86400,
+                "session_max_days": settings.session_max_days,
+                "login_methods": [
+                    "password",
+                    "whatsapp_otp",
+                    "sms_otp",
+                    "email_otp",
+                    "magic_link",
+                    "google",
+                    "github",
+                    "passkey",
+                    "qr",
+                    "telegram",
+                    "telegram_bot",
+                    "anonymous",
+                    "sso",
+                ],
+                "mfa_methods": ["totp", "backup_code", "email", "whatsapp", "sms", "telegram"],
+                "oidc_discovery": "/sso/{tenant_slug}/.well-known/openid-configuration",
+            },
+            "quick_start": [
+                {"step": "Register", "method": "POST", "path": "/auth/register"},
+                {"step": "Login", "method": "POST", "path": "/auth/login"},
+                {"step": "Get profile", "method": "GET", "path": "/users/me", "auth": True},
+                {"step": "Refresh token", "method": "POST", "path": "/auth/refresh"},
+                {"step": "Logout", "method": "POST", "path": "/auth/logout", "auth": True},
+            ],
+            "rate_limits": {
+                "login_per_ip": parse_rate(settings.rate_login_ip),
+                "login_per_identifier": parse_rate(settings.rate_login_identifier),
+                "register_per_ip": parse_rate(settings.rate_register_ip),
+                "refresh_per_ip": parse_rate(settings.rate_refresh_ip),
+                "general": parse_rate(settings.rate_general),
+                "per_user": parse_rate(settings.rate_user),
+                "sensitive": parse_rate(settings.rate_sensitive),
+            },
+            "otp": {
+                "ttl_seconds": settings.otp_ttl_seconds,
+                "resend_seconds": settings.otp_resend_seconds,
+                "max_attempts_per_code": settings.otp_max_attempts_per_code,
+            },
+            "conventions": {
+                "success": {"success": True, "data": {}, "meta": {"request_id": "..."}},
+                "error": {"success": False, "error": {"code": "...", "message": "...", "details": {}, "request_id": "..."}},
+                "request_id_header": "X-Request-ID",
+            },
+            "endpoints": endpoint_index(),
+        },
+    )
+
+
 guard = [Depends(quota_guard)]
 app.include_router(auth.router, dependencies=guard)
 app.include_router(login_methods.router, dependencies=guard)
