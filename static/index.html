@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Caca Auth API</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<style>
+:root{--bg:#f3f5f4;--sf:#fff;--tx:#13201d;--mu:#5d6b67;--bd:#dde3e1;--ac:#0e9384;--ac2:#d8f1ed;--code:#101917;--get:#0e9384;--post:#4f5bd5;--put:#8b4fd5;--patch:#c98a12;--delete:#d23b4c;--r:16px;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1312;--sf:#131d1b;--tx:#e6efec;--mu:#8fa19c;--bd:#22302d;--ac:#2cc4b2;--ac2:#123430;--code:#0a100f}}
+:root[data-theme=dark]{--bg:#0c1312;--sf:#131d1b;--tx:#e6efec;--mu:#8fa19c;--bd:#22302d;--ac:#2cc4b2;--ac2:#123430;--code:#0a100f}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+a{color:var(--ac)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+header .w{display:flex;align-items:center;gap:10px;height:58px}
+.logo{font-weight:800;font-size:19px;display:flex;gap:8px;align-items:center;margin-right:auto}
+.logo i{color:var(--ac)}
+.ib{border:1px solid var(--bd);background:var(--sf);border-radius:11px;height:38px;min-width:38px;padding:0 11px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--tx);font-size:14px}
+.ib:hover{border-color:var(--ac)}
+.hero{padding:44px 0 26px;display:grid;gap:26px}
+.hero h1{font-size:clamp(38px,9vw,76px);line-height:.95;font-weight:800;letter-spacing:-.03em}
+.hero p{color:var(--mu);max-width:56ch;margin-top:14px;font-size:17px}
+.st{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--ac2);color:var(--ac);font-size:14px;font-weight:600;margin-bottom:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:p 2s infinite}
+@keyframes p{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.term{background:var(--code);color:#cfe3de;border-radius:var(--r);padding:18px;font:13px/1.7 var(--m);overflow-x:auto}
+.term b{color:#2cc4b2;font-weight:600}.term .k{color:#7f948f}
+@media(min-width:860px){.hero{grid-template-columns:1.25fr 1fr;align-items:end}}
+section{padding:26px 0}
+h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+h2 small{font-size:14px;color:var(--mu);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border:1px solid var(--bd);border-radius:99px;background:var(--sf);font-size:14px;display:inline-flex;gap:7px;align-items:center}
+.chip i{color:var(--ac)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px}
+.box h3{font-size:15px;color:var(--mu);font-weight:600;margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--bd);font-size:14px}.kv:last-child{border:0}
+.kv span:last-child{font-family:var(--m);font-size:13px;text-align:right}
+ol.qs{list-style:none;padding:0;display:grid;gap:8px;counter-reset:s}
+ol.qs li{counter-increment:s;display:flex;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 14px}
+ol.qs li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.mth{font:600 11px var(--m);padding:3px 7px;border-radius:6px;color:#fff;min-width:56px;text-align:center;flex:none}
+.GET{background:var(--get)}.POST{background:var(--post)}.PUT{background:var(--put)}.PATCH{background:var(--patch)}.DELETE{background:var(--delete)}
+code.p{font-family:var(--m);font-size:13px;word-break:break-all}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools input,.tools select{height:42px;border:1px solid var(--bd);border-radius:11px;background:var(--sf);padding:0 12px;flex:1 1 180px}
+.grp{margin-top:18px}.grp h4{font-size:17px;margin-bottom:8px;text-transform:capitalize}
+.ep{background:var(--sf);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.ep>button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:11px 14px;width:100%;box-sizing:border-box}
+.ep .sm{color:var(--mu);font-size:13px;margin-left:auto;text-align:right}
+.ep .lk{color:var(--patch);font-size:12px}
+.ep .bd{display:none;border-top:1px solid var(--bd);padding:12px 14px}
+.ep.open .bd{display:block}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:8px}
+.tabs button{border:1px solid var(--bd);background:none;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.cw{position:relative}.cw pre{border-radius:12px;margin:0!important;font-size:12.5px!important;max-height:340px}
+.cp{position:absolute;top:8px;right:8px;background:#ffffff1a;border:0;color:#fff;border-radius:8px;height:30px;width:30px;cursor:pointer}
+.act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border:0;background:var(--ac);color:#fff;border-radius:11px;height:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.btn.g{background:var(--ac2);color:var(--ac)}
+#toasts{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:grid;gap:8px;z-index:60;width:min(92vw,380px)}
+.toast{background:var(--tx);color:var(--bg);padding:11px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;font-size:14px;animation:up .25s ease}
+.toast.err i{color:#ff7a88}.toast i{color:#2cc4b2}
+@keyframes up{from{transform:translateY(10px);opacity:0}}
+.mod{position:fixed;inset:0;background:#0009;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.mod.on{display:flex}
+.sheet{background:var(--sf);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.mod{align-items:center}.sheet{border-radius:20px}}
+.sheet label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+.sheet input,.sheet textarea{width:100%;border:1px solid var(--bd);border-radius:10px;background:var(--bg);padding:9px 11px;font-family:var(--m);font-size:13px}
+.res{margin-top:12px}.res pre{max-height:300px}
+footer{padding:30px 0 40px;color:var(--mu);font-size:14px;text-align:center}
+.sk{color:var(--mu)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="logo"><i class="fa-solid fa-shield-halved"></i>Caca Auth</div>
+<a class="ib" href="/docs" title="Swagger"><i class="fa-solid fa-book"></i><span class="hm">Docs</span></a>
+<button class="ib" id="tok" title="Set access token"><i class="fa-solid fa-key"></i></button>
+<button class="ib" id="thm" title="Ganti tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+</div></header>
+
+<main class="w">
+<div class="hero">
+<div>
+<div class="st" id="st"><span class="dot"></span><span>Memeriksa…</span></div>
+<h1 id="nm">Caca Auth API</h1>
+<p id="ds">Layanan autentikasi &amp; identitas.</p>
+</div>
+<div class="term" id="hl"><span class="k">$ curl /health</span><br>menghubungi server…</div>
+</div>
+
+<section><h2>Metode login</h2><div class="chips" id="lm"></div></section>
+<section><h2>MFA</h2><div class="chips" id="mf"></div></section>
+<section><h2>Mulai cepat</h2><ol class="qs" id="qs"></ol></section>
+<section><h2>Konfigurasi</h2><div class="grid" id="cf"></div></section>
+
+<section id="endpoints">
+<h2>Endpoint <small id="tt"></small></h2>
+<div class="tools">
+<input id="q" type="search" placeholder="Cari path atau nama…" aria-label="Cari endpoint">
+<select id="fg" aria-label="Grup"><option value="">Semua grup</option></select>
+<select id="fm" aria-label="Metode"><option value="">Semua metode</option><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select>
+</div>
+<div id="eps"><p class="sk">Memuat endpoint…</p></div>
+</section>
+</main>
+<footer id="ft">Caca Auth</footer>
+
+<div class="mod" id="mod" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-go.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-dart.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BASE=location.origin;
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
+let D,EP=[];
+
+/* custom alert */
+function toast(msg,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.innerHTML=`<i class="fa-solid ${err?'fa-circle-xmark':'fa-circle-check'}"></i>${esc(msg)}`;$('#toasts').append(t);setTimeout(()=>t.remove(),2600)}
+function modal(html){$('#sheet').innerHTML=html;$('#mod').classList.add('on');document.body.style.overflow='hidden'}
+function close_(){$('#mod').classList.remove('on');document.body.style.overflow=''}
+$('#mod').onclick=e=>{if(e.target.id==='mod'||e.target.closest('[data-x]'))close_()};
+addEventListener('keydown',e=>e.key==='Escape'&&close_());
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Disalin ke clipboard')}catch{toast('Gagal menyalin',1)}}
+
+/* theme */
+const th=store.get('theme');if(th)document.documentElement.dataset.theme=th;
+$('#thm').onclick=()=>{const d=matchMedia('(prefers-color-scheme:dark)').matches,c=document.documentElement.dataset.theme||(d?'dark':'light'),n=c==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set('theme',n);toast('Tema '+(n==='dark'?'gelap':'terang'))};
+
+/* token */
+$('#tok').onclick=()=>{modal(`<h2><i class="fa-solid fa-key"></i>Access token</h2><p class="sk">Dipakai untuk tombol "Coba" dan disisipkan ke contoh kode. Hanya disimpan di browser ini.</p><label>Bearer token</label><textarea id="tv" rows="4">${esc(store.get('tok')||'')}</textarea><div class="act"><button class="btn" id="ts"><i class="fa-solid fa-floppy-disk"></i>Simpan</button><button class="btn g" data-x>Batal</button></div>`);$('#ts').onclick=()=>{store.set('tok',$('#tv').value.trim());close_();toast('Token disimpan');render()}};
+
+/* sample bodies */
+const BODY={'/auth/register':{email:'user@example.com',password:'RahasiaKuat123!',name:'Budi'},'/auth/login':{email:'user@example.com',password:'RahasiaKuat123!'},'/auth/refresh':{refresh_token:'<refresh_token>'},'/auth/logout':{refresh_token:'<refresh_token>'}};
+const bodyOf=e=>['POST','PUT','PATCH'].includes(e.method)?(BODY[e.path]||{}):null;
+
+function snippets(e){
+ const url=BASE+e.path,b=bodyOf(e),js=b?JSON.stringify(b,null,2):'',tk=e.auth?(store.get('tok')?'<ACCESS_TOKEN>':'<ACCESS_TOKEN>'):'',m=e.method;
+ const ind=(s,n)=>s.split('\n').join('\n'+' '.repeat(n));
+ return{
+ cURL:['bash',`curl -X ${m} "${url}"${e.auth?` \\\n  -H "Authorization: Bearer ${tk}"`:''}${b?` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(b)}'`:''}`],
+ JavaScript:['javascript',`const res = await fetch("${url}", {\n  method: "${m}",\n  headers: {${e.auth?`\n    Authorization: "Bearer ${tk}",`:''}${b?'\n    "Content-Type": "application/json",':''}\n  },${b?`\n  body: JSON.stringify(${ind(js,2)}),`:''}\n});\nconst json = await res.json();\nif (!json.success) throw new Error(json.error.message);\nconsole.log(json.data);`],
+ Axios:['javascript',`import axios from "axios";\n\nconst { data } = await axios({\n  method: "${m.toLowerCase()}",\n  url: "${url}",${e.auth?`\n  headers: { Authorization: "Bearer ${tk}" },`:''}${b?`\n  data: ${ind(js,2)},`:''}\n});\nconsole.log(data.data);`],
+ Python:['python',`import requests\n\nres = requests.${m.toLowerCase()}(\n    "${url}",${e.auth?`\n    headers={"Authorization": "Bearer ${tk}"},`:''}${b?`\n    json=${ind(js.replace(/: (true|false|null)/g,(_,v)=>': '+({true:'True',false:'False',null:'None'}[v])),4)},`:''}\n    timeout=15,\n)\ndata = res.json()\nprint(data["data"] if data["success"] else data["error"])`],
+ PHP:['php',`<?php\n$ch = curl_init("${url}");\ncurl_setopt_array($ch, [\n    CURLOPT_CUSTOMREQUEST => "${m}",\n    CURLOPT_RETURNTRANSFER => true,\n    CURLOPT_HTTPHEADER => [${e.auth?`"Authorization: Bearer ${tk}", `:''}"Content-Type: application/json"],${b?`\n    CURLOPT_POSTFIELDS => '${JSON.stringify(b)}',`:''}\n]);\n$data = json_decode(curl_exec($ch), true);\nprint_r($data);`],
+ Go:['go',`req, _ := http.NewRequest("${m}", "${url}", ${b?`strings.NewReader(\`${JSON.stringify(b)}\`)`:'nil'})\n${e.auth?`req.Header.Set("Authorization", "Bearer ${tk}")\n`:''}req.Header.Set("Content-Type", "application/json")\nres, err := http.DefaultClient.Do(req)\nif err != nil { log.Fatal(err) }\ndefer res.Body.Close()\nbody, _ := io.ReadAll(res.Body)\nfmt.Println(string(body))`],
+ Dart:['dart',`final res = await http.${m.toLowerCase()}(\n  Uri.parse("${url}"),\n  headers: {${e.auth?`"Authorization": "Bearer ${tk}", `:''}"Content-Type": "application/json"},${b?`\n  body: jsonEncode(${ind(js,2)}),`:''}\n);\nprint(jsonDecode(res.body));`]};
+}
+
+function codeBlock(e,lang){const s=snippets(e),k=lang||store.get('lang')||'cURL',[pl,src]=s[k];
+ return `<div class="tabs">${Object.keys(s).map(n=>`<button class="${n===k?'on':''}" data-l="${n}">${n}</button>`).join('')}</div><div class="cw"><pre><code class="language-${pl}">${esc(src)}</code></pre><button class="cp" data-c title="Salin"><i class="fa-regular fa-copy"></i></button></div>`}
+
+function render(){
+ const q=$('#q').value.toLowerCase(),g=$('#fg').value,m=$('#fm').value,box=$('#eps');
+ const f=EP.filter(e=>(!g||e.g===g)&&(!m||e.method===m)&&(!q||(e.path+' '+e.summary).toLowerCase().includes(q)));
+ if(!f.length){box.innerHTML='<p class="sk">Tidak ada endpoint yang cocok.</p>';return}
+ const by={};f.forEach(e=>(by[e.g]??=[]).push(e));
+ box.innerHTML=Object.entries(by).map(([n,l])=>`<div class="grp"><h4>${esc(n)} <small class="sk">${l.length}</small></h4>${l.map(e=>`<div class="ep" data-i="${e.i}"><button aria-expanded="false"><span class="mth ${e.method}">${e.method}</span><code class="p">${esc(e.path)}</code><span class="sm">${esc(e.summary)} ${e.auth?'<i class="fa-solid fa-lock lk" title="Butuh token"></i>':''}</span></button><div class="bd"></div></div>`).join('')}</div>`).join('');
+}
+
+$('#eps').onclick=e=>{
+ const ep=e.target.closest('.ep');if(!ep)return;const it=EP[ep.dataset.i],bd=ep.querySelector('.bd');
+ const draw=l=>{bd.innerHTML=codeBlock(it,l)+`<div class="act"><button class="btn" data-t><i class="fa-solid fa-play"></i>Coba</button></div>`;Prism.highlightAllUnder(bd)};
+ if(e.target.closest('.ep>button')){const o=ep.classList.toggle('open');ep.firstElementChild.setAttribute('aria-expanded',o);if(o)draw();return}
+ const t=e.target.closest('[data-l]');if(t){store.set('lang',t.dataset.l);draw(t.dataset.l);return}
+ if(e.target.closest('[data-c]'))return copy(bd.querySelector('code').textContent);
+ if(e.target.closest('[data-t]'))tryIt(it);
+};
+
+function tryIt(e){
+ const ps=[...e.path.matchAll(/\{(\w+)\}/g)].map(x=>x[1]),b=bodyOf(e);
+ modal(`<h2><span class="mth ${e.method}">${e.method}</span><code class="p">${esc(e.path)}</code></h2>${ps.map(p=>`<label>${p}</label><input data-p="${p}" placeholder="${p}">`).join('')}${b?`<label>Body (JSON)</label><textarea id="tb" rows="6">${esc(JSON.stringify(b,null,2))}</textarea>`:''}${e.auth&&!store.get('tok')?'<p class="sk" style="margin-top:10px"><i class="fa-solid fa-triangle-exclamation"></i> Endpoint ini butuh token. Set lewat ikon kunci.</p>':''}<div class="act"><button class="btn" id="go"><i class="fa-solid fa-paper-plane"></i>Kirim</button><button class="btn g" data-x>Tutup</button></div><div class="res" id="rs"></div>`);
+ $('#go').onclick=async()=>{
+  let p=e.path;for(const i of document.querySelectorAll('[data-p]')){if(!i.value)return toast('Isi '+i.dataset.p,1);p=p.replace(`{${i.dataset.p}}`,encodeURIComponent(i.value))}
+  const h={Accept:'application/json'},tk=store.get('tok');if(tk)h.Authorization='Bearer '+tk;
+  let body;if(b){try{body=JSON.stringify(JSON.parse($('#tb').value));h['Content-Type']='application/json'}catch{return toast('JSON tidak valid',1)}}
+  $('#rs').innerHTML='<p class="sk"><i class="fa-solid fa-spinner fa-spin"></i> Mengirim…</p>';const t0=performance.now();
+  try{const r=await fetch(p,{method:e.method,headers:h,body}),tx=await r.text(),ms=Math.round(performance.now()-t0);let out=tx;try{out=JSON.stringify(JSON.parse(tx),null,2)}catch{}
+   $('#rs').innerHTML=`<p><span class="mth ${r.ok?'GET':'DELETE'}">${r.status}</span> <span class="sk">${ms} ms</span></p><div class="cw" style="margin-top:8px"><pre><code class="language-json">${esc(out)}</code></pre></div>`;Prism.highlightAllUnder($('#rs'));toast(r.ok?'Berhasil':'Status '+r.status,!r.ok)}
+  catch(err){$('#rs').innerHTML='';toast('Gagal: '+err.message,1)}
+ };
+}
+['q','fg','fm'].forEach(i=>$('#'+i).addEventListener('input',render));
+
+async function health(){
+ const rows=await Promise.all(['/health','/health/db','/health/redis'].map(async u=>{const t=performance.now();try{const r=await fetch(u);return[u,r.ok,Math.round(performance.now()-t)]}catch{return[u,false,0]}}));
+ $('#hl').innerHTML=rows.map(([u,ok,ms])=>`<span class="k">$ curl ${u}</span><br>${ok?'<b>● ok</b>':'<span style="color:#ff7a88">● gagal</span>'} <span class="k">${ms} ms</span>`).join('<br>');
+}
+
+(async()=>{
+ try{
+  const r=await fetch('/?format=json',{headers:{Accept:'application/json'}});D=(await r.json()).data;
+  const s=D.service,a=D.auth;document.title=s.name;
+  $('#nm').textContent=s.name;$('#ds').textContent=s.description;
+  $('#st').innerHTML=`<span class="dot"></span><span>${s.status==='ok'?'Online':esc(s.status)} · v${esc(s.version)} · ${esc(s.environment)}</span>`;
+  const ic={password:'fa-lock',whatsapp_otp:'fa-brands fa-whatsapp',sms_otp:'fa-comment-sms',email_otp:'fa-envelope',magic_link:'fa-wand-magic-sparkles',google:'fa-brands fa-google',github:'fa-brands fa-github',passkey:'fa-fingerprint',qr:'fa-qrcode',telegram:'fa-brands fa-telegram',telegram_bot:'fa-robot',anonymous:'fa-user-secret',sso:'fa-building-shield',totp:'fa-clock',backup_code:'fa-list-ol',email:'fa-envelope',whatsapp:'fa-brands fa-whatsapp',sms:'fa-comment-sms'};
+  const chip=x=>`<span class="chip"><i class="${(ic[x]||'fa-circle').includes('fa-brands')?ic[x]:'fa-solid '+(ic[x]||'fa-circle')}"></i>${esc(x.replace(/_/g,' '))}</span>`;
+  $('#lm').innerHTML=a.login_methods.map(chip).join('');$('#mf').innerHTML=a.mfa_methods.map(chip).join('');
+  $('#qs').innerHTML=D.quick_start.map(q=>`<li><span class="mth ${q.method}">${q.method}</span><div><b>${esc(q.step)}</b><br><code class="p">${esc(q.path)}</code></div></li>`).join('');
+  const dur=s=>s>=86400?Math.round(s/86400)+' hari':s>=3600?Math.round(s/3600)+' jam':s>=60?Math.round(s/60)+' menit':s+' detik';
+  const kv=o=>Object.entries(o).map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
+  $('#cf').innerHTML=`<div class="box"><h3><i class="fa-solid fa-ticket"></i> Token</h3>${kv({Skema:a.scheme+' '+a.token_type,Issuer:a.issuer,'Access token':dur(a.access_token_ttl_seconds),'Refresh token':dur(a.refresh_token_ttl_seconds),'Sesi maks':a.session_max_days+' hari'})}</div><div class="box"><h3><i class="fa-solid fa-gauge-high"></i> Rate limit</h3>${kv(Object.fromEntries(Object.entries(D.rate_limits).map(([k,v])=>[k.replace(/_/g,' '),v.limit+' / '+dur(v.window_seconds)])))}</div><div class="box"><h3><i class="fa-solid fa-mobile-screen"></i> OTP</h3>${kv({Berlaku:dur(D.otp.ttl_seconds),'Kirim ulang':dur(D.otp.resend_seconds),'Maks percobaan':D.otp.max_attempts_per_code})}</div><div class="box"><h3><i class="fa-solid fa-link"></i> Dokumentasi</h3>${Object.entries(D.docs).map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><a href="${esc(v)}">${esc(v)}</a></div>`).join('')}</div>`;
+  Object.entries(D.endpoints.groups).forEach(([g,v])=>{v.endpoints.forEach(e=>EP.push({...e,g,i:EP.length}));$('#fg').insertAdjacentHTML('beforeend',`<option>${esc(g)}</option>`)});
+  $('#tt').textContent=D.endpoints.total+' endpoint';$('#ft').textContent=`${s.name} v${s.version}`;
+  render();
+ }catch(err){$('#st').innerHTML='<span>Gagal memuat info API</span>';$('#eps').innerHTML='<p class="sk">Tidak bisa memuat daftar endpoint.</p>';toast('Gagal memuat data',1)}
+ health();
+})();
+</script>
+</body>
+</html>
