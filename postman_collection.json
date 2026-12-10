@@ -1,0 +1,362 @@
+{
+  "info": {
+    "name": "Caca Auth API",
+    "description": "Koleksi lengkap endpoint Caca Auth. Isi variabel base_url dan client_id (wajib untuk mode SaaS). Token disimpan otomatis dari respons login, register, refresh, dan admin login.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{access_token}}", "type": "string"}]},
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "var cid = pm.collectionVariables.get('client_id');",
+          "if (cid && !pm.request.headers.has('X-Client-Id')) { pm.request.headers.add({key: 'X-Client-Id', value: cid}); }",
+          "var cap = pm.collectionVariables.get('captcha_token');",
+          "if (cap) { pm.request.headers.upsert({key: 'X-Captcha-Token', value: cap}); }",
+          "if (pm.request.body && pm.request.body.mode === 'raw') { pm.request.headers.upsert({key: 'Content-Type', value: 'application/json'}); }"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "var body = null;",
+          "try { body = pm.response.json(); } catch (e) { body = null; }",
+          "if (body) {",
+          "  var data = body.data || {};",
+          "  var path = pm.request.url.getPath();",
+          "  var set = function (k, v) { if (v !== undefined && v !== null) { pm.collectionVariables.set(k, v); } };",
+          "  if (path.indexOf('/admin/login') === 0) { set('admin_token', data.access_token); }",
+          "  else if (path.indexOf('/sso/') === 0 && path.slice(-6) === '/token') { set('sso_access_token', body.access_token); }",
+          "  else { set('access_token', data.access_token); set('refresh_token', data.refresh_token); }",
+          "  set('session_id', data.session_id);",
+          "  if (data.user) { set('user_id', data.user.id); }",
+          "  if (data.secret && data.secret.key) { set('api_key', data.secret.key); set('group_id', data.group_id); }",
+          "  if (data.qr_id) { set('qr_id', data.qr_id); set('poll_token', data.poll_token); }",
+          "  if (data.identity && data.identity.id) { set('identity_id', data.identity.id); }",
+          "  if (data.webhook && data.webhook.id) { set('webhook_id', data.webhook.id); }",
+          "  if (data.file && data.file.id) { set('file_id', data.file.id); }",
+          "  if (data.tenant && data.tenant.id) { set('tenant_id', data.tenant.id); }",
+          "  if (data.passkey && data.passkey.id) { set('passkey_id', data.passkey.id); }",
+          "  if (data.client && data.client.client_id) { set('oidc_client_id', data.client.client_id); set('oidc_client_secret', data.client_secret); }",
+          "  if (data.token) { set('tg_token', data.token); }",
+          "  if (data.challenge_id) { set('challenge_id', data.challenge_id); }",
+          "  if (data.state) { set('oauth_state', data.state); }",
+          "  if (path.indexOf('/ip-rules') >= 0 && data.id) { set('rule_id', data.id); }",
+          "  if (path.indexOf('/terms') === 0 && data.id) { set('terms_id', data.id); }",
+          "  if (data.terms && data.terms.id) { set('terms_id', data.terms.id); }",
+          "  if (body.error && body.error.details) { set('mfa_token', body.error.details.mfa_token); set('merge_token', body.error.details.merge_token); }",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:7860"},
+    {"key": "client_id", "value": ""},
+    {"key": "captcha_token", "value": ""},
+    {"key": "email", "value": "sinta@example.com"},
+    {"key": "password", "value": "Rahasia#2026"},
+    {"key": "new_password", "value": "PasswordBaru#2026"},
+    {"key": "otp_code", "value": "123456"},
+    {"key": "slug", "value": "default"},
+    {"key": "provider", "value": "google"},
+    {"key": "sso_name", "value": "entra"},
+    {"key": "template_name", "value": "otp"},
+    {"key": "table_name", "value": "users"},
+    {"key": "provider_kind", "value": "email"},
+    {"key": "provider_name", "value": "postmark"},
+    {"key": "wa_provider", "value": "sidecar"},
+    {"key": "wa_number", "value": "wa-1"},
+    {"key": "user_action", "value": "block"},
+    {"key": "telegram_webhook_secret", "value": ""},
+    {"key": "access_token", "value": ""},
+    {"key": "refresh_token", "value": ""},
+    {"key": "admin_token", "value": ""},
+    {"key": "api_key", "value": ""},
+    {"key": "sso_access_token", "value": ""},
+    {"key": "mfa_token", "value": ""},
+    {"key": "merge_token", "value": ""},
+    {"key": "user_id", "value": ""},
+    {"key": "session_id", "value": ""},
+    {"key": "identity_id", "value": ""},
+    {"key": "tenant_id", "value": ""},
+    {"key": "group_id", "value": ""},
+    {"key": "webhook_id", "value": ""},
+    {"key": "file_id", "value": ""},
+    {"key": "passkey_id", "value": ""},
+    {"key": "qr_id", "value": ""},
+    {"key": "poll_token", "value": ""},
+    {"key": "challenge_id", "value": ""},
+    {"key": "oauth_state", "value": ""},
+    {"key": "tg_token", "value": ""},
+    {"key": "request_token", "value": ""},
+    {"key": "terms_id", "value": ""},
+    {"key": "rule_id", "value": ""},
+    {"key": "oidc_client_id", "value": ""},
+    {"key": "oidc_client_secret", "value": ""},
+    {"key": "auth_code", "value": ""},
+    {"key": "code_verifier", "value": ""},
+    {"key": "code_challenge", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "01 Health dan publik",
+      "auth": {"type": "noauth"},
+      "item": [
+        {"name": "Health", "request": {"method": "GET", "url": "{{base_url}}/health"}},
+        {"name": "Health database", "request": {"method": "GET", "url": "{{base_url}}/health/db"}},
+        {"name": "Health Redis", "request": {"method": "GET", "url": "{{base_url}}/health/redis"}},
+        {"name": "Syarat versi aktif", "request": {"method": "GET", "url": "{{base_url}}/terms/current"}},
+        {"name": "Daftar penyedia SSO", "request": {"method": "GET", "url": "{{base_url}}/auth/sso/providers"}}
+      ]
+    },
+    {
+      "name": "02 Autentikasi",
+      "auth": {"type": "noauth"},
+      "item": [
+        {"name": "Register", "request": {"method": "POST", "url": "{{base_url}}/auth/register", "body": {"mode": "raw", "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\",\"name\":\"Sinta\"}"}}},
+        {"name": "Login password", "request": {"method": "POST", "url": "{{base_url}}/auth/login", "body": {"mode": "raw", "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}"}}},
+        {"name": "Refresh token", "request": {"method": "POST", "url": "{{base_url}}/auth/refresh", "body": {"mode": "raw", "raw": "{\"refresh_token\":\"{{refresh_token}}\"}"}}},
+        {"name": "Minta OTP", "request": {"method": "POST", "url": "{{base_url}}/auth/otp/request", "body": {"mode": "raw", "raw": "{\"channel\":\"whatsapp\",\"target\":\"081234567890\"}"}}},
+        {"name": "Verifikasi OTP", "request": {"method": "POST", "url": "{{base_url}}/auth/otp/verify", "body": {"mode": "raw", "raw": "{\"channel\":\"whatsapp\",\"target\":\"081234567890\",\"code\":\"{{otp_code}}\"}"}}},
+        {"name": "Minta magic link", "request": {"method": "POST", "url": "{{base_url}}/auth/magic-link/request", "body": {"mode": "raw", "raw": "{\"email\":\"{{email}}\"}"}}},
+        {"name": "Tukar magic link", "request": {"method": "POST", "url": "{{base_url}}/auth/magic-link/verify", "body": {"mode": "raw", "raw": "{\"token\":\"ml_ISI_TOKEN\"}"}}},
+        {"name": "Konfirmasi email lewat tautan", "request": {"method": "POST", "url": "{{base_url}}/auth/verify-email/confirm", "body": {"mode": "raw", "raw": "{\"token\":\"ev_ISI_TOKEN\"}"}}},
+        {"name": "Lupa password", "request": {"method": "POST", "url": "{{base_url}}/auth/password/forgot", "body": {"mode": "raw", "raw": "{\"email\":\"{{email}}\"}"}}},
+        {"name": "Validasi token reset", "request": {"method": "POST", "url": "{{base_url}}/auth/password/reset/validate", "body": {"mode": "raw", "raw": "{\"token\":\"pr_ISI_TOKEN\"}"}}},
+        {"name": "Reset password", "request": {"method": "POST", "url": "{{base_url}}/auth/password/reset", "body": {"mode": "raw", "raw": "{\"token\":\"pr_ISI_TOKEN\",\"password\":\"{{new_password}}\"}"}}},
+        {"name": "Kirim kode 2FA", "request": {"method": "POST", "url": "{{base_url}}/auth/mfa/send", "body": {"mode": "raw", "raw": "{\"mfa_token\":\"{{mfa_token}}\",\"method\":\"email\"}"}}},
+        {"name": "Selesaikan login 2FA", "request": {"method": "POST", "url": "{{base_url}}/auth/mfa/verify", "body": {"mode": "raw", "raw": "{\"mfa_token\":\"{{mfa_token}}\",\"method\":\"totp\",\"code\":\"{{otp_code}}\"}"}}},
+        {"name": "Kirim kode 2FA Telegram", "request": {"method": "POST", "url": "{{base_url}}/auth/mfa/telegram/send", "body": {"mode": "raw", "raw": "{\"mfa_token\":\"{{mfa_token}}\"}"}}},
+        {"name": "Verifikasi 2FA Telegram", "request": {"method": "POST", "url": "{{base_url}}/auth/mfa/telegram/verify", "body": {"mode": "raw", "raw": "{\"mfa_token\":\"{{mfa_token}}\",\"code\":\"{{otp_code}}\"}"}}},
+        {"name": "Sesi anonymous", "request": {"method": "POST", "url": "{{base_url}}/auth/anonymous"}},
+        {"name": "Aktifkan kembali akun", "request": {"method": "POST", "url": "{{base_url}}/users/reactivate", "body": {"mode": "raw", "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}"}}}
+      ]
+    },
+    {
+      "name": "03 Login sosial, SSO, passkey, QR, Telegram",
+      "auth": {"type": "noauth"},
+      "item": [
+        {"name": "OAuth mulai", "request": {"method": "POST", "url": "{{base_url}}/auth/oauth/{{provider}}/start", "body": {"mode": "raw", "raw": "{\"redirect_uri\":\"{{base_url}}/static/dashboard.html\",\"link\":false}"}}},
+        {"name": "OAuth callback", "request": {"method": "POST", "url": "{{base_url}}/auth/oauth/{{provider}}/callback", "body": {"mode": "raw", "raw": "{\"code\":\"ISI_CODE\",\"state\":\"{{oauth_state}}\"}"}}},
+        {"name": "SSO mulai", "request": {"method": "POST", "url": "{{base_url}}/auth/sso/{{sso_name}}/start", "body": {"mode": "raw", "raw": "{\"redirect_uri\":\"{{base_url}}/static/dashboard.html\",\"link\":false}"}}},
+        {"name": "SSO callback", "request": {"method": "POST", "url": "{{base_url}}/auth/sso/{{sso_name}}/callback", "body": {"mode": "raw", "raw": "{\"code\":\"ISI_CODE\",\"state\":\"{{oauth_state}}\"}"}}},
+        {"name": "Passkey opsi login", "request": {"method": "POST", "url": "{{base_url}}/auth/passkey/login/options", "body": {"mode": "raw", "raw": "{\"email\":\"{{email}}\"}"}}},
+        {"name": "Passkey verifikasi login", "request": {"method": "POST", "url": "{{base_url}}/auth/passkey/login/verify", "body": {"mode": "raw", "raw": "{\"challenge_id\":\"{{challenge_id}}\",\"credential\":{\"id\":\"\",\"rawId\":\"\",\"type\":\"public-key\",\"response\":{}}}"}}},
+        {"name": "QR buat sesi", "request": {"method": "POST", "url": "{{base_url}}/auth/qr/create"}},
+        {"name": "QR polling", "request": {"method": "POST", "url": "{{base_url}}/auth/qr/poll", "body": {"mode": "raw", "raw": "{\"qr_id\":\"{{qr_id}}\",\"poll_token\":\"{{poll_token}}\"}"}}},
+        {"name": "Telegram Login Widget", "request": {"method": "POST", "url": "{{base_url}}/auth/telegram/login", "body": {"mode": "raw", "raw": "{\"id\":\"123456789\",\"first_name\":\"Sinta\",\"username\":\"sinta\",\"auth_date\":\"1765267200\",\"hash\":\"ISI_HASH\"}"}}},
+        {"name": "Telegram bot mulai login", "request": {"method": "POST", "url": "{{base_url}}/auth/telegram-bot/start"}},
+        {"name": "Telegram bot status", "request": {"method": "POST", "url": "{{base_url}}/auth/telegram-bot/status", "body": {"mode": "raw", "raw": "{\"token\":\"{{tg_token}}\"}"}}},
+        {"name": "Telegram bot verifikasi OTP", "request": {"method": "POST", "url": "{{base_url}}/auth/telegram-bot/verify", "body": {"mode": "raw", "raw": "{\"token\":\"{{tg_token}}\",\"code\":\"{{otp_code}}\"}"}}},
+        {"name": "Telegram bot webhook (dipanggil Telegram)", "request": {"method": "POST", "header": [{"key": "X-Telegram-Bot-Api-Secret-Token", "value": "{{telegram_webhook_secret}}"}], "url": "{{base_url}}/auth/telegram-bot/webhook", "body": {"mode": "raw", "raw": "{\"message\":{\"text\":\"/start {{tg_token}}\",\"chat\":{\"type\":\"private\"},\"from\":{\"id\":123456789}}}"}}}
+      ]
+    },
+    {
+      "name": "04 Sesi, profil, dan akun",
+      "item": [
+        {"name": "Logout", "request": {"method": "POST", "url": "{{base_url}}/auth/logout"}},
+        {"name": "Logout semua perangkat", "request": {"method": "POST", "url": "{{base_url}}/auth/logout-all"}},
+        {"name": "Kirim ulang verifikasi email", "request": {"method": "POST", "url": "{{base_url}}/auth/verify-email/resend"}},
+        {"name": "Verifikasi email dengan kode", "request": {"method": "POST", "url": "{{base_url}}/auth/verify-email/code", "body": {"mode": "raw", "raw": "{\"code\":\"{{otp_code}}\"}"}}},
+        {"name": "Daftar sesi aktif", "request": {"method": "GET", "url": "{{base_url}}/users/me/sessions"}},
+        {"name": "Cabut sesi", "request": {"method": "DELETE", "url": "{{base_url}}/users/me/sessions/{{session_id}}"}},
+        {"name": "Ambil profil", "request": {"method": "GET", "url": "{{base_url}}/users/me"}},
+        {"name": "Ubah profil", "request": {"method": "PATCH", "url": "{{base_url}}/users/me", "body": {"mode": "raw", "raw": "{\"name\":\"Sinta Dewi\",\"bio\":\"Product designer\",\"birth_date\":\"1998-04-21\"}"}}},
+        {"name": "Ganti password", "request": {"method": "PUT", "url": "{{base_url}}/users/me/password", "body": {"mode": "raw", "raw": "{\"current_password\":\"{{password}}\",\"new_password\":\"{{new_password}}\"}"}}},
+        {"name": "Ambil preferensi", "request": {"method": "GET", "url": "{{base_url}}/users/me/preferences"}},
+        {"name": "Ubah preferensi", "request": {"method": "PUT", "url": "{{base_url}}/users/me/preferences", "body": {"mode": "raw", "raw": "{\"locale\":\"id\",\"timezone\":\"Asia/Jakarta\",\"notifications\":{\"marketing\":false},\"privacy\":{\"profile_visibility\":\"private\"},\"location_query\":\"Bandung\",\"auto_location\":false}"}}},
+        {"name": "Deteksi lokasi dari IP", "request": {"method": "POST", "url": "{{base_url}}/users/me/preferences/detect-location"}},
+        {"name": "Simpan persetujuan cookie", "request": {"method": "PUT", "url": "{{base_url}}/users/me/consent", "body": {"mode": "raw", "raw": "{\"functional\":true,\"analytics\":false,\"marketing\":false}"}}},
+        {"name": "Unggah avatar", "request": {"method": "POST", "url": "{{base_url}}/users/me/avatar", "body": {"mode": "formdata", "formdata": [{"key": "file", "type": "file", "src": []}]}}},
+        {"name": "Hapus avatar", "request": {"method": "DELETE", "url": "{{base_url}}/users/me/avatar"}},
+        {"name": "Daftar berkas", "request": {"method": "GET", "url": "{{base_url}}/users/me/files"}},
+        {"name": "Unggah berkas", "request": {"method": "POST", "url": "{{base_url}}/users/me/files", "body": {"mode": "formdata", "formdata": [{"key": "file", "type": "file", "src": []}]}}},
+        {"name": "Hapus berkas", "request": {"method": "DELETE", "url": "{{base_url}}/users/me/files/{{file_id}}"}},
+        {"name": "Ekspor data JSON", "request": {"method": "GET", "url": "{{base_url}}/users/me/export?format=json"}},
+        {"name": "Ekspor data CSV", "request": {"method": "GET", "url": "{{base_url}}/users/me/export?format=csv"}},
+        {"name": "Nonaktifkan akun", "request": {"method": "POST", "url": "{{base_url}}/users/me/deactivate", "body": {"mode": "raw", "raw": "{\"password\":\"{{password}}\"}"}}},
+        {"name": "Jadwalkan hapus akun", "request": {"method": "DELETE", "url": "{{base_url}}/users/me", "body": {"mode": "raw", "raw": "{\"confirm\":\"DELETE\",\"password\":\"{{password}}\"}"}}}
+      ]
+    },
+    {
+      "name": "05 2FA, passkey, QR, Telegram (akun)",
+      "item": [
+        {"name": "Status 2FA", "request": {"method": "GET", "url": "{{base_url}}/mfa"}},
+        {"name": "Setup TOTP", "request": {"method": "POST", "url": "{{base_url}}/mfa/totp/setup"}},
+        {"name": "Aktifkan TOTP", "request": {"method": "POST", "url": "{{base_url}}/mfa/totp/enable", "body": {"mode": "raw", "raw": "{\"code\":\"{{otp_code}}\"}"}}},
+        {"name": "Aktifkan 2FA lewat OTP kontak", "request": {"method": "POST", "url": "{{base_url}}/mfa/otp/enable"}},
+        {"name": "Matikan 2FA", "request": {"method": "POST", "url": "{{base_url}}/mfa/disable", "body": {"mode": "raw", "raw": "{\"password\":\"{{password}}\"}"}}},
+        {"name": "Buat ulang backup codes", "request": {"method": "POST", "url": "{{base_url}}/mfa/backup-codes/regenerate", "body": {"mode": "raw", "raw": "{\"password\":\"{{password}}\"}"}}},
+        {"name": "Kirim kode verifikasi ulang", "request": {"method": "POST", "url": "{{base_url}}/mfa/reauth/send"}},
+        {"name": "Daftar passkey", "request": {"method": "GET", "url": "{{base_url}}/auth/passkey"}},
+        {"name": "Passkey opsi pendaftaran", "request": {"method": "POST", "url": "{{base_url}}/auth/passkey/register/options"}},
+        {"name": "Passkey selesaikan pendaftaran", "request": {"method": "POST", "url": "{{base_url}}/auth/passkey/register/verify", "body": {"mode": "raw", "raw": "{\"challenge_id\":\"{{challenge_id}}\",\"credential\":{\"id\":\"\",\"rawId\":\"\",\"type\":\"public-key\",\"response\":{}},\"name\":\"Perangkat saya\"}"}}},
+        {"name": "Hapus passkey", "request": {"method": "DELETE", "url": "{{base_url}}/auth/passkey/{{passkey_id}}"}},
+        {"name": "QR pindai", "request": {"method": "POST", "url": "{{base_url}}/auth/qr/scan", "body": {"mode": "raw", "raw": "{\"qr_id\":\"{{qr_id}}\"}"}}},
+        {"name": "QR setujui", "request": {"method": "POST", "url": "{{base_url}}/auth/qr/approve", "body": {"mode": "raw", "raw": "{\"qr_id\":\"{{qr_id}}\"}"}}},
+        {"name": "QR tolak", "request": {"method": "POST", "url": "{{base_url}}/auth/qr/reject", "body": {"mode": "raw", "raw": "{\"qr_id\":\"{{qr_id}}\"}"}}},
+        {"name": "Tautkan Telegram (widget)", "request": {"method": "POST", "url": "{{base_url}}/auth/telegram/link", "body": {"mode": "raw", "raw": "{\"id\":\"123456789\",\"first_name\":\"Sinta\",\"auth_date\":\"1765267200\",\"hash\":\"ISI_HASH\"}"}}},
+        {"name": "Tautkan Telegram (bot)", "request": {"method": "POST", "url": "{{base_url}}/auth/telegram-bot/link/start"}},
+        {"name": "OAuth tautkan akun", "request": {"method": "POST", "url": "{{base_url}}/auth/oauth/{{provider}}/start", "body": {"mode": "raw", "raw": "{\"redirect_uri\":\"{{base_url}}/static/dashboard.html\",\"link\":true}"}}}
+      ]
+    },
+    {
+      "name": "06 Identitas dan account linking",
+      "item": [
+        {"name": "Daftar identitas", "request": {"method": "GET", "url": "{{base_url}}/users/me/identities"}},
+        {"name": "Tambah email atau nomor", "request": {"method": "POST", "url": "{{base_url}}/users/me/identities", "body": {"mode": "raw", "raw": "{\"type\":\"phone\",\"value\":\"081298765432\",\"channel\":\"whatsapp\"}"}}},
+        {"name": "Kirim ulang kode identitas", "request": {"method": "POST", "url": "{{base_url}}/users/me/identities/{{identity_id}}/resend", "body": {"mode": "raw", "raw": "{\"channel\":\"whatsapp\"}"}}},
+        {"name": "Verifikasi identitas", "request": {"method": "POST", "url": "{{base_url}}/users/me/identities/{{identity_id}}/verify", "body": {"mode": "raw", "raw": "{\"code\":\"{{otp_code}}\"}"}}},
+        {"name": "Gabungkan akun", "request": {"method": "POST", "url": "{{base_url}}/users/me/identities/merge", "body": {"mode": "raw", "raw": "{\"merge_token\":\"{{merge_token}}\",\"other_password\":\"PasswordAkunLain#1\",\"other_code\":\"\"}"}}},
+        {"name": "Jadikan identitas utama", "request": {"method": "POST", "url": "{{base_url}}/users/me/identities/{{identity_id}}/primary"}},
+        {"name": "Hapus identitas", "request": {"method": "DELETE", "url": "{{base_url}}/users/me/identities/{{identity_id}}"}},
+        {"name": "Mulai ganti email atau nomor", "request": {"method": "POST", "url": "{{base_url}}/users/me/identities/{{identity_id}}/change", "body": {"mode": "raw", "raw": "{\"new_value\":\"sinta.baru@example.com\",\"channel\":\"whatsapp\"}"}}},
+        {"name": "Konfirmasi penggantian", "request": {"method": "POST", "url": "{{base_url}}/users/me/identities/{{identity_id}}/change/confirm", "body": {"mode": "raw", "raw": "{\"new_code\":\"{{otp_code}}\",\"old_code\":\"{{otp_code}}\"}"}}}
+      ]
+    },
+    {
+      "name": "07 Terms and Conditions",
+      "item": [
+        {"name": "Status persetujuan", "request": {"method": "GET", "url": "{{base_url}}/terms/status"}},
+        {"name": "Setujui syarat", "request": {"method": "POST", "url": "{{base_url}}/terms/accept", "body": {"mode": "raw", "raw": "{\"terms_id\":\"{{terms_id}}\"}"}}},
+        {"name": "Terbitkan versi baru (admin tenant)", "request": {"method": "POST", "url": "{{base_url}}/terms", "body": {"mode": "raw", "raw": "{\"version\":\"2026.3\",\"title\":\"Syarat dan Ketentuan\",\"content\":\"Isi lengkap syarat dan ketentuan.\",\"url\":\"https://example.com/terms\"}"}}}
+      ]
+    },
+    {
+      "name": "08 SSO: Caca sebagai identity provider",
+      "item": [
+        {"name": "Discovery OIDC", "request": {"method": "GET", "auth": {"type": "noauth"}, "url": "{{base_url}}/sso/{{slug}}/.well-known/openid-configuration"}},
+        {"name": "JWKS", "request": {"method": "GET", "auth": {"type": "noauth"}, "url": "{{base_url}}/sso/{{slug}}/jwks.json"}},
+        {"name": "Authorize (302 ke dashboard)", "request": {"method": "GET", "auth": {"type": "noauth"}, "url": "{{base_url}}/sso/{{slug}}/authorize?response_type=code&client_id={{oidc_client_id}}&redirect_uri=https://app.example.com/cb&scope=openid%20email%20profile&state=xyz&nonce=abc&code_challenge={{code_challenge}}&code_challenge_method=S256"}},
+        {"name": "Detail permintaan persetujuan", "request": {"method": "GET", "url": "{{base_url}}/sso/request/{{request_token}}"}},
+        {"name": "Setujui permintaan", "request": {"method": "POST", "url": "{{base_url}}/sso/request/{{request_token}}/approve"}},
+        {"name": "Tolak permintaan", "request": {"method": "POST", "url": "{{base_url}}/sso/request/{{request_token}}/deny"}},
+        {"name": "Tukar code dengan token", "request": {"method": "POST", "auth": {"type": "noauth"}, "url": "{{base_url}}/sso/{{slug}}/token", "body": {"mode": "urlencoded", "urlencoded": [{"key": "grant_type", "value": "authorization_code"}, {"key": "code", "value": "{{auth_code}}"}, {"key": "redirect_uri", "value": "https://app.example.com/cb"}, {"key": "client_id", "value": "{{oidc_client_id}}"}, {"key": "client_secret", "value": "{{oidc_client_secret}}"}, {"key": "code_verifier", "value": "{{code_verifier}}"}]}}},
+        {"name": "Userinfo", "request": {"method": "GET", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{sso_access_token}}", "type": "string"}]}, "url": "{{base_url}}/sso/{{slug}}/userinfo"}},
+        {"name": "Daftar penyedia OIDC eksternal", "request": {"method": "GET", "url": "{{base_url}}/sso/providers"}},
+        {"name": "Daftarkan penyedia OIDC", "request": {"method": "POST", "url": "{{base_url}}/sso/providers", "body": {"mode": "raw", "raw": "{\"name\":\"{{sso_name}}\",\"label\":\"Microsoft Entra ID\",\"issuer\":\"https://login.microsoftonline.com/TENANT_ID/v2.0\",\"client_id\":\"ISI_CLIENT_ID\",\"client_secret\":\"ISI_CLIENT_SECRET\",\"scopes\":\"openid email profile\",\"trust_email\":false}"}}},
+        {"name": "Hapus penyedia OIDC", "request": {"method": "DELETE", "url": "{{base_url}}/sso/providers/{{sso_name}}"}},
+        {"name": "Daftar client OIDC", "request": {"method": "GET", "url": "{{base_url}}/sso/clients"}},
+        {"name": "Daftarkan client OIDC", "request": {"method": "POST", "url": "{{base_url}}/sso/clients", "body": {"mode": "raw", "raw": "{\"name\":\"Aplikasi HR\",\"redirect_uris\":[\"https://app.example.com/cb\"],\"scopes\":[\"openid\",\"email\",\"profile\"],\"public\":false,\"trusted\":false}"}}},
+        {"name": "Putar secret client", "request": {"method": "POST", "url": "{{base_url}}/sso/clients/{{oidc_client_id}}/rotate-secret"}},
+        {"name": "Hapus client OIDC", "request": {"method": "DELETE", "url": "{{base_url}}/sso/clients/{{oidc_client_id}}"}}
+      ]
+    },
+    {
+      "name": "09 Dashboard tenant",
+      "item": [
+        {"name": "Info tenant", "request": {"method": "GET", "url": "{{base_url}}/tenant"}},
+        {"name": "Ubah konfigurasi tenant", "request": {"method": "PATCH", "url": "{{base_url}}/tenant", "body": {"mode": "raw", "raw": "{\"name\":\"Toko Maju\",\"app_name\":\"Toko Maju\",\"redirect_uris\":[\"https://app.example.com/callback\"],\"enabled_methods\":[\"password\",\"email_otp\",\"google\"],\"ui_otp_fallback\":false,\"default_locale\":\"id\",\"link_base_url\":\"https://app.example.com/auth\",\"terms_enforced\":true,\"provider_order\":{\"email\":[\"postmark\",\"resend\",\"brevo\"]}}"}}},
+        {"name": "Kuota dan pemakaian", "request": {"method": "GET", "url": "{{base_url}}/tenant/usage"}},
+        {"name": "Metrik tenant", "request": {"method": "GET", "url": "{{base_url}}/tenant/metrics"}},
+        {"name": "Audit log tenant", "request": {"method": "GET", "url": "{{base_url}}/tenant/audit?event=login_success&page=1&per_page=50"}},
+        {"name": "Daftar user tenant", "request": {"method": "GET", "url": "{{base_url}}/tenant/users?q=sinta&status=active&page=1&per_page=25"}},
+        {"name": "Sesi aktif user", "request": {"method": "GET", "url": "{{base_url}}/tenant/users/{{user_id}}/sessions"}},
+        {"name": "Aksi pada user (user_action)", "request": {"method": "POST", "url": "{{base_url}}/tenant/users/{{user_id}}/{{user_action}}"}},
+        {"name": "Ubah peran user", "request": {"method": "POST", "url": "{{base_url}}/tenant/users/{{user_id}}/set_role", "body": {"mode": "raw", "raw": "{\"role\":\"moderator\"}"}}}
+      ]
+    },
+    {
+      "name": "10 API key (sk/pk)",
+      "item": [
+        {"name": "Daftar key", "request": {"method": "GET", "url": "{{base_url}}/tenant/api-keys"}},
+        {"name": "Buat pasangan key", "request": {"method": "POST", "url": "{{base_url}}/tenant/api-keys", "body": {"mode": "raw", "raw": "{\"name\":\"Backend\",\"scopes\":[\"users:read\",\"auth:verify\",\"config:read\"],\"expires_in_days\":365,\"rate_limit\":\"300/60\"}"}}},
+        {"name": "Rotasi tanpa downtime", "request": {"method": "POST", "url": "{{base_url}}/tenant/api-keys/{{group_id}}/rotate", "body": {"mode": "raw", "raw": "{\"grace_hours\":24}"}}},
+        {"name": "Regenerate", "request": {"method": "POST", "url": "{{base_url}}/tenant/api-keys/{{group_id}}/regenerate"}},
+        {"name": "Cabut key", "request": {"method": "DELETE", "url": "{{base_url}}/tenant/api-keys/{{group_id}}"}}
+      ]
+    },
+    {
+      "name": "11 Webhook",
+      "item": [
+        {"name": "Daftar webhook", "request": {"method": "GET", "url": "{{base_url}}/tenant/webhooks"}},
+        {"name": "Buat webhook", "request": {"method": "POST", "url": "{{base_url}}/tenant/webhooks", "body": {"mode": "raw", "raw": "{\"url\":\"https://app.example.com/hooks/caca\",\"events\":[\"account_locked\",\"suspicious_activity\",\"providers_all_failed\"]}"}}},
+        {"name": "Ubah webhook", "request": {"method": "PATCH", "url": "{{base_url}}/tenant/webhooks/{{webhook_id}}", "body": {"mode": "raw", "raw": "{\"events\":[\"*\"],\"active\":true}"}}},
+        {"name": "Putar secret webhook", "request": {"method": "POST", "url": "{{base_url}}/tenant/webhooks/{{webhook_id}}/rotate-secret"}},
+        {"name": "Kirim event uji", "request": {"method": "POST", "url": "{{base_url}}/tenant/webhooks/{{webhook_id}}/test"}},
+        {"name": "Riwayat pengiriman", "request": {"method": "GET", "url": "{{base_url}}/tenant/webhooks/{{webhook_id}}/deliveries"}},
+        {"name": "Hapus webhook", "request": {"method": "DELETE", "url": "{{base_url}}/tenant/webhooks/{{webhook_id}}"}}
+      ]
+    },
+    {
+      "name": "12 Template pesan",
+      "item": [
+        {"name": "Daftar template", "request": {"method": "GET", "url": "{{base_url}}/tenant/templates"}},
+        {"name": "Detail template", "request": {"method": "GET", "url": "{{base_url}}/tenant/templates/{{template_name}}"}},
+        {"name": "Simpan override", "request": {"method": "PUT", "url": "{{base_url}}/tenant/templates/{{template_name}}", "body": {"mode": "raw", "raw": "{\"locale\":\"id\",\"subject\":\"Kode $app_name\",\"text\":\"Kode Anda $code. Berlaku $minutes menit.\",\"short\":\"$app_name: $code\"}"}}},
+        {"name": "Reset ke default", "request": {"method": "DELETE", "url": "{{base_url}}/tenant/templates/{{template_name}}?locale=id"}}
+      ]
+    },
+    {
+      "name": "13 Server-ke-server (API key)",
+      "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{api_key}}", "type": "string"}]},
+      "item": [
+        {"name": "Konfigurasi publik", "request": {"method": "GET", "url": "{{base_url}}/server/config"}},
+        {"name": "Verifikasi access token", "request": {"method": "POST", "url": "{{base_url}}/server/verify-token", "body": {"mode": "raw", "raw": "{\"token\":\"{{access_token}}\"}"}}},
+        {"name": "Daftar user", "request": {"method": "GET", "url": "{{base_url}}/server/users?q=sinta&page=1&per_page=25"}},
+        {"name": "Detail user", "request": {"method": "GET", "url": "{{base_url}}/server/users/{{user_id}}"}},
+        {"name": "Konfigurasi dengan header X-API-Key", "request": {"method": "GET", "auth": {"type": "noauth"}, "header": [{"key": "X-API-Key", "value": "{{api_key}}"}], "url": "{{base_url}}/server/config"}}
+      ]
+    },
+    {
+      "name": "14 Admin platform: pengguna, sesi, tenant",
+      "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{admin_token}}", "type": "string"}]},
+      "item": [
+        {"name": "Login admin", "request": {"method": "POST", "auth": {"type": "noauth"}, "url": "{{base_url}}/admin/login", "body": {"mode": "raw", "raw": "{\"email\":\"owner@example.com\",\"password\":\"kata-sandi-admin\"}"}}},
+        {"name": "Logout admin", "request": {"method": "POST", "url": "{{base_url}}/admin/logout"}},
+        {"name": "Daftar semua user", "request": {"method": "GET", "url": "{{base_url}}/admin/users?q=sinta&status=active&role=user&page=1&per_page=25"}},
+        {"name": "Detail user", "request": {"method": "GET", "url": "{{base_url}}/admin/users/{{user_id}}"}},
+        {"name": "Aksi pada user (user_action)", "request": {"method": "POST", "url": "{{base_url}}/admin/users/{{user_id}}/{{user_action}}"}},
+        {"name": "Ubah peran user", "request": {"method": "POST", "url": "{{base_url}}/admin/users/{{user_id}}/set_role", "body": {"mode": "raw", "raw": "{\"role\":\"admin\"}"}}},
+        {"name": "Hapus user permanen", "request": {"method": "DELETE", "url": "{{base_url}}/admin/users/{{user_id}}"}},
+        {"name": "Monitor sesi", "request": {"method": "GET", "url": "{{base_url}}/admin/sessions?active_only=true&page=1&per_page=25"}},
+        {"name": "Cabut sesi", "request": {"method": "DELETE", "url": "{{base_url}}/admin/sessions/{{session_id}}"}},
+        {"name": "Daftar tenant", "request": {"method": "GET", "url": "{{base_url}}/admin/tenants?page=1&per_page=25"}},
+        {"name": "Daftarkan tenant", "request": {"method": "POST", "url": "{{base_url}}/admin/tenants", "body": {"mode": "raw", "raw": "{\"name\":\"Toko Maju\",\"slug\":\"toko-maju\",\"plan\":\"pro\",\"redirect_uris\":[\"https://app.example.com/callback\"],\"admin_email\":\"admin@tokomaju.id\",\"admin_password\":\"Rahasia#2026\"}"}}},
+        {"name": "Detail tenant", "request": {"method": "GET", "url": "{{base_url}}/admin/tenants/{{tenant_id}}"}},
+        {"name": "Ubah tenant", "request": {"method": "PATCH", "url": "{{base_url}}/admin/tenants/{{tenant_id}}", "body": {"mode": "raw", "raw": "{\"plan\":\"business\",\"status\":\"active\",\"wa_pool\":{\"mode\":\"dedicated\",\"meta\":[\"1092837465\"],\"sidecar\":[\"wa-1\"]},\"quota\":{\"otp_monthly\":20000,\"api_rate\":\"600/60\",\"max_api_keys\":20,\"max_webhooks\":20}}"}}},
+        {"name": "Putar client secret tenant", "request": {"method": "POST", "url": "{{base_url}}/admin/tenants/{{tenant_id}}/rotate-secret"}}
+      ]
+    },
+    {
+      "name": "15 Admin platform: keamanan dan operasional",
+      "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{admin_token}}", "type": "string"}]},
+      "item": [
+        {"name": "Daftar IP rule", "request": {"method": "GET", "url": "{{base_url}}/admin/ip-rules"}},
+        {"name": "Tambah IP rule", "request": {"method": "POST", "url": "{{base_url}}/admin/ip-rules", "body": {"mode": "raw", "raw": "{\"ip\":\"203.0.113.0/24\",\"kind\":\"block\",\"reason\":\"abuse\",\"expires_in_minutes\":1440}"}}},
+        {"name": "Hapus IP rule", "request": {"method": "DELETE", "url": "{{base_url}}/admin/ip-rules/{{rule_id}}"}},
+        {"name": "Audit log", "request": {"method": "GET", "url": "{{base_url}}/admin/audit?event=login_failed&page=1&per_page=50"}},
+        {"name": "Ekspor audit", "request": {"method": "GET", "url": "{{base_url}}/admin/audit/export?format=ndjson&limit=1000"}},
+        {"name": "Uji SIEM", "request": {"method": "POST", "url": "{{base_url}}/admin/siem/test"}},
+        {"name": "Alert admin", "request": {"method": "GET", "url": "{{base_url}}/admin/alerts"}},
+        {"name": "Ringkasan metrik", "request": {"method": "GET", "url": "{{base_url}}/admin/metrics"}},
+        {"name": "Deret harian", "request": {"method": "GET", "url": "{{base_url}}/admin/stats/series?days=30"}},
+        {"name": "Status maintenance", "request": {"method": "GET", "url": "{{base_url}}/admin/maintenance"}},
+        {"name": "Atur maintenance", "request": {"method": "POST", "url": "{{base_url}}/admin/maintenance", "body": {"mode": "raw", "raw": "{\"enabled\":true,\"message\":\"Pemeliharaan terjadwal\",\"retry_after\":1800}"}}},
+        {"name": "Matikan maintenance", "request": {"method": "POST", "url": "{{base_url}}/admin/maintenance", "body": {"mode": "raw", "raw": "{\"enabled\":false}"}}}
+      ]
+    },
+    {
+      "name": "16 Admin platform: provider, schema, monitoring",
+      "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{admin_token}}", "type": "string"}]},
+      "item": [
+        {"name": "Kesehatan provider", "request": {"method": "GET", "url": "{{base_url}}/admin/providers"}},
+        {"name": "Atur urutan provider", "request": {"method": "PUT", "url": "{{base_url}}/admin/providers/{{provider_kind}}/order", "body": {"mode": "raw", "raw": "{\"order\":[\"resend\",\"postmark\",\"brevo\"]}"}}},
+        {"name": "Reset urutan provider", "request": {"method": "DELETE", "url": "{{base_url}}/admin/providers/{{provider_kind}}/order"}},
+        {"name": "Reset circuit breaker", "request": {"method": "POST", "url": "{{base_url}}/admin/providers/{{provider_name}}/circuit/reset"}},
+        {"name": "Blokir nomor WhatsApp", "request": {"method": "POST", "url": "{{base_url}}/admin/wa/{{wa_provider}}/{{wa_number}}/block", "body": {"mode": "raw", "raw": "{\"minutes\":1440}"}}},
+        {"name": "Buka blokir nomor WhatsApp", "request": {"method": "POST", "url": "{{base_url}}/admin/wa/{{wa_provider}}/{{wa_number}}/unblock"}},
+        {"name": "Info database", "request": {"method": "GET", "url": "{{base_url}}/admin/schema/info"}},
+        {"name": "Daftar tabel", "request": {"method": "GET", "url": "{{base_url}}/admin/schema/tables"}},
+        {"name": "Struktur tabel", "request": {"method": "GET", "url": "{{base_url}}/admin/schema/tables/{{table_name}}"}},
+        {"name": "Monitoring database", "request": {"method": "GET", "url": "{{base_url}}/admin/monitor/db"}}
+      ]
+    }
+  ]
+}
