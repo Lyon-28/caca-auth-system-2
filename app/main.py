@@ -13,7 +13,7 @@ from alembic.config import Config
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, text
 from starlette.concurrency import run_in_threadpool
@@ -304,6 +304,11 @@ def endpoint_index() -> dict:
 
 @app.api_route("/", methods=["GET", "HEAD"], tags=["meta"])
 async def root(request: Request):
+    # Browsers get the HTML landing page; API clients (or ?format=json) get JSON.
+    index_html = BASE_DIR / "static" / "index.html"
+    wants_html = "text/html" in request.headers.get("accept", "") and request.query_params.get("format") != "json"
+    if wants_html and index_html.exists():
+        return FileResponse(index_html, media_type="text/html")
     maintenance = await maintenance_enabled()
     base = (settings.app_base_url or str(request.base_url)).rstrip("/")
     return ok(
