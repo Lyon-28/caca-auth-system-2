@@ -79,7 +79,7 @@ def write_audit(
         user_id=user_id,
         ip=ip,
         request_id=request_id,
-        **payload,
+        details=payload,
     )
     for hook in AUDIT_HOOKS:
         try:
